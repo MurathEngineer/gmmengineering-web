@@ -1178,7 +1178,7 @@
       <div style="justify-self:start;">
         <button type="button" id="active-build-btn" class="build-trigger" aria-haspopup="dialog" aria-controls="build-z-layer" style="padding:0.22rem 0.65rem;font-size:0.72rem;">
           <span class="dot"></span>
-          <span>1209 V22 Kepler</span>
+          <span>1209 V23 Helios</span>
         </button>
       </div>
 
@@ -2436,32 +2436,160 @@
         ctx.restore();
       });
 
-      // 2) CENTRAL STAR (★ 0) WITH MULTI-LAYERED CORONA & ATMOSPHERE
+      // 2) CENTRAL LIVING SYNTHETIC HALO-STAR (★ 0 — V23 HELIOS)
+      //    Heroes-inspired living textured corona rim + Expanse Lorentz spacetime ripples
+      //    + luminous synthetic knowledge lattice with gently winking AI micro-sparks!
       const sc = w2s(0, 0);
       const sr = starBody.r * cam.zoom;
-      const sg = ctx.createRadialGradient(sc.x, sc.y, sr * 0.12, sc.x, sc.y, sr * 2.8);
-      sg.addColorStop(0, 'rgba(94, 193, 50, 0.92)');
-      sg.addColorStop(0.38, 'rgba(56, 189, 248, 0.28)');
-      sg.addColorStop(0.72, 'rgba(94, 193, 50, 0.08)');
+      const tSec = (now || 0) * 0.001;
+
+      ctx.save();
+      // 2a) Lorentz-warped spacetime ripples radiating gently from the Halo-Core
+      for (let k = 0; k < 3; k++) {
+        const phase = (tSec * 0.18 + k / 3) % 1;
+        const rr = sr * (1.18 + phase * 2.55);
+        const fade = Math.sin(phase * Math.PI) * 0.24;
+        ctx.strokeStyle = k % 2 === 0
+          ? `rgba(56, 189, 248, ${fade.toFixed(3)})`
+          : `rgba(94, 193, 50, ${fade.toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.7, (1.6 - phase) * cam.zoom);
+        ctx.beginPath();
+        const segs = 48;
+        for (let i = 0; i <= segs; i++) {
+          const ang = (i / segs) * Math.PI * 2;
+          const warp = 1 + 0.045 * Math.sin(ang * 2 + tSec * 0.55 + k * 2.1) + 0.025 * Math.cos(ang * 3 - tSec * 0.4);
+          const rx = sc.x + Math.cos(ang) * rr * warp;
+          const ry = sc.y + Math.sin(ang) * rr * warp * 0.92;
+          if (i === 0) ctx.moveTo(rx, ry);
+          else ctx.lineTo(rx, ry);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+
+      // 2b) Wide multi-harmonic solar corona glow (warm gold + GMM emerald + electric cyan)
+      const sg = ctx.createRadialGradient(sc.x, sc.y, sr * 0.45, sc.x, sc.y, sr * 3.1);
+      sg.addColorStop(0, 'rgba(254, 249, 195, 0.42)');
+      sg.addColorStop(0.24, 'rgba(94, 193, 50, 0.48)');
+      sg.addColorStop(0.48, 'rgba(56, 189, 248, 0.22)');
+      sg.addColorStop(0.78, 'rgba(14, 165, 233, 0.06)');
       sg.addColorStop(1, 'rgba(6, 9, 17, 0)');
       ctx.fillStyle = sg;
-      ctx.beginPath(); ctx.arc(sc.x, sc.y, sr * 2.8, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#0B1120'; ctx.strokeStyle = '#5EC132'; ctx.lineWidth = 2.6;
-      ctx.beginPath(); ctx.arc(sc.x, sc.y, sr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.beginPath(); ctx.arc(sc.x, sc.y, sr * 3.1, 0, Math.PI * 2); ctx.fill();
+
+      // 2c) Delicate 4-axis telescopic diffraction shimmer rays (rotating subtly)
+      ctx.save();
+      ctx.translate(sc.x, sc.y);
+      ctx.rotate(tSec * 0.06);
+      for (let ray = 0; ray < 4; ray++) {
+        ctx.rotate(Math.PI / 2);
+        const rayLen = sr * (ray % 2 === 0 ? 2.55 : 1.95) * (0.94 + 0.06 * Math.sin(tSec * 1.4 + ray));
+        const rg = ctx.createLinearGradient(sr * 0.85, 0, rayLen, 0);
+        rg.addColorStop(0, 'rgba(254, 249, 195, 0.55)');
+        rg.addColorStop(0.38, 'rgba(134, 239, 172, 0.24)');
+        rg.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.strokeStyle = rg;
+        ctx.lineWidth = Math.max(0.8, 1.5 * cam.zoom);
+        ctx.beginPath(); ctx.moveTo(sr * 0.85, 0); ctx.lineTo(rayLen, 0); ctx.stroke();
+      }
+      ctx.restore();
+
+      // 2d) Luminous Synthetic Knowledge Core (NOT a dead black void — alive inner photosphere!)
+      const coreGrad = ctx.createRadialGradient(
+        sc.x - sr * 0.16, sc.y - sr * 0.16, sr * 0.06,
+        sc.x, sc.y, sr * 1.04
+      );
+      coreGrad.addColorStop(0, 'rgba(186, 255, 224, 0.42)');
+      coreGrad.addColorStop(0.36, 'rgba(15, 58, 72, 0.88)');
+      coreGrad.addColorStop(0.74, 'rgba(14, 92, 68, 0.82)');
+      coreGrad.addColorStop(0.92, 'rgba(134, 239, 172, 0.88)');
+      coreGrad.addColorStop(1, 'rgba(254, 249, 195, 0.96)');
+      ctx.fillStyle = coreGrad;
+      ctx.beginPath(); ctx.arc(sc.x, sc.y, sr, 0, Math.PI * 2); ctx.fill();
+
+      // 2e) Living Synthetic AI Geodesic Filaments & Winking Micro-Sparks inside the Core
+      ctx.save();
+      ctx.beginPath(); ctx.arc(sc.x, sc.y, sr * 0.96, 0, Math.PI * 2); ctx.clip();
+      ctx.translate(sc.x, sc.y);
+
+      // Counter-rotating translucent synthetic knowledge rings (Lorentz aperture depth)
+      for (let g = 0; g < 3; g++) {
+        ctx.save();
+        ctx.rotate(tSec * (g % 2 === 0 ? 0.24 : -0.19) + g * 1.05);
+        ctx.strokeStyle = g === 1 ? 'rgba(253, 224, 71, 0.26)' : 'rgba(125, 211, 252, 0.28)';
+        ctx.lineWidth = Math.max(0.7, 1.0 * cam.zoom);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, sr * 0.82, sr * (0.34 + g * 0.12), 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Gently winking AI micro-sparks (alive synthetic intelligence shimmer!)
+      for (let sp = 0; sp < 7; sp++) {
+        const sAng = sp * 0.91 + tSec * (0.28 + (sp % 3) * 0.11);
+        const sRad = sr * (0.26 + ((sp * 17) % 10) * 0.055);
+        const wink = Math.pow(0.5 + 0.5 * Math.sin(tSec * (1.7 + sp * 0.43) + sp * 1.9), 4);
+        if (wink > 0.08) {
+          const sx = Math.cos(sAng) * sRad;
+          const sy = Math.sin(sAng) * sRad;
+          const sparkR = Math.max(1.1, (1.8 + wink * 1.9) * cam.zoom);
+          ctx.fillStyle = sp % 2 === 0
+            ? `rgba(254, 249, 195, ${(0.35 + wink * 0.65).toFixed(2)})`
+            : `rgba(134, 239, 172, ${(0.35 + wink * 0.65).toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(sx, sy, sparkR, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      // 2f) Heroes-Style Living Luminous Corona Halo Rim (flowing plasma texture around perimeter!)
+      const rimSegs = 48;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < rimSegs; i++) {
+        const a0 = (i / rimSegs) * Math.PI * 2;
+        const a1 = ((i + 1.15) / rimSegs) * Math.PI * 2;
+        const flare = 0.5 + 0.5 * Math.sin(a0 - tSec * 0.55); // gliding warm-white solar crescent!
+        const wave = 0.5 + 0.5 * Math.sin(a0 * 3 + tSec * 1.25) * Math.cos(a0 * 2 - tSec * 0.75);
+        const energy = Math.min(1, 0.35 + flare * 0.55 + wave * 0.25);
+
+        // Outer luminous emerald-cyan plasma rim
+        ctx.strokeStyle = flare > 0.72
+          ? `rgba(254, 249, 195, ${(0.55 + energy * 0.45).toFixed(2)})`
+          : `rgba(94, 193, 50, ${(0.45 + energy * 0.5).toFixed(2)})`;
+        ctx.lineWidth = Math.max(1.8, (2.2 + energy * 2.8) * cam.zoom);
+        ctx.beginPath();
+        ctx.arc(sc.x, sc.y, sr * (1.0 + wave * 0.035), a0, a1);
+        ctx.stroke();
+
+        // Crisp bright inner corona filament on the energetic crescent
+        if (flare > 0.58) {
+          ctx.strokeStyle = `rgba(255, 255, 255, ${((flare - 0.58) * 2.1).toFixed(2)})`;
+          ctx.lineWidth = Math.max(0.9, 1.35 * cam.zoom);
+          ctx.beginPath();
+          ctx.arc(sc.x, sc.y, sr * 1.01, a0, a1);
+          ctx.stroke();
+        }
+      }
+
+      // 2g) Crisp legible centered label with subtle dark glow (never darkens the star!)
+      ctx.shadowColor = 'rgba(5, 8, 17, 0.92)';
+      ctx.shadowBlur = 8;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       ctx.font = `700 ${Math.max(12, Math.round(14 * cam.zoom))}px "Space Mono", monospace`;
-      ctx.fillText('★ 0', sc.x, sc.y - 4 * cam.zoom);
-      ctx.fillStyle = '#86EFAC';
-      ctx.font = `600 ${Math.max(9, Math.round(10 * cam.zoom))}px "Inter", sans-serif`;
+      ctx.fillText('★ 0', sc.x, sc.y - 4.5 * cam.zoom);
+      ctx.fillStyle = '#FEF9C3';
+      ctx.font = `700 ${Math.max(9, Math.round(10 * cam.zoom))}px "Space Mono", monospace`;
       ctx.fillText('AI4LL', sc.x, sc.y + 10 * cam.zoom);
+      ctx.restore();
 
       if (posterMode && !finderOpen && posterStep === 0) {
         ctx.save();
-        ctx.strokeStyle = `rgba(94, 193, 50, ${(0.35 + pulse * 0.45).toFixed(2)})`;
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = `rgba(254, 249, 195, ${(0.32 + pulse * 0.42).toFixed(2)})`;
+        ctx.lineWidth = 1.8;
         ctx.setLineDash([6, 5]);
         ctx.beginPath();
-        ctx.arc(sc.x, sc.y, sr + 14 + pulse * 8, 0, Math.PI * 2);
+        ctx.arc(sc.x, sc.y, sr * 1.42 + pulse * 7, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       }

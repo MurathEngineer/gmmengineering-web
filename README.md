@@ -2,7 +2,7 @@
 
 **Live Production:** https://gmmengineering.com/  
 **SUBÜ YAZEM × GMM Engineering — AI4LL Explorer:** https://gmmengineering.com/poweredby/yazem/  
-**Current Build:** `1209 V22 Kepler`  
+**Current Build:** `1209 V23 Helios`  
 **Stewardship:** *AI-Operated · Human-in-the-Loop (FDE — M. Murat Güneş)*
 
 ## Architecture Highlights

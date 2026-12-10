@@ -1,8 +1,16 @@
 {
-  "latest": "1209 V22 Kepler",
+  "latest": "1209 V23 Helios",
   "max_retained": 10,
   "updated_utc": "2026-12-10T08:38:00Z",
   "versions": [
+    {
+      "folder": "1209 V23 Helios",
+      "version": "V23",
+      "codename": "Helios",
+      "date": "2026-12-10",
+      "url": "/versions/1209%20V23%20Helios/",
+      "summary": "Living Synthetic Halo-Star (★ 0): Heroes-inspired breathing corona rim, Expanse Lorentz-warped spacetime ripples, luminous synthetic AI geodesic lattice with winking micro-sparks (replacing dark center disk) across both live Space Explorer & 2-page A4 brochure."
+    },
     {
       "folder": "1209 V22 Kepler",
       "version": "V22",
@@ -82,15 +90,6 @@
       "url": "/versions/1209%20V14%20Atlas/",
       "summary": "Restructured site into Alphabet-style 4-page parent umbrella architecture: concise Overview (/), dedicated Services (/services/), integrated Modular Demos Hub (/demo/), and Contact & Corporate Registry (/contact/) featuring Ziraat Bankasi TRY & EUR commercial IBANs, Cari billing info, KVKK-safe GIB Vergi Levhasi PDF/verification, and Kocaeli HQ map.",
       "updated": "2026-12-09"
-    },
-    {
-      "folder": "1208 V13 Echo",
-      "mmdd": "1208",
-      "version": "V13",
-      "codename": "Echo",
-      "url": "/versions/1208%20V13%20Echo/",
-      "summary": "Added 100% free in-browser B2B Voice Sales & Demo-Booking Agent (#voice) with Web Speech API mic/TTS (EN/TR), live B2B lead qualification card, 1-click call simulator, Google Calendar + .ics + ai@gmmengineering.com booking handoff.",
-      "updated": "2026-12-08"
     }
   ],
   "updated": "2026-12-10"

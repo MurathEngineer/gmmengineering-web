@@ -445,10 +445,25 @@
     <stop offset="100%" stop-color="#050811" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#32F000" stop-opacity="0.95"/>
-    <stop offset="40%" stop-color="#38BDF8" stop-opacity="0.35"/>
+    <stop offset="0%" stop-color="#FEF9C3" stop-opacity="0.52"/>
+    <stop offset="28%" stop-color="#32F000" stop-opacity="0.48"/>
+    <stop offset="56%" stop-color="#38BDF8" stop-opacity="0.24"/>
+    <stop offset="82%" stop-color="#0EA5E9" stop-opacity="0.06"/>
     <stop offset="100%" stop-color="#050811" stop-opacity="0"/>
   </radialGradient>
+  <radialGradient id="heliosCore" cx="42%" cy="40%" r="56%">
+    <stop offset="0%" stop-color="#BBF7D0" stop-opacity="0.55"/>
+    <stop offset="38%" stop-color="#0F3D4C" stop-opacity="0.92"/>
+    <stop offset="76%" stop-color="#0F5E46" stop-opacity="0.88"/>
+    <stop offset="93%" stop-color="#86EFAC" stop-opacity="0.92"/>
+    <stop offset="100%" stop-color="#FEF9C3" stop-opacity="0.98"/>
+  </radialGradient>
+  <linearGradient id="haloCrescent" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+    <stop offset="35%" stop-color="#FEF08A" stop-opacity="0.95"/>
+    <stop offset="70%" stop-color="#32F000" stop-opacity="0.85"/>
+    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.72"/>
+  </linearGradient>
 
   <radialGradient id="atmo0" cx="50%" cy="50%" r="50%">
     <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.52"/>
@@ -837,11 +852,29 @@
 <line x1="553.4" y1="61.8" x2="540.8" y2="56.9" stroke="#F472B6" stroke-opacity="0.026" stroke-width="0.80" stroke-linecap="round"/>
 <line x1="540.8" y1="56.9" x2="527.8" y2="52.4" stroke="#F472B6" stroke-opacity="0.012" stroke-width="0.80" stroke-linecap="round"/>
 <line x1="527.8" y1="52.4" x2="514.4" y2="48.4" stroke="#F472B6" stroke-opacity="0.003" stroke-width="0.80" stroke-linecap="round"/>
-<circle cx="370.0" cy="255.0" r="64" fill="url(#starGlow)"/>
-<circle cx="370.0" cy="255.0" r="35" fill="none" stroke="#32F000" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 4"/>
-<circle cx="370.0" cy="255.0" r="25" fill="#070D1A" stroke="#32F000" stroke-width="2.6"/>
-<text x="370.0" y="252.0" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono, monospace" font-weight="700" font-size="11.5">★ 0</text>
-<text x="370.0" y="266.0" text-anchor="middle" fill="#86EFAC" font-family="Space Mono, monospace" font-weight="700" font-size="8.0">AI4LL CORE</text>
+<polygon points="415.0,255.0 415.1,259.3 414.6,263.5 413.5,267.7 411.8,271.8 409.6,275.6 406.9,279.1 403.7,282.3 400.2,285.2 396.4,287.7 392.4,289.9 388.1,291.6 383.7,293.0 379.2,293.9 374.6,294.5 370.0,294.6 365.4,294.3 360.9,293.5 356.5,292.3 352.3,290.7 348.4,288.7 344.7,286.3 341.4,283.6 338.3,280.7 335.7,277.4 333.4,274.0 331.4,270.5 329.8,266.8 328.5,262.9 327.6,259.0 327.0,255.0 326.7,250.9 326.9,246.8 327.6,242.6 328.7,238.5 330.4,234.4 332.6,230.6 335.4,227.0 338.7,223.7 342.5,220.9 346.7,218.6 351.1,216.9 355.8,215.7 360.6,215.1 365.3,215.0 370.0,215.4 374.5,216.3 378.9,217.5 383.0,219.0 386.9,220.8 390.7,222.8 394.2,225.0 397.6,227.4 400.8,230.0 403.8,232.9 406.6,236.0 409.1,239.3 411.3,242.9 413.0,246.8 414.3,250.8" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="0.95"/>
+<polygon points="431.2,255.0 430.9,260.8 429.8,266.4 427.8,271.9 425.1,277.1 421.6,281.8 417.5,286.1 413.0,289.9 408.1,293.1 403.0,295.9 397.7,298.1 392.3,300.0 386.8,301.5 381.3,302.6 375.7,303.5 370.0,304.0 364.3,304.2 358.4,304.0 352.6,303.3 346.7,302.1 340.9,300.4 335.3,298.0 330.0,295.0 325.1,291.4 320.8,287.2 317.1,282.5 314.2,277.4 312.0,272.0 310.7,266.4 310.1,260.7 310.2,255.0 311.1,249.4 312.6,244.0 314.6,238.8 317.2,233.8 320.3,229.2 323.8,224.8 327.7,220.7 332.0,217.0 336.6,213.7 341.6,210.8 346.9,208.4 352.5,206.5 358.2,205.1 364.1,204.3 370.0,204.1 375.9,204.4 381.8,205.2 387.5,206.6 393.0,208.4 398.4,210.7 403.5,213.5 408.4,216.6 413.0,220.2 417.2,224.1 421.0,228.5 424.3,233.2 427.1,238.3 429.2,243.7 430.6,249.3" fill="none" stroke="#32F000" stroke-opacity="0.18" stroke-width="0.95"/>
+<polygon points="439.4,255.0 439.0,261.5 437.9,268.0 436.3,274.4 433.9,280.6 430.8,286.6 427.1,292.3 422.6,297.6 417.5,302.5 411.9,306.9 405.7,310.7 399.1,313.9 392.2,316.4 385.0,318.4 377.6,319.7 370.0,320.3 362.4,320.2 354.8,319.5 347.2,318.1 339.8,316.0 332.7,313.1 326.0,309.5 319.8,305.2 314.2,300.2 309.3,294.7 305.3,288.6 302.3,282.1 300.1,275.4 299.0,268.6 298.7,261.7 299.3,255.0 300.7,248.4 302.7,242.1 305.2,236.1 308.2,230.3 311.7,224.7 315.5,219.4 319.7,214.2 324.3,209.3 329.4,204.7 334.9,200.4 341.0,196.4 347.6,193.0 354.7,190.3 362.2,188.3 370.0,187.1 377.9,186.9 385.9,187.7 393.6,189.5 401.0,192.3 407.9,195.9 414.2,200.2 419.8,205.2 424.7,210.7 428.8,216.6 432.2,222.7 434.9,229.0 436.9,235.4 438.3,241.9 439.1,248.5" fill="none" stroke="#38BDF8" stroke-opacity="0.11" stroke-width="0.95"/>
+<circle cx="370.0" cy="255.0" r="76" fill="url(#starGlow)"/>
+<line x1="306.0" y1="255.0" x2="434.0" y2="255.0" stroke="#FEF9C3" stroke-opacity="0.34" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="370.0" y1="203.0" x2="370.0" y2="307.0" stroke="#86EFAC" stroke-opacity="0.30" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="332.0" y1="217.0" x2="408.0" y2="293.0" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="332.0" y1="293.0" x2="408.0" y2="217.0" stroke="#FEF08A" stroke-opacity="0.18" stroke-width="0.8" stroke-linecap="round"/>
+<circle cx="370.0" cy="255.0" r="26.5" fill="url(#heliosCore)"/>
+<ellipse cx="370.0" cy="255.0" rx="22" ry="10.5" transform="rotate(-24 370.0 255.0)" fill="none" stroke="#7DD3FC" stroke-opacity="0.34" stroke-width="0.85"/>
+<ellipse cx="370.0" cy="255.0" rx="22" ry="12.5" transform="rotate(32 370.0 255.0)" fill="none" stroke="#FDE047" stroke-opacity="0.34" stroke-width="0.85"/>
+<ellipse cx="370.0" cy="255.0" rx="22" ry="9.5" transform="rotate(84 370.0 255.0)" fill="none" stroke="#86EFAC" stroke-opacity="0.34" stroke-width="0.85"/>
+<circle cx="359.0" cy="246.0" r="1.8" fill="#FEF9C3" fill-opacity="0.92"/>
+<circle cx="382.0" cy="248.0" r="1.5" fill="#86EFAC" fill-opacity="0.92"/>
+<circle cx="378.0" cy="266.0" r="1.6" fill="#FEF9C3" fill-opacity="0.92"/>
+<circle cx="357.0" cy="262.0" r="1.3" fill="#7DD3FC" fill-opacity="0.92"/>
+<circle cx="368.0" cy="240.0" r="1.4" fill="#FFFFFF" fill-opacity="0.92"/>
+<circle cx="385.0" cy="256.0" r="1.2" fill="#FEF08A" fill-opacity="0.92"/>
+<circle cx="370.0" cy="255.0" r="27.2" fill="none" stroke="url(#haloCrescent)" stroke-width="3.2"/>
+<path d="M 351.0 236.0 A 27.2 27.2 0 0 1 394.0 243.0" fill="none" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="370.0" cy="255.0" r="30.5" fill="none" stroke="#32F000" stroke-opacity="0.42" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="370.0" y="252.5" text-anchor="middle" fill="#FFFFFF" stroke="#050811" stroke-width="2.6" paint-order="stroke" font-family="Space Mono, monospace" font-weight="700" font-size="11.5">★ 0</text>
+<text x="370.0" y="266.0" text-anchor="middle" fill="#FEF9C3" stroke="#050811" stroke-width="2.2" paint-order="stroke" font-family="Space Mono, monospace" font-weight="700" font-size="8.0">AI4LL CORE</text>
 <line x1="74" y1="76" x2="41.0" y2="61.0" stroke="#EF4444" stroke-opacity="0.72" stroke-width="2.4" stroke-linecap="round"/>
 <circle cx="74" cy="76" r="4.0" fill="#EF4444"/>
 <text x="74" y="67" text-anchor="middle" fill="#FED7AA" font-family="Space Mono, monospace" font-weight="700" font-size="7.0">MİT 10/10</text>

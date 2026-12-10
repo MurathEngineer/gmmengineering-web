@@ -1,12 +1,12 @@
 /* ==========================================================================
-   GMM Engineering — 1209 V22 Kepler
+   GMM Engineering — 1209 V23 Helios
    Service Worker: Online-First Always + Auto-Synced Offline Backup Cache
    - Never blocks live hosting updates when internet is available
    - When Offline Backup Mode is ON: runs online when reachable AND keeps
      a continuously synced local backup ready for instant offline fallback
    - Supports PURGE_AND_REFRESH for instant version-mismatch self-healing
    ========================================================================== */
-const CACHE_NAME = 'gmm-kepler-v22';
+const CACHE_NAME = 'gmm-helios-v23';
 const CORE_ASSETS = [
   '/',
   '/services/',

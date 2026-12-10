@@ -1,6 +1,6 @@
 /* ==========================================================================
    GMM Engineering × SUBÜ YAZEM — AI4LL (Artificial Intelligence for All)
-   Verified Curriculum Dataset (1209 V22 Kepler)
+   Verified Curriculum Dataset (1209 V23 Helios)
    - Numbering: Central Star 0 -> Planets 1..9 -> Moons 1.1..9.9 (Max 9 Rule)
    - Instructor Talking Keywords on Every Star & Planet
    - Data-Driven Orbital Geometry: Size=Weight | Ellipticity=Breadth | Tilt=Phase

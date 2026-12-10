@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GMM Engineering — 1209 V22 Kepler
+   GMM Engineering — 1209 V23 Helios
    Shared Shell JS:
    1. Live Hosting Version Sync on First Load (Auto-replaces stale cache!)
    2. Online-First + Pinned Offline Backup Mode + 3-Min Heartbeat Ping
@@ -11,12 +11,12 @@
 (function () {
   const PING_INTERVAL_MS = 180000; // 3 minutes
   const STORAGE_OFFLINE_KEY = 'gmm_offline_mode';
-  const STORAGE_VERSIONS_KEY = 'gmm_versions_cache_v22';
+  const STORAGE_VERSIONS_KEY = 'gmm_versions_cache_v23';
   const STORAGE_ACTIVE_BUILD = 'gmm_active_build_version';
   const STORAGE_LANG_MANUAL = 'gmm_lang_manual';
   const SESSION_GEO_KEY = 'gmm_cf_geo_loc';
   const SESSION_RELOAD_KEY = 'gmm_auto_reloaded_build';
-  const CACHE_NAME = 'gmm-kepler-v22';
+  const CACHE_NAME = 'gmm-helios-v23';
 
   const CORE_CACHE_URLS = [
     '/',
