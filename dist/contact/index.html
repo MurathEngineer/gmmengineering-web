@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K2KN9MNH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact, Corporate Registry &amp; Banking | GMM Engineering</title>
+  <meta name="description" content="Direct contact, commercial Ziraat Bank TRY & EUR IBANs, official corporate billing details, Tax Certificate verification, and Kocaeli HQ map for GMM Engineering.">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="icon" type="image/png" href="/assets/logo-bare.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/gmm-shell.css">
+  <style>
+    .channel-card {
+      background: var(--surface-white); border: 1px solid var(--line-200); border-radius: var(--radius-lg);
+      padding: 1.35rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      transition: all 0.2s var(--ease);
+    }
+    .channel-card:hover { border-color: var(--gmm-blue); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06); }
+    .channel-label { display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-500); margin-bottom: 0.2rem; }
+    .channel-val { display: block; font-size: 0.92rem; font-weight: 700; color: var(--ink-900); word-break: break-word; }
+    .channel-arrow { font-size: 1.1rem; font-weight: 700; color: var(--gmm-blue-deep); }
+
+    .bank-shell {
+      background: var(--ink-950); color: #F8FAFC; border-radius: var(--radius-xl); padding: 1.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 20px 46px rgba(11, 17, 32, 0.14);
+    }
+    .bank-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem;
+      padding-bottom: 1.25rem; margin-bottom: 1.3rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .bank-brand-tag {
+      display: inline-flex; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #FCA5A5; background: rgba(220, 38, 38, 0.16); border: 1px solid rgba(248, 113, 113, 0.35);
+      padding: 0.25rem 0.68rem; border-radius: 999px; margin-bottom: 0.55rem;
+    }
+    .bank-shell h3 { color: #FFF; font-size: 1.18rem; margin-bottom: 0.25rem; }
+    .bank-meta-line { font-size: 0.79rem; color: #CBD5E1; }
+
+    .iban-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.05rem; }
+    .iban-card {
+      background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg); padding: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .iban-card:hover { border-color: rgba(94, 193, 50, 0.55); }
+    .iban-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .currency-pill { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; padding: 0.24rem 0.65rem; border-radius: 999px; }
+    .currency-try { background: rgba(94, 193, 50, 0.18); color: #86EFAC; border: 1px solid rgba(94, 193, 50, 0.45); }
+    .currency-eur { background: rgba(59, 130, 246, 0.2); color: #93C5FD; border: 1px solid rgba(96, 165, 250, 0.45); }
+    .iban-number {
+      font-size: clamp(0.84rem, 1.3vw, 1rem); font-weight: 700; color: #FFF; letter-spacing: 0.04em;
+      background: rgba(11, 17, 32, 0.65); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm); padding: 0.7rem 0.85rem; word-break: break-all;
+    }
+    .iban-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; font-size: 0.72rem; color: #94A3B8; }
+    .copy-btn-dark { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); color: #FFF; }
+    .copy-btn-dark:hover, .copy-btn-dark.copied { background: var(--gmm-green); border-color: var(--gmm-green); color: var(--ink-950); }
+    .bank-note { margin-top: 1.1rem; padding: 0.8rem 0.95rem; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--gmm-green); font-size: 0.75rem; color: #CBD5E1; }
+
+    .registry-table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; }
+    .registry-table tr { border-bottom: 1px solid var(--line-200); }
+    .registry-table tr:last-child { border-bottom: none; }
+    .registry-table th { text-align: left; padding: 0.68rem 0.7rem 0.68rem 0; font-size: 0.73rem; color: var(--ink-500); width: 36%; vertical-align: top; }
+    .registry-table td { padding: 0.68rem 0; font-size: 0.8rem; color: var(--ink-900); font-weight: 700; vertical-align: top; }
+    .inline-val-copy { display: inline-flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .nace-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; margin-top: 1rem; }
+    .nace-item { background: var(--surface-50); border: 1px solid var(--line-200); border-radius: var(--radius-sm); padding: 0.65rem 0.75rem; font-size: 0.73rem; color: var(--ink-700); }
+    .nace-code { display: inline-block; font-size: 0.7rem; font-weight: 700; color: var(--gmm-blue-deep); background: rgba(73, 111, 190, 0.12); padding: 0.12rem 0.45rem; border-radius: 5px; margin-bottom: 0.25rem; }
+
+    .tax-cert-card { background: var(--surface-white); border: 1px solid var(--line-300); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; }
+    .tax-cert-banner { background: linear-gradient(135deg, #0F172A, #1E3A8A); color: #FFF; padding: 1.05rem 1.35rem; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+    .tax-cert-banner h3 { color: #FFF; font-size: 0.94rem; }
+    .tax-cert-body { padding: 1.35rem; display: flex; flex-direction: column; gap: 1rem; }
+    .tax-preview-frame { display: block; border: 1px solid var(--line-200); border-radius: var(--radius-md); overflow: hidden; background: var(--surface-50); transition: all 0.2s; }
+    .tax-preview-frame:hover { border-color: var(--gmm-blue); transform: translateY(-2px); }
+    .tax-preview-frame img { width: 100%; height: auto; display: block; }
+    .verify-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; background: var(--surface-50); border: 1px solid var(--line-200); border-radius: var(--radius-md); padding: 0.78rem 0.95rem; }
+    .verify-code-label { font-size: 0.66rem; color: var(--ink-500); text-transform: uppercase; letter-spacing: 0.08em; display: block; }
+    .verify-code-val { font-size: 0.94rem; font-weight: 700; color: var(--ink-900); letter-spacing: 0.06em; }
+    .tax-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .kvkk-note { font-size: 0.71rem; color: var(--ink-500); line-height: 1.5; }
+
+    .map-frame { width: 100%; height: 360px; border: 1px solid var(--line-200); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-100); }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    @media (max-width: 900px) { .iban-grid, .nace-list { grid-template-columns: 1fr; } .bank-shell { padding: 1.3rem; } }
+  </style>
+</head>
+<body id="top">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K2KN9MNH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <!-- SHARED HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-bar">
+        <a href="/" class="nav-brand" aria-label="GMM Engineering Home">
+          <img src="/assets/logo-bare.png" alt="GMM Engineering">
+          <span class="nav-parent-tag">Parent Group</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/">Overview</a>
+          <a href="/services/">Services</a>
+          <a href="/demo/">Demos</a>
+          <a href="/contact/" class="active" aria-current="page">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="translate-wrap notranslate">
+            <button type="button" id="translate-toggle" class="btn-translate notranslate" aria-expanded="false" aria-controls="translate-popover" title="Language / IP Auto-Translate">
+              <span>&#127760;</span><span class="lang-code">EN</span><span>&#9662;</span>
+            </button>
+            <div id="translate-popover" class="translate-popover notranslate" role="region" aria-label="Language Selector"></div>
+          </div>
+          <a href="/demo/" class="btn-demo-nav"><span class="live-dot"></span><span>Live Demos</span></a>
+          <a href="#payment-accounts" class="btn-primary">IBAN &amp; Tax</a>
+        </div>
+
+        <button type="button" id="mobile-toggle" class="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="/">Overview</a>
+      <a href="/services/">Services</a>
+      <a href="/demo/">Demos</a>
+      <a href="/contact/" class="active">Contact &amp; Billing</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- CONTACT HERO -->
+    <section class="hero-dark">
+      <div class="container">
+        <div class="hero-inner compact">
+          <div class="hero-kicker">
+            <span class="dot"></span>
+            <span>Contact &amp; Official Registry</span>
+          </div>
+          <h1>Direct Contact, Commercial Banking &amp; Tax Verification.</h1>
+          <p class="hero-lead">
+            Everything clients and procurement teams need in one clear place—direct channels, commercial Ziraat Bank IBANs (TRY &amp; EUR), verified tax certificate, and headquarters location.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#payment-accounts" class="btn-accent">Bank Accounts &darr;</a>
+            <a href="#corporate-registry" class="btn-outline-light">Billing &amp; Tax Certificate</a>
+            <a href="#hq-location" class="btn-outline-light">Location Map</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // DIRECT CHANNELS -->
+    <section class="section section-white" style="padding-bottom: 2rem;">
+      <div class="container">
+        <span class="section-kicker">01 // Direct Desk</span>
+        <h2 class="section-title" style="margin-bottom: 1.25rem;">Reach Us Directly.</h2>
+        <div class="tri-grid">
+          <a href="mailto:ai@gmmengineering.com" class="channel-card">
+            <div>
+              <span class="channel-label">Official Email</span>
+              <span class="channel-val">ai@gmmengineering.com</span>
+            </div>
+            <span class="channel-arrow">&rarr;</span>
+          </a>
+
+          <a href="https://wa.me/905369281587" target="_blank" rel="noopener noreferrer" class="channel-card">
+            <div>
+              <span class="channel-label">WhatsApp &amp; Phone</span>
+              <span class="channel-val">+90 536 928 15 87</span>
+            </div>
+            <span class="channel-arrow" style="color:var(--gmm-green-deep);">&rarr;</span>
+          </a>
+
+          <a href="/demo/#voice" class="channel-card">
+            <div>
+              <span class="channel-label">AI Voice Concierge</span>
+              <span class="channel-val">Schedule a Live Demo</span>
+            </div>
+            <span class="channel-arrow">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // COMMERCIAL BANKING (ZIRAAT BANKASI TRY & EUR) -->
+    <section id="payment-accounts" class="section section-white" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="bank-shell">
+          <div class="bank-top">
+            <div>
+              <span class="bank-brand-tag">Commercial Bank Accounts</span>
+              <h3>T.C. Ziraat Bankası A.Ş.</h3>
+              <p class="bank-meta-line">
+                Beneficiary: <strong style="color:#FFF;">Mehmet Murat Güneş (GMM Engineering)</strong> &middot;
+                Branch: <strong style="color:#FFF;">Derince / Kocaeli (0554)</strong> &middot;
+                SWIFT/BIC: <strong style="color:#FFF;">TCZBTR2A</strong>
+              </p>
+            </div>
+            <button
+              type="button"
+              class="copy-btn copy-btn-dark"
+              data-copy="Beneficiary: Mehmet Murat Güneş (GMM Engineering)&#10;Bank: T.C. Ziraat Bankası A.Ş. — Derince/Kocaeli Branch (0554) | SWIFT: TCZBTR2A&#10;TRY Commercial IBAN: TR800001000554560554785011&#10;EUR Commercial IBAN: TR530001000554560554785012&#10;Tax Office: Derince, Kocaeli | Tax ID: 4340895768"
+              data-copy-label="All Banking Details Copied">
+              Copy All Banking Details
+            </button>
+          </div>
+
+          <div class="iban-grid">
+            <div class="iban-card">
+              <div class="iban-head">
+                <span class="currency-pill currency-try">TRY &middot; COMMERCIAL ACCOUNT</span>
+                <span style="font-size:0.71rem;color:#94A3B8;">Domestic Wire / FAST / EFT</span>
+              </div>
+              <div class="iban-number">TR80 0001 0005 5456 0554 7850 11</div>
+              <div class="iban-foot">
+                <span>Account Type: Commercial</span>
+                <button type="button" class="copy-btn copy-btn-dark" data-copy="TR800001000554560554785011" data-copy-label="TRY IBAN Copied">Copy TRY IBAN</button>
+              </div>
+            </div>
+
+            <div class="iban-card">
+              <div class="iban-head">
+                <span class="currency-pill currency-eur">EUR &middot; COMMERCIAL ACCOUNT</span>
+                <span style="font-size:0.71rem;color:#94A3B8;">International SWIFT: TCZBTR2A</span>
+              </div>
+              <div class="iban-number">TR53 0001 0005 5456 0554 7850 12</div>
+              <div class="iban-foot">
+                <span>Account Type: Commercial</span>
+                <button type="button" class="copy-btn copy-btn-dark" data-copy="TR530001000554560554785012" data-copy-label="EUR IBAN Copied">Copy EUR IBAN</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bank-note">
+            <strong>Payment Reference:</strong> Please include your Invoice Number or Project Code in the wire description. Official electronic invoices are issued under Tax ID <strong style="color:#FFF;">4340895768</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // CORPORATE BILLING & TAX CERTIFICATE (HOSTED ON GOOGLE DRIVE) -->
+    <section id="corporate-registry" class="section section-slate">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">02 // Corporate Billing &amp; Tax Registry</span>
+            <h2 class="section-title" style="margin-bottom:0.25rem;">Invoicing Details &amp; Official Tax Certificate.</h2>
+          </div>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy="Legal Taxpayer: Mehmet Murat Güneş (GMM Engineering)&#10;Tax Office: Derince Tax Office, Kocaeli, Turkey&#10;Tax ID (VKN): 4340895768&#10;Address: Fatih Sultan Mah. Avşar Sk. No: 4, Unit 3, 41900 Derince, Kocaeli, Turkey&#10;Phone: +90 536 928 15 87 | Email: ai@gmmengineering.com&#10;Tax Certificate Verification Code: BVERL5B2WNI"
+            data-copy-label="Full Billing Info Copied">
+            Copy Billing Block
+          </button>
+        </div>
+
+        <div class="split-major" style="align-items: start;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.4rem;">
+              <h3 style="font-size:1.02rem;">Corporate Billing Registry</h3>
+              <span class="badge badge-green">ACTIVE TAXPAYER</span>
+            </div>
+
+            <table class="registry-table">
+              <tbody>
+                <tr><th>Legal Taxpayer</th><td>Mehmet Murat Güneş &mdash; GMM Engineering</td></tr>
+                <tr><th>Entity Type</th><td>Sole Proprietorship &middot; Registered 04/11/2026</td></tr>
+                <tr><th>Tax Office</th><td>Derince Tax Office Directorate (Kocaeli, Turkey)</td></tr>
+                <tr>
+                  <th>Tax ID (VKN)</th>
+                  <td>
+                    <span class="inline-val-copy">
+                      <span>4340895768</span>
+                      <button type="button" class="copy-btn" data-copy="4340895768" data-copy-label="Tax ID Copied">Copy</button>
+                    </span>
+                  </td>
+                </tr>
+                <tr><th>Tax Category</th><td>Annual Income Tax</td></tr>
+                <tr><th>Registered Office</th><td>Fatih Sultan Mah. Avşar Sk. No: 4, Unit 3, 41900 Derince, Kocaeli, Turkey</td></tr>
+                <tr><th>Address Code</th><td>3385937614</td></tr>
+                <tr><th>Billing Desk</th><td>ai@gmmengineering.com &middot; +90 536 928 15 87</td></tr>
+              </tbody>
+            </table>
+
+            <div class="nace-list">
+              <div class="nace-item"><span class="nace-code">621000</span><br>Computer programming, web, mobile, network &amp; custom software.</div>
+              <div class="nace-item"><span class="nace-code">711290</span><br>Engineering &amp; project consultancy for specialized programs.</div>
+              <div class="nace-item"><span class="nace-code">721002</span><br>Biotechnology &amp; biomedical AI research and development.</div>
+              <div class="nace-item"><span class="nace-code">711210</span><br>General technical &amp; engineering advisory services.</div>
+            </div>
+          </div>
+
+          <!-- Tax Certificate hosted cleanly on Google Drive (0 bytes on FTP) -->
+          <div class="tax-cert-card">
+            <div class="tax-cert-banner">
+              <div>
+                <span style="font-size:0.64rem;letter-spacing:0.1em;text-transform:uppercase;color:#93C5FD;display:block;">Turkish Revenue Administration (GİB)</span>
+                <h3>Official Tax Certificate</h3>
+              </div>
+              <span class="badge badge-green" style="background:rgba(94,193,50,0.2);color:#86EFAC;border-color:rgba(94,193,50,0.5);">VERIFIED</span>
+            </div>
+
+            <div class="tax-cert-body">
+              <a href="https://drive.google.com/file/d/1pd98HsKV11sTdXf5OYdfnWTtkujtSWkA/view" target="_blank" rel="noopener noreferrer" class="tax-preview-frame" title="Open KVKK-Redacted Official Tax Certificate PDF on Google Drive">
+                <img src="https://lh3.googleusercontent.com/d/18I_Ru_dpl9551DKIN8Ghi1J_cMEyYjV_" alt="GMM Engineering Official Tax Certificate (Privacy Redacted)" loading="lazy">
+              </a>
+
+              <div class="verify-strip">
+                <div>
+                  <span class="verify-code-label">GİB Verification Code</span>
+                  <span class="verify-code-val">BVERL5B2WNI</span>
+                </div>
+                <button type="button" class="copy-btn" data-copy="BVERL5B2WNI" data-copy-label="Verification Code Copied">Copy Code</button>
+              </div>
+
+              <div class="tax-actions">
+                <a href="https://drive.google.com/file/d/1pd98HsKV11sTdXf5OYdfnWTtkujtSWkA/view" target="_blank" rel="noopener noreferrer" class="btn-primary" style="flex:1;">Open Official PDF &#8599;</a>
+                <a href="https://dijital.gib.gov.tr" target="_blank" rel="noopener noreferrer" class="btn-outline-dark" style="flex:1;">Verify at GİB &#8599;</a>
+              </div>
+
+              <p class="kvkk-note">
+                Personal National ID is redacted for privacy compliance (Law No. 6698). Verify live at <strong>dijital.gib.gov.tr</strong> with Tax ID <code>4340895768</code> and Code <code>BVERL5B2WNI</code>. Document hosted via Google Drive.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // LOCATION & MAP -->
+    <section id="hq-location" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">03 // Headquarters</span>
+            <h2 class="section-title">Location &amp; Office Map.</h2>
+          </div>
+        </div>
+
+        <div class="split-minor">
+          <div class="card" style="display:flex;flex-direction:column;gap:1rem;">
+            <div>
+              <span class="badge badge-blue">Kocaeli, Turkey</span>
+              <h3 style="font-size:1.02rem;margin-top:0.55rem;">Derince Engineering Office</h3>
+            </div>
+            <p style="font-size:0.83rem;color:var(--ink-700);line-height:1.68;">
+              <strong>Fatih Sultan Mah. Avşar Sk.<br>No: 4, Unit 3<br>41900 Derince / Kocaeli, Turkey</strong>
+            </p>
+            <div style="font-size:0.77rem;color:var(--ink-600);border-top:1px solid var(--line-200);padding-top:0.8rem;display:flex;flex-direction:column;gap:0.35rem;">
+              <span><strong>Hours:</strong> Mon&ndash;Fri, 09:00&ndash;18:00 (UTC+3)</span>
+              <span><strong>Visits:</strong> By prior technical appointment</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Fatih+Sultan+Mahallesi+Avsar+Sokak+No+4+Derince+Kocaeli+Turkey" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Google Maps &#8599;</a>
+              <button type="button" class="copy-btn" data-copy="Fatih Sultan Mah. Avşar Sk. No: 4, Unit 3, 41900 Derince, Kocaeli, Turkey" data-copy-label="Address Copied">Copy Address</button>
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <iframe
+              title="GMM Engineering Headquarters — Derince, Kocaeli, Turkey"
+              src="https://maps.google.com/maps?q=Fatih+Sultan+Mahallesi+Avsar+Sokak+No+4+Derince+Kocaeli+Turkey&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-wrap"><img src="/assets/logo-bare.png" alt="GMM Engineering"></div>
+          <p style="max-width: 36ch; font-size: 0.78rem; line-height: 1.68;">
+            Parent engineering group governing AI systems, scientific platforms, industrial automation, and technical education.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/demo/">Demos Hub</a></li>
+            <li><a href="/contact/">Contact &amp; Billing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Live Portals</h4>
+          <ul class="footer-links">
+            <li><a href="/poweredby/yazem/">GMM &times; YAZEM (AI4LL) Space &#8599;</a></li>
+            <li><a href="https://apes.medscidiscovery.com/" target="_blank" rel="noopener noreferrer">APE Production &#8599;</a></li>
+            <li><a href="/poweredby/medscidiscovery/" target="_blank" rel="noopener noreferrer">MedSciDiscovery &#8599;</a></li>
+            <li><a href="/poweredby/subu/" target="_blank" rel="noopener noreferrer">SUB&Uuml; RSNA AI &#8599;</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <ul class="footer-links">
+            <li>Derince, Kocaeli, Turkey</li>
+            <li>Tax ID: 4340895768</li>
+            <li><a href="mailto:ai@gmmengineering.com">ai@gmmengineering.com</a></li>
+            <li><a href="https://wa.me/905369281587" target="_blank" rel="noopener noreferrer">+90 536 928 15 87</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <button type="button" id="active-build-btn" class="build-trigger" aria-haspopup="dialog" aria-controls="build-z-layer">
+            <span class="dot"></span>
+            <span>1209 V22 Kepler</span>
+          </button>
+        </div>
+
+        <div class="footer-bottom-center">
+          <div id="offline-dock" class="offline-dock" title="Auto-pings main server every 3 minutes. Toggle right to run 100% from local cache.">
+            <span id="ping-dot" class="ping-dot checking"></span>
+            <span style="font-weight:700;">Offline Mode</span>
+            <button type="button" id="offline-switch" class="offline-switch" role="switch" aria-checked="false" aria-label="Toggle Local Offline Cache Mode">
+              <span class="knob"></span>
+            </button>
+            <span id="ping-status" class="offline-meta">Checking...</span>
+          </div>
+        </div>
+
+        <div class="footer-bottom-right">
+          <span>&copy; 2026 GMM Engineering. All rights not reserved.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ROLLING-10 BUILD INDEX MODAL -->
+  <div id="build-z-layer" class="z-layer-backdrop" role="dialog" aria-modal="true" aria-labelledby="z-layer-title">
+    <div class="z-layer-modal">
+      <div class="z-layer-head">
+        <h3 id="z-layer-title">Build Index &mdash; Rolling 10</h3>
+        <button type="button" id="z-layer-close" class="z-layer-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="z-version-list" class="z-version-list">
+        <p style="font-size:0.78rem;color:var(--ink-400);">Loading builds...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/gmm-shell.js"></script>
+</body>
+</html>

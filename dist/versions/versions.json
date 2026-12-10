@@ -1,0 +1,97 @@
+{
+  "latest": "1209 V22 Kepler",
+  "max_retained": 10,
+  "updated_utc": "2026-12-10T08:38:00Z",
+  "versions": [
+    {
+      "folder": "1209 V22 Kepler",
+      "version": "V22",
+      "codename": "Kepler",
+      "date": "2026-12-10",
+      "url": "/versions/1209%20V22%20Kepler/",
+      "summary": "Keplerian orbital mechanics (T^2~a^3 + areal velocity), planetary atmospheres, multi-shell moon orbits, directional propellant wake trails, moon hover & sequential labels, SVG flag-only language trigger, reliable new-tab translation, and humble dynamic AI-Operated (HITL FDE) footer badge."
+    },
+    {
+      "folder": "1209 V21 Nova",
+      "mmdd": "1209",
+      "version": "V21",
+      "codename": "Nova",
+      "url": "/versions/1209%20V21%20Nova/",
+      "summary": "Added full-curriculum live translation mirror (#gt-curriculum-mirror) so all 81 sub-directory lessons (1.1-9.9), Instructor Talking Cues, Myths vs Truths, Center Spotlight, Canvas planet labels, /demo/, and assist.html translate 100% cleanly; upgraded Service Worker and shell to compare hosting versions.json on first open for automatic stale-cache self-updating; converted Offline Mode into Online-First + Pinned Offline Backup mode.",
+      "updated": "2026-12-09"
+    },
+    {
+      "folder": "1209 V20 Horizon",
+      "mmdd": "1209",
+      "version": "V20",
+      "codename": "Horizon",
+      "url": "/versions/1209%20V20%20Horizon/",
+      "summary": "Added default 3-column live interactive AI4LL poster showcase on /poweredby/yazem/ (Program Title + Area 1 Instructor FDE bio & portrait + Area 2 vertical animated 0-9 numbered progress rail syncing smoothly with center space orbital spotlight + Area 3 Right Schedule & Contact column). Mouse interaction smoothly collapses Contact to a top-right shortcut drawer and Instructor into a bottom-left circular profile avatar popover.",
+      "updated": "2026-12-09"
+    },
+    {
+      "folder": "1209 V19 Pulsar",
+      "mmdd": "1209",
+      "version": "V19",
+      "codename": "Pulsar",
+      "url": "/versions/1209%20V19%20Pulsar/",
+      "summary": "Fixed macOS Finder column vertical scroll reset via incremental DOM updates (preserving exact scroll offsets in Planets and Lessons columns on every click), added sleek dark custom scrollbars, and normalized all remaining visible module labels across curriculum, Demos Hub, and WCAG AAA Live Assist to clean 0, 1-9, and 1.1-9.9 numbering.",
+      "updated": "2026-12-09"
+    },
+    {
+      "folder": "1209 V18 Kepler",
+      "mmdd": "1209",
+      "version": "V18",
+      "codename": "Kepler",
+      "url": "/versions/1209%20V18%20Kepler/",
+      "summary": "Upgraded GMM Engineering x SUBU YAZEM AI4LL to 12pt (16px) Golden-Ratio typography, unbroken live orbital space shifting left while macOS Finder horizontal columns (0 -> 1..9 -> 1.1..9.9 -> talking keywords, Myths vs Truths & discreet footnotes) open on the right, and fixed full-page translation reload preserving active column state.",
+      "updated": "2026-12-09"
+    },
+    {
+      "folder": "1209 V17 Helios",
+      "mmdd": "1209",
+      "version": "V17",
+      "codename": "Helios",
+      "url": "/versions/1209%20V17%20Helios/",
+      "summary": "Re-architected AI4LL into a classroom presentation system (GMM Engineering x SUBU YAZEM brand order first): data-driven orbital geometry (planet size=lecture weight, ellipticity=domain breadth, azimuth tilt=track phase), close-up sliding Star & Planet hierarchies, Orange/Red Myths vs Blue Truths spectrum, and bottom-right WCAG AAA Live Accessibility QR synced via Cloudflare Worker SSE (/api/yazem-live).",
+      "updated": "2026-12-09"
+    },
+    {
+      "folder": "1209 V16 Vector",
+      "mmdd": "1209",
+      "version": "V16",
+      "codename": "Vector",
+      "url": "/versions/1209%20V16%20Vector/",
+      "summary": "Replaced raw Google Translate widget with custom zero-glitch dark/light language menu + Cloudflare /cdn-cgi/trace IP-based auto-translation (keeping source 100% English), and added Middle-Mouse Click Cartesian (0,0) Center-Lock + calm moon inspection speed on the YAZEM x AI4LL Space Explorer.",
+      "updated": "2026-12-09"
+    },
+    {
+      "folder": "1209 V15 Orbit",
+      "mmdd": "1209",
+      "version": "V15",
+      "codename": "Orbit",
+      "url": "/versions/1209%20V15%20Orbit/",
+      "summary": "Pure-English 3-tier simplification + Google Translate helper, 50MB FTP quota discipline (media hosted on Google Drive, root security hardening), 3-min server auto-ping + bottom-center Offline Cache Mode switch (sw.js), and new SUBU YAZEM x AI4LL interactive orbital space-physics curriculum (/poweredby/yazem/ + #yazem in Demos Hub) with 1 Star, 9 Planets, 81 Moons, Myth Meteors, and verified Assoc. Prof. Dr. Ali Furkan Kamanli citations.",
+      "updated": "2026-12-09"
+    },
+    {
+      "folder": "1209 V14 Atlas",
+      "mmdd": "1209",
+      "version": "V14",
+      "codename": "Atlas",
+      "url": "/versions/1209%20V14%20Atlas/",
+      "summary": "Restructured site into Alphabet-style 4-page parent umbrella architecture: concise Overview (/), dedicated Services (/services/), integrated Modular Demos Hub (/demo/), and Contact & Corporate Registry (/contact/) featuring Ziraat Bankasi TRY & EUR commercial IBANs, Cari billing info, KVKK-safe GIB Vergi Levhasi PDF/verification, and Kocaeli HQ map.",
+      "updated": "2026-12-09"
+    },
+    {
+      "folder": "1208 V13 Echo",
+      "mmdd": "1208",
+      "version": "V13",
+      "codename": "Echo",
+      "url": "/versions/1208%20V13%20Echo/",
+      "summary": "Added 100% free in-browser B2B Voice Sales & Demo-Booking Agent (#voice) with Web Speech API mic/TTS (EN/TR), live B2B lead qualification card, 1-click call simulator, Google Calendar + .ics + ai@gmmengineering.com booking handoff.",
+      "updated": "2026-12-08"
+    }
+  ],
+  "updated": "2026-12-10"
+}

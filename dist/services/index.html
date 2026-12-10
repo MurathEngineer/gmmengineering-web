@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K2KN9MNH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | GMM Engineering</title>
+  <meta name="description" content="GMM Engineering services: AI & Software Systems, International Project Governance (PMO), Industrial Automation & Energy, and Venture Deployment.">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="icon" type="image/png" href="/assets/logo-bare.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/gmm-shell.css">
+  <style>
+    .service-card { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.65rem; }
+    .service-head { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.65rem; }
+    .service-num {
+      font-size: 0.72rem; font-weight: 700; color: var(--gmm-green-deep);
+      background: rgba(94, 193, 50, 0.12); border: 1px solid rgba(94, 193, 50, 0.35);
+      padding: 0.22rem 0.6rem; border-radius: 999px;
+    }
+    .service-card h3 { font-size: 1.06rem; margin-bottom: 0.45rem; }
+    .service-card p { font-size: 0.82rem; color: var(--ink-600); line-height: 1.62; margin-bottom: 0.85rem; }
+    .deliverables-list { list-style: none; display: flex; flex-direction: column; gap: 0.42rem; border-top: 1px solid var(--line-200); padding-top: 0.85rem; }
+    .deliverables-list li { font-size: 0.78rem; color: var(--ink-800); display: flex; gap: 0.5rem; }
+    .deliverables-list li::before { content: '▸'; color: var(--gmm-green-deep); font-weight: 700; }
+    .service-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.85rem; border-top: 1px dashed var(--line-200); font-size: 0.73rem; color: var(--ink-500); }
+
+    .gate-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; }
+    .gate-step { background: var(--surface-white); border: 1px solid var(--line-200); border-radius: var(--radius-md); padding: 1.1rem; }
+    .gate-code { font-size: 0.67rem; font-weight: 700; color: var(--gmm-blue-deep); letter-spacing: 0.08em; display: block; margin-bottom: 0.25rem; }
+    .gate-step h4 { font-size: 0.86rem; margin-bottom: 0.3rem; }
+    .gate-step p { font-size: 0.74rem; color: var(--ink-600); line-height: 1.5; }
+
+    .case-card { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .case-card h3 { font-size: 1rem; margin: 0.5rem 0 0.35rem; }
+    .case-card p { font-size: 0.8rem; color: var(--ink-600); line-height: 1.6; }
+    .case-meta { display: flex; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid var(--line-200); font-size: 0.7rem; font-weight: 700; color: var(--ink-500); }
+    .case-status { color: var(--gmm-green-deep); }
+
+    .cta-banner {
+      background: var(--ink-950); color: #FFF; border-radius: var(--radius-xl); padding: 2.1rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem;
+      margin-top: 2.4rem;
+    }
+    .cta-banner h2 { color: #FFF; font-size: clamp(1.3rem, 2.2vw, 1.75rem); margin-bottom: 0.35rem; }
+    .cta-banner p { color: #CBD5E1; font-size: 0.84rem; max-width: 52ch; }
+
+    @media (max-width: 1024px) { .gate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .gate-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body id="top">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K2KN9MNH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <!-- SHARED HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-bar">
+        <a href="/" class="nav-brand" aria-label="GMM Engineering Home">
+          <img src="/assets/logo-bare.png" alt="GMM Engineering">
+          <span class="nav-parent-tag">Parent Group</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/">Overview</a>
+          <a href="/services/" class="active" aria-current="page">Services</a>
+          <a href="/demo/">Demos</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="translate-wrap notranslate">
+            <button type="button" id="translate-toggle" class="btn-translate notranslate" aria-expanded="false" aria-controls="translate-popover" title="Language / IP Auto-Translate">
+              <span>&#127760;</span><span class="lang-code">EN</span><span>&#9662;</span>
+            </button>
+            <div id="translate-popover" class="translate-popover notranslate" role="region" aria-label="Language Selector"></div>
+          </div>
+          <a href="/demo/" class="btn-demo-nav"><span class="live-dot"></span><span>Live Demos</span></a>
+          <a href="/contact/" class="btn-primary">Contact</a>
+        </div>
+
+        <button type="button" id="mobile-toggle" class="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="/">Overview</a>
+      <a href="/services/" class="active">Services</a>
+      <a href="/demo/">Demos</a>
+      <a href="/contact/">Contact &amp; Billing</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- SERVICES HERO -->
+    <section class="hero-dark">
+      <div class="container">
+        <div class="hero-inner compact">
+          <div class="hero-kicker">
+            <span class="dot"></span>
+            <span>Tier 2 // Engineering Practices &amp; Delivery</span>
+          </div>
+          <h1>Focused Engineering. Clear Scope. Verified Proof.</h1>
+          <p class="hero-lead">
+            Four contract-ready technical practices registered under official NACE codes (621000, 711290, 721002, 711210)—built for enterprise teams, R&amp;D labs, and academic partners.
+          </p>
+          <div class="hero-cta-row">
+            <a href="/contact/" class="btn-accent">Start a Conversation &rarr;</a>
+            <a href="/demo/" class="btn-outline-light">Inspect Live Systems</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 CORE PRACTICES -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Core Practices</span>
+            <h2 class="section-title">What We Engineer &amp; Govern.</h2>
+          </div>
+        </div>
+
+        <div class="two-grid">
+          <article id="ai-rd" class="card service-card">
+            <div>
+              <div class="service-head">
+                <span class="service-num">01</span>
+                <span class="badge badge-blue">NACE 621000 &middot; 721002</span>
+              </div>
+              <h3>AI Systems &amp; Software Engineering</h3>
+              <p>Production AI workflows, biomedical computer vision, and reliable C++, Python, and JavaScript systems.</p>
+              <ul class="deliverables-list">
+                <li>Clinical MRI/CT vision pipelines &amp; Grad-CAM explainability</li>
+                <li>Document extraction engines &amp; browser-native AI agents</li>
+                <li>Full-stack web, database, Linux &amp; edge API architecture</li>
+              </ul>
+            </div>
+            <div class="service-foot">
+              <span>Live proof: RSNA MRI, APE, Voice AI</span>
+              <a href="/demo/#rsna" style="color:var(--gmm-blue-deep);font-weight:700;">See Live Proof &rarr;</a>
+            </div>
+          </article>
+
+          <article id="pmo" class="card service-card">
+            <div>
+              <div class="service-head">
+                <span class="service-num">02</span>
+                <span class="badge badge-blue">NACE 711290 &middot; 711210</span>
+              </div>
+              <h3>International Program Management (PMO)</h3>
+              <p>Structured leadership across complex multi-vendor engineering contracts, budgets, and delivery gates.</p>
+              <ul class="deliverables-list">
+                <li>Stage-gate chronology &amp; live sub-task tracking</li>
+                <li>Vendor procurement, contract control &amp; risk audits</li>
+                <li>Defense, automotive &amp; infrastructure compliance</li>
+              </ul>
+            </div>
+            <div class="service-foot">
+              <span>Live proof: APE Control Room</span>
+              <a href="/demo/#ape" style="color:var(--gmm-blue-deep);font-weight:700;">Inspect PMO Flow &rarr;</a>
+            </div>
+          </article>
+
+          <article id="automation" class="card service-card">
+            <div>
+              <div class="service-head">
+                <span class="service-num">03</span>
+                <span class="badge badge-blue">NACE 711290</span>
+              </div>
+              <h3>Industrial Automation, Energy &amp; Hardware</h3>
+              <p>Turnkey electrical, mechatronic, PLC/SCADA, power systems, and embedded hardware engineering.</p>
+              <ul class="deliverables-list">
+                <li>Factory automation, PLC logic &amp; control panels</li>
+                <li>Critical UPS power systems &amp; maintenance architecture</li>
+                <li>SolidWorks/AutoCAD design &amp; Jetson / BLE edge devices</li>
+              </ul>
+            </div>
+            <div class="service-foot">
+              <span>Track record: TOGG, Metro Istanbul, Aytemiz</span>
+              <a href="/contact/" style="color:var(--gmm-blue-deep);font-weight:700;">Request Briefing &rarr;</a>
+            </div>
+          </article>
+
+          <article id="ventures" class="card service-card">
+            <div>
+              <div class="service-head">
+                <span class="service-num">04</span>
+                <span class="badge badge-green">Academy &amp; PoweredBy</span>
+              </div>
+              <h3>Venture Deployment &amp; AI Education</h3>
+              <p>Launching partner web portals, cloud edge stacks, and applied university AI training programs.</p>
+              <ul class="deliverables-list">
+                <li>SUB&Uuml; GMM &times; YAZEM (AI4LL) interactive curriculum &amp; workshops</li>
+                <li>Turnkey PoweredBy portals on Cloudflare edge routing</li>
+                <li>Versioned rolling releases with offline-ready caching</li>
+              </ul>
+            </div>
+            <div class="service-foot">
+              <span>Live proof: YAZEM AI4LL &amp; MedSciDiscovery</span>
+              <a href="/poweredby/yazem/" style="color:var(--gmm-green-deep);font-weight:700;">Open YAZEM Space &#8599;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-GATE DELIVERY MODEL -->
+    <section class="section section-slate">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Execution Rhythm</span>
+            <h2 class="section-title">Five-Gate Delivery Model.</h2>
+          </div>
+        </div>
+
+        <div class="gate-grid">
+          <div class="gate-step"><span class="gate-code">GATE 00</span><h4>Scope</h4><p>Clear objectives, constraints, and measurable KPIs.</p></div>
+          <div class="gate-step"><span class="gate-code">GATE 01</span><h4>Design</h4><p>Architecture lock, vendor map, and timeline.</p></div>
+          <div class="gate-step"><span class="gate-code">GATE 02</span><h4>Build</h4><p>Rapid engineering sprints across code, AI, and field hardware.</p></div>
+          <div class="gate-step"><span class="gate-code">GATE 03</span><h4>Verify</h4><p>Leak-free validation, field QA, and audit evidence.</p></div>
+          <div class="gate-step"><span class="gate-code">GATE 04</span><h4>Live</h4><p>Versioned rollout, monitoring, and team handover.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFIED TRACK RECORD -->
+    <section id="track-record" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Track Record</span>
+            <h2 class="section-title">Verified Institutional Delivery.</h2>
+          </div>
+        </div>
+
+        <div class="two-grid">
+          <article class="card case-card">
+            <div>
+              <span class="badge badge-blue">Automotive</span>
+              <h3>TOGG / Robo Automation</h3>
+              <p>Senior systems engineering, automation infrastructure, and multi-discipline PMO supporting domestic EV manufacturing.</p>
+            </div>
+            <div class="case-meta"><span>CASE 01</span><span class="case-status">DELIVERED</span></div>
+          </article>
+
+          <article class="card case-card">
+            <div>
+              <span class="badge badge-blue">Defense</span>
+              <h3>NATO / OTAN &mdash; Kabul</h3>
+              <p>Military base radio station engineering executed under NATO operational standards; awarded official Letter of Appreciation.</p>
+            </div>
+            <div class="case-meta"><span>CASE 02</span><span class="case-status">AWARDED</span></div>
+          </article>
+
+          <article class="card case-card">
+            <div>
+              <span class="badge badge-blue">Infrastructure</span>
+              <h3>Metro Istanbul &amp; Energy</h3>
+              <p>Applied R&amp;D, industrial UPS architecture, and contract administration across high-availability transit and power plants.</p>
+            </div>
+            <div class="case-meta"><span>CASE 03</span><span class="case-status">VERIFIED</span></div>
+          </article>
+
+          <article class="card case-card">
+            <div>
+              <span class="badge badge-green">AI &amp; Education</span>
+              <h3>SUB&Uuml; YAZEM &amp; MedSciDiscovery</h3>
+              <p>Live clinical knee MRI AI portal, scientific publishing automation (APE), and the interactive AI4LL curriculum.</p>
+            </div>
+            <div class="case-meta"><span>CASE 04</span><span class="case-status">LIVE</span></div>
+          </article>
+        </div>
+
+        <div class="cta-banner">
+          <div>
+            <h2>Want Technical Proof Before We Talk?</h2>
+            <p>Inspect our live working platforms in the Demos Hub, or open Contact for direct email, WhatsApp, and corporate registry details.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
+            <a href="/demo/" class="btn-accent">Open Live Demos &rarr;</a>
+            <a href="/contact/" class="btn-outline-light">Contact &amp; Billing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-wrap"><img src="/assets/logo-bare.png" alt="GMM Engineering"></div>
+          <p style="max-width: 36ch; font-size: 0.78rem; line-height: 1.68;">
+            Parent engineering group governing AI systems, scientific platforms, industrial automation, and technical education.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/demo/">Demos Hub</a></li>
+            <li><a href="/contact/">Contact &amp; Billing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Live Portals</h4>
+          <ul class="footer-links">
+            <li><a href="/poweredby/yazem/">GMM &times; YAZEM (AI4LL) Space &#8599;</a></li>
+            <li><a href="https://apes.medscidiscovery.com/" target="_blank" rel="noopener noreferrer">APE Production &#8599;</a></li>
+            <li><a href="/poweredby/medscidiscovery/" target="_blank" rel="noopener noreferrer">MedSciDiscovery &#8599;</a></li>
+            <li><a href="/poweredby/subu/" target="_blank" rel="noopener noreferrer">SUB&Uuml; RSNA AI &#8599;</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <ul class="footer-links">
+            <li>Derince, Kocaeli, Turkey</li>
+            <li>Tax ID: 4340895768</li>
+            <li><a href="mailto:ai@gmmengineering.com">ai@gmmengineering.com</a></li>
+            <li><a href="https://wa.me/905369281587" target="_blank" rel="noopener noreferrer">+90 536 928 15 87</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <button type="button" id="active-build-btn" class="build-trigger" aria-haspopup="dialog" aria-controls="build-z-layer">
+            <span class="dot"></span>
+            <span>1209 V22 Kepler</span>
+          </button>
+        </div>
+
+        <div class="footer-bottom-center">
+          <div id="offline-dock" class="offline-dock" title="Auto-pings main server every 3 minutes. Toggle right to run 100% from local cache.">
+            <span id="ping-dot" class="ping-dot checking"></span>
+            <span style="font-weight:700;">Offline Mode</span>
+            <button type="button" id="offline-switch" class="offline-switch" role="switch" aria-checked="false" aria-label="Toggle Local Offline Cache Mode">
+              <span class="knob"></span>
+            </button>
+            <span id="ping-status" class="offline-meta">Checking...</span>
+          </div>
+        </div>
+
+        <div class="footer-bottom-right">
+          <span>&copy; 2026 GMM Engineering. All rights not reserved.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ROLLING-10 BUILD INDEX MODAL -->
+  <div id="build-z-layer" class="z-layer-backdrop" role="dialog" aria-modal="true" aria-labelledby="z-layer-title">
+    <div class="z-layer-modal">
+      <div class="z-layer-head">
+        <h3 id="z-layer-title">Build Index &mdash; Rolling 10</h3>
+        <button type="button" id="z-layer-close" class="z-layer-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="z-version-list" class="z-version-list">
+        <p style="font-size:0.78rem;color:var(--ink-400);">Loading builds...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/gmm-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,2728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K2KN9MNH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMM Engineering × SUBÜ YAZEM | AI4LL Orbital Classroom</title>
+  <meta name="description" content="Continuous orbital classroom presentation for GMM Engineering × SUBÜ YAZEM AI4LL: 12pt Golden-Ratio readability, unbroken live space on the left, macOS Finder horizontal columns (0 → 1..9 → 1.1..9.9), talking keywords, Myths vs Truths, discreet verified footnotes, and live Accessibility QR sync.">
+  <meta name="theme-color" content="#060911">
+  <link rel="icon" type="image/png" href="/assets/logo-bare.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/gmm-shell.css">
+  <style>
+    /* ========================================================================
+       GOLDEN RATIO TYPOGRAPHY SCALE (Base 12pt = 16px, φ = 1.618)
+       ======================================================================== */
+    :root {
+      --t-cap: 0.8125rem;     /* 13px — crisp footnotes & micro-labels */
+      --t-body: 1rem;         /* 16px = 12pt — general readable concept text */
+      --t-sub: 1.272rem;      /* 20.4px = 16 × √φ — column & section titles */
+      --t-h2: 1.618rem;       /* 25.9px = 16 × φ — active planet/star heading */
+      --t-h1: clamp(1.75rem, 2.8vw, 2.618rem); /* up to 41.9px = 16 × φ² */
+    }
+
+    html, body {
+      background: #060911;
+      color: #F1F5F9;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-size: 16px; /* 12pt standard readability */
+      line-height: 1.6;
+      height: 100%;
+      overflow: hidden;
+    }
+    .mono { font-family: 'Space Mono', ui-monospace, monospace; }
+
+    .classroom-app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* APE DUAL-LOGO HEADER: GMM FIRST (LEFT) — SUBÜ YAZEM (RIGHT) */
+    .ape-bar {
+      height: 62px;
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0 1.15rem;
+      background: rgba(9, 14, 26, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      z-index: 60;
+    }
+    .dual-left, .dual-right { display: inline-flex; align-items: center; gap: 0.6rem; }
+    .logo-pill {
+      display: inline-flex; align-items: center;
+      background: #FFFFFF; padding: 4px 10px; border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .logo-pill img { height: 28px; width: auto; display: block; }
+    .ape-center { text-align: center; min-width: 0; }
+    .ape-title {
+      font-size: 1rem; font-weight: 800; color: #FFFFFF; letter-spacing: -0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ape-sub {
+      font-size: 0.78rem; color: #94A3B8;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .nav-pill-dark {
+      font-size: 0.8125rem; font-weight: 600; color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.36rem 0.8rem; border-radius: 999px; transition: all 0.18s; white-space: nowrap;
+    }
+    .nav-pill-dark:hover { border-color: var(--gmm-green); color: #FFFFFF; }
+
+    /* TOP BREADCRUMB / THREAD CONTINUITY BAR */
+    .thread-bar {
+      min-height: 46px;
+      flex-shrink: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 1.15rem;
+      background: rgba(11, 17, 32, 0.94);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      z-index: 50;
+    }
+    .thread-crumbs {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+      font-size: 0.88rem; font-weight: 600; color: #CBD5E1;
+    }
+    .crumb-btn {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #E2E8F0; border-radius: 999px; padding: 0.28rem 0.78rem; font-size: 0.82rem; font-weight: 600;
+      transition: all 0.16s;
+    }
+    .crumb-btn:hover { border-color: #60A5FA; color: #FFFFFF; }
+    .crumb-btn.active { background: var(--gmm-green); color: #060911; border-color: var(--gmm-green); font-weight: 700; }
+    .crumb-sep { color: #64748B; }
+    .thread-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+
+    /* ========================================================================
+       CONTINUOUS LIVE SPACE + OVERLAID MAC FINDER HORIZONTAL COLUMNS
+       Space Canvas NEVER disappears — it shifts cleanly left when Finder opens!
+       ======================================================================== */
+    .stage-root {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 38% 50%, rgba(56, 189, 248, 0.08), transparent 48%),
+        radial-gradient(circle at 60% 62%, rgba(94, 193, 50, 0.05), transparent 42%),
+        #060911;
+    }
+    #orbit-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      z-index: 5;
+    }
+    #orbit-canvas:active { cursor: grabbing; }
+
+    /* Subtle floating hint & quick zoom controls on left space area */
+    .space-hud-tl {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.9rem;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      pointer-events: none;
+      max-width: 440px;
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+    .stage-root.poster-mode .space-hud-tl {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+    .hud-pill {
+      pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(9, 14, 26, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 10px;
+      padding: 0.42rem 0.8rem;
+      font-size: 0.8125rem;
+      color: #E2E8F0;
+      backdrop-filter: blur(8px);
+    }
+    .space-hud-bl {
+      position: absolute;
+      left: 4.85rem;
+      bottom: 0.95rem;
+      z-index: 15;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+    .stage-root.poster-mode .space-hud-bl {
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+    }
+    .ctrl-btn {
+      font-size: 0.8125rem; font-weight: 600; color: #E2E8F0;
+      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 999px; padding: 0.36rem 0.8rem; backdrop-filter: blur(8px);
+      transition: all 0.16s;
+    }
+    .ctrl-btn:hover { border-color: var(--gmm-green); color: #FFFFFF; }
+    .ctrl-btn.active { background: var(--gmm-green); color: #060911; border-color: var(--gmm-green); font-weight: 700; }
+
+    /* ========================================================================
+       DEFAULT INTERACTIVE POSTER (3-COLUMN LAYOUT: INSTRUCTOR | SPACE+RAIL | CONTACT)
+       Automatically collapses on mouse interaction -> Contact hides right,
+       Instructor collapses to bottom-left circular profile avatar!
+       ======================================================================== */
+    .poster-left {
+      position: absolute;
+      left: 0.9rem;
+      top: 0.75rem;
+      bottom: 0.75rem;
+      width: 306px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      overflow-y: auto;
+      padding-right: 4px;
+      opacity: 0;
+      transform: translate(-18px, 14px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stage-root.poster-mode .poster-left {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+      pointer-events: auto;
+    }
+    .poster-left, .poster-right {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+    }
+    .poster-left::-webkit-scrollbar, .poster-right::-webkit-scrollbar { width: 5px; }
+    .poster-left::-webkit-scrollbar-thumb, .poster-right::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3); border-radius: 999px;
+    }
+
+    .poster-card {
+      background: rgba(9, 14, 26, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 0.78rem 0.9rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+    .poster-brand-card {
+      border-top: 3px solid #5EC132;
+      background: linear-gradient(155deg, rgba(14, 24, 42, 0.92), rgba(9, 14, 26, 0.88));
+    }
+    .poster-kicker {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #86EFAC;
+      margin-bottom: 0.18rem;
+    }
+    .poster-h1 {
+      font-size: 1.48rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+    .poster-sub {
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      margin-top: 0.2rem;
+      line-height: 1.38;
+    }
+
+    /* AREA 1: INSTRUCTOR CARD (GMM Engineering — FDE) */
+    .inst-head {
+      display: flex;
+      align-items: center;
+      gap: 0.68rem;
+      margin-bottom: 0.45rem;
+    }
+    .inst-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #5EC132;
+      box-shadow: 0 0 14px rgba(94, 193, 50, 0.35);
+      background: #0F172A;
+      flex-shrink: 0;
+    }
+    .inst-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+    .inst-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #86EFAC;
+      margin-top: 0.12rem;
+    }
+    .inst-bio {
+      font-size: 0.76rem;
+      color: #CBD5E1;
+      line-height: 1.44;
+      margin-bottom: 0.4rem;
+    }
+    .inst-meta {
+      font-size: 0.7rem;
+      color: #94A3B8;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding-top: 0.38rem;
+      line-height: 1.42;
+    }
+    .inst-meta strong { color: #E2E8F0; }
+
+    /* AREA 2A: VERTICAL ANIMATED NUMBERED ORBIT RAIL (0 -> 1..9 WITH GLOWING LINE) */
+    .rail-card {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 0.68rem 0.75rem;
+    }
+    .rail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+    }
+    .rail-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      padding-left: 0.1rem;
+    }
+    .rail-track {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .rail-fill {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      width: 2px;
+      height: 0%;
+      background: linear-gradient(180deg, #5EC132, #38BDF8);
+      box-shadow: 0 0 10px rgba(94, 193, 50, 0.75);
+      border-radius: 2px;
+      pointer-events: none;
+      transition: height 0.65s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
+    }
+    .rail-item {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 0.58rem;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 0.22rem 0.45rem 0.22rem 0.12rem;
+      color: #CBD5E1;
+      font-size: 0.8rem;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rail-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+    }
+    .rail-item.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(134, 239, 172, 0.42);
+      color: #FFFFFF;
+      font-weight: 700;
+      transform: translateX(3px);
+    }
+    .rail-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #0B1120;
+      color: #E2E8F0;
+      border: 2px solid rgba(148, 163, 184, 0.45);
+      flex-shrink: 0;
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rail-item.passed .rail-dot {
+      border-color: rgba(94, 193, 50, 0.7);
+      color: #86EFAC;
+    }
+    .rail-item.active .rail-dot {
+      transform: scale(1.16);
+      color: #FFFFFF;
+      box-shadow: 0 0 14px currentColor;
+    }
+    .rail-label {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rail-arrow {
+      font-size: 0.85rem;
+      opacity: 0;
+      color: #86EFAC;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .rail-item.active .rail-arrow, .rail-item:hover .rail-arrow {
+      opacity: 1;
+      transform: translateX(2px);
+    }
+
+    /* AREA 2B: CENTER-BOTTOM ANIMATED LESSON SUMMARY SPOTLIGHT (IN MIDDLE SPACE ZONE) */
+    .poster-center-card {
+      position: absolute;
+      left: 50%;
+      bottom: 0.85rem;
+      transform: translate(-50%, 20px);
+      width: min(510px, calc(100% - 630px));
+      min-width: 310px;
+      z-index: 18;
+      background: rgba(9, 14, 26, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      border-top-width: 3px;
+      border-radius: 16px;
+      padding: 0.85rem 1.05rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+    }
+    .stage-root.poster-mode .poster-center-card {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+    .spot-anim {
+      animation: spotFadeSlide 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes spotFadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .spot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .spot-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.25;
+      margin-bottom: 0.3rem;
+    }
+    .spot-desc {
+      font-size: 0.84rem;
+      color: #E2E8F0;
+      line-height: 1.48;
+      margin-bottom: 0.55rem;
+    }
+    .spot-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .spot-progress {
+      height: 3px;
+      width: 100%;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.55rem;
+    }
+    .spot-progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5EC132, #38BDF8);
+    }
+
+    /* AREA 3: RIGHT CONTACT & SCHEDULE COLUMN (HIDES TO RIGHT ON INTERACTION!) */
+    .poster-right {
+      position: absolute;
+      right: 0.9rem;
+      top: 0.75rem;
+      max-height: calc(100% - 128px);
+      width: 278px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      overflow-y: auto;
+      opacity: 0;
+      transform: translateX(118%);
+      pointer-events: none;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+    }
+    .stage-root.poster-mode .poster-right {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .poster-right.drawer-open {
+      z-index: 42;
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.79rem;
+      color: #E2E8F0;
+      padding: 0.32rem 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      line-height: 1.38;
+    }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-row a { color: #93C5FD; font-weight: 600; word-break: break-word; }
+    .contact-row a:hover { color: #FFFFFF; text-decoration: underline; }
+    .contact-ico { font-size: 0.88rem; width: 18px; text-align: center; flex-shrink: 0; }
+
+    /* TOP-RIGHT CONTACT SHORTCUT TAB (APPEARS WHEN CONTACT HIDES TO RIGHT!) */
+    .contact-fab {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.9rem;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(96, 165, 250, 0.48);
+      color: #E2E8F0;
+      border-radius: 999px;
+      padding: 0.42rem 0.88rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .contact-fab:hover { border-color: #5EC132; color: #FFFFFF; transform: translateY(-1px); }
+    .stage-root.poster-mode .contact-fab,
+    .stage-root.finder-active .contact-fab {
+      opacity: 0;
+      transform: translateX(30px);
+      pointer-events: none;
+    }
+
+    /* BOTTOM-LEFT CIRCULAR INSTRUCTOR PROFILE AVATAR BUTTON (REPRESENTING INSTRUCTOR!) */
+    .instructor-fab {
+      position: absolute;
+      left: 0.9rem;
+      bottom: 0.82rem;
+      z-index: 32;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, #5EC132, #38BDF8);
+      border: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 16px rgba(94, 193, 50, 0.38);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+    .instructor-fab:hover { transform: scale(1.08); }
+    .instructor-fab img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0B1120;
+      display: block;
+    }
+    .instructor-fab-tag {
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0B1120;
+      color: #86EFAC;
+      border: 1px solid #5EC132;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      font-weight: 700;
+      padding: 0 0.32rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .stage-root.poster-mode .instructor-fab {
+      opacity: 0;
+      transform: scale(0.6);
+      pointer-events: none;
+    }
+
+    /* FLOATING INSTRUCTOR PROFILE POPOVER (OPENS FROM BOTTOM-LEFT AVATAR!) */
+    .instructor-popover {
+      position: absolute;
+      left: 0.9rem;
+      bottom: 4.65rem;
+      width: 315px;
+      max-width: calc(100% - 1.8rem);
+      z-index: 42;
+      background: rgba(9, 14, 26, 0.95);
+      border: 1px solid rgba(94, 193, 50, 0.5);
+      border-radius: 16px;
+      padding: 1rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
+      opacity: 0;
+      transform: translateY(14px) scale(0.95);
+      pointer-events: none;
+      transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .instructor-popover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    @media (max-width: 1120px) {
+      .poster-left, .poster-right { width: 256px; }
+      .poster-center-card { width: min(440px, calc(100% - 540px)); }
+    }
+    @media (max-width: 960px) {
+      .poster-left, .poster-right, .poster-center-card { display: none; }
+      .poster-right.drawer-open { display: flex; width: min(300px, calc(100% - 1.8rem)); }
+      .stage-root.poster-mode .instructor-fab,
+      .stage-root.poster-mode .contact-fab,
+      .stage-root.poster-mode .space-hud-bl {
+        opacity: 1; transform: none; pointer-events: auto;
+      }
+    }
+
+    /* ========================================================================
+       macOS FINDER HORIZONTAL COLUMN EXPLORER (RIGHT SIDE — SPACE STAYS LIVE ON LEFT!)
+       ======================================================================== */
+    .finder-shell {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 66%;
+      max-width: calc(100% - 260px);
+      z-index: 25;
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      overflow-y: hidden;
+      background: rgba(9, 14, 26, 0.86);
+      border-left: 1px solid rgba(148, 163, 184, 0.22);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transform: translateX(102%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.34s var(--ease), opacity 0.28s var(--ease);
+    }
+    .finder-shell.open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .finder-col {
+      flex: 0 0 340px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid rgba(148, 163, 184, 0.16);
+      min-width: 280px;
+    }
+    .finder-col.col-planets { flex: 0 0 355px; }
+    .finder-col.col-planets.compact { flex: 0 0 275px; }
+    .finder-col.col-moons { flex: 0 0 365px; }
+    .finder-col.col-detail { flex: 1 0 380px; border-right: none; }
+
+    .col-head {
+      padding: 1rem 1.15rem 0.85rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+    .col-kicker {
+      display: block;
+      font-size: var(--t-cap);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #86EFAC;
+      margin-bottom: 0.2rem;
+    }
+    .col-title {
+      font-size: var(--t-sub);
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+    .col-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.75rem 0.85rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .col-body, .finder-shell {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.34) rgba(15, 23, 42, 0.45);
+    }
+    .col-body::-webkit-scrollbar, .finder-shell::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .col-body::-webkit-scrollbar-track, .finder-shell::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .col-body::-webkit-scrollbar-thumb, .finder-shell::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.34);
+      border-radius: 999px;
+    }
+    .col-body::-webkit-scrollbar-thumb:hover, .finder-shell::-webkit-scrollbar-thumb:hover {
+      background: rgba(94, 193, 50, 0.72);
+    }
+
+    /* Finder Row Items (12pt = 16px Golden Ratio Readability!) */
+    .f-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-left-width: 4px;
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem;
+      color: #F1F5F9;
+      transition: all 0.16s var(--ease);
+    }
+    .f-row:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .f-row.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(134, 239, 172, 0.65);
+    }
+    .f-orb {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Mono', monospace; font-size: 0.9rem; font-weight: 700; color: #FFFFFF;
+      background: #0B1120; flex-shrink: 0; margin-top: 2px;
+    }
+    .f-content { flex: 1; min-width: 0; }
+    .f-title {
+      display: block;
+      font-size: var(--t-body); /* 16px = 12pt */
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.35;
+      margin-bottom: 0.3rem;
+    }
+    .f-chev {
+      color: #64748B;
+      font-size: 1.2rem;
+      line-height: 1;
+      align-self: center;
+      flex-shrink: 0;
+    }
+    .f-row.active .f-chev { color: #86EFAC; }
+
+    /* Talking Keyword Pills (Color-Matched to Planet) */
+    .kw-wrap { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.2rem; }
+    .kw-pill {
+      font-size: var(--t-cap); /* 13px crisp */
+      font-weight: 600;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #E2E8F0;
+      white-space: nowrap;
+    }
+
+    /* Moon Row (1.1 .. 1.9) */
+    .m-row {
+      display: flex; align-items: flex-start; gap: 0.65rem; width: 100%; text-align: left;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 11px;
+      padding: 0.72rem 0.85rem;
+      color: #E2E8F0;
+      font-size: var(--t-body); /* 16px = 12pt */
+      line-height: 1.45;
+      transition: all 0.16s;
+    }
+    .m-row:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+    .m-row.active {
+      background: rgba(94, 193, 50, 0.16);
+      border-color: rgba(94, 193, 50, 0.65);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .m-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem; font-weight: 700;
+      color: #86EFAC;
+      background: rgba(94, 193, 50, 0.14);
+      padding: 0.15rem 0.48rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Column 3: Instructor Cue Card + Myths vs Truths + Discreet Footnotes */
+    .cue-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 1.15rem;
+    }
+    .cue-h2 {
+      font-size: var(--t-h2); /* 26px = 16 × φ */
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.24;
+      margin-bottom: 0.55rem;
+    }
+    .cue-p {
+      font-size: var(--t-body); /* 16px = 12pt */
+      color: #E2E8F0;
+      line-height: 1.62;
+      margin-bottom: 0.8rem;
+    }
+    .cue-outcome {
+      font-size: var(--t-body);
+      color: #86EFAC;
+      font-weight: 600;
+      padding: 0.65rem 0.85rem;
+      background: rgba(94, 193, 50, 0.1);
+      border-left: 3px solid #5EC132;
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+    }
+    .cue-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.45rem;
+      font-size: var(--t-body);
+      color: #E2E8F0;
+    }
+
+    /* Myths (Orange/Red Left) vs Truths (Blue Right) */
+    .mt-stack { display: flex; flex-direction: column; gap: 0.65rem; }
+    .mt-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+    .mt-box {
+      border-radius: 11px;
+      padding: 0.78rem 0.9rem;
+      border-width: 1px;
+      border-style: solid;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #F8FAFC;
+    }
+    .mt-top {
+      display: flex; justify-content: space-between; gap: 0.4rem;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Discreet Academic Footnote Pills (Non-Intrusive Reference Only!) */
+    .fn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .fn-chip {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: var(--t-cap); font-weight: 600;
+      color: #93C5FD;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      border-radius: 999px;
+      padding: 0.26rem 0.68rem;
+      transition: all 0.16s;
+    }
+    .fn-chip:hover { background: #3B82F6; color: #FFFFFF; }
+    .fn-chip.paper { color: #C4B5FD; background: rgba(139, 92, 246, 0.14); border-color: rgba(167, 139, 250, 0.38); }
+    .fn-chip.paper:hover { background: #7C3AED; color: #FFFFFF; }
+
+    /* BOTTOM-RIGHT ACCESSIBILITY QR WIDGET */
+    .qr-dock {
+      position: fixed;
+      right: 1rem;
+      bottom: 52px;
+      z-index: 65;
+      display: flex; align-items: center; gap: 0.55rem;
+      background: rgba(9, 14, 26, 0.95);
+      border: 1px solid rgba(94, 193, 50, 0.55);
+      border-radius: 14px;
+      padding: 0.42rem 0.68rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+    .qr-dock:hover { border-color: #86EFAC; transform: translateY(-1px); }
+    .qr-thumb { width: 44px; height: 44px; border-radius: 7px; background: #FFFFFF; padding: 3px; flex-shrink: 0; }
+    .qr-dock-title { display: block; font-size: 0.78rem; font-weight: 700; color: #FFFFFF; text-align: left; }
+    .qr-dock-sub { display: block; font-size: 0.7rem; color: #86EFAC; text-align: left; }
+
+    .qr-modal-backdrop {
+      position: fixed; inset: 0; z-index: 160;
+      background: rgba(6, 9, 17, 0.84); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 1.25rem;
+    }
+    .qr-modal-backdrop.open { display: flex; }
+    .qr-modal {
+      width: 100%; max-width: 460px;
+      background: #0F172A; border: 1px solid rgba(94, 193, 50, 0.55);
+      border-radius: 20px; padding: 1.7rem; text-align: center;
+    }
+    .qr-modal h3 { color: #FFFFFF; font-size: var(--t-sub); margin-bottom: 0.45rem; }
+    .qr-modal p { color: #CBD5E1; font-size: 0.92rem; line-height: 1.58; margin-bottom: 1rem; }
+    .qr-big-frame { width: 240px; height: 240px; margin: 0 auto 1rem; background: #FFFFFF; padding: 10px; border-radius: 14px; }
+    .qr-big-frame img { width: 100%; height: 100%; display: block; }
+
+    /* COMPACT FOOTER WITH BOTTOM-CENTER OFFLINE SWITCH */
+    .space-footer {
+      height: 44px; flex-shrink: 0;
+      background: rgba(9, 14, 26, 0.97);
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 0 1rem;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.75rem;
+      font-size: 0.78rem; color: #94A3B8; z-index: 60;
+    }
+
+    @media (max-width: 1024px) {
+      .finder-shell { width: 100%; max-width: 100%; }
+      .mt-pair { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .ape-sub, .foot-right-hide { display: none; }
+      .space-footer { height: auto; padding: 0.45rem 0.7rem; grid-template-columns: 1fr; justify-items: center; }
+      .qr-dock { bottom: 68px; right: 0.6rem; }
+      .qr-dock-text { display: none; }
+    }
+  </style>
+</head>
+<body class="theme-cosmic">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K2KN9MNH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <div class="classroom-app">
+    <!-- APE DUAL-LOGO HEADER: GMM FIRST (LEFT) — SUBÜ YAZEM (RIGHT) -->
+    <header class="ape-bar">
+      <div class="dual-left">
+        <a href="/" class="logo-pill" aria-label="GMM Engineering Home">
+          <img src="/assets/logo-bare.png" alt="GMM Engineering">
+        </a>
+        <a href="/demo/" class="nav-pill-dark">&larr; Demos</a>
+      </div>
+
+      <div class="ape-center">
+        <div class="ape-title">GMM Engineering &times; SUB&Uuml; YAZEM &mdash; AI4LL</div>
+        <div class="ape-sub">Continuous Orbital Space &middot; 0 Star &middot; 1&ndash;9 Planets &middot; 1.1&ndash;9.9 Lessons</div>
+      </div>
+
+      <div class="dual-right">
+        <div class="translate-wrap notranslate">
+          <button type="button" id="translate-toggle" class="nav-pill-dark notranslate" aria-expanded="false" aria-controls="translate-popover">&#127760; EN &#9662;</button>
+          <div id="translate-popover" class="translate-popover notranslate" role="region" aria-label="Language Selector"></div>
+        </div>
+        <a href="https://yazem.subu.edu.tr/" target="_blank" rel="noopener noreferrer" class="logo-pill" title="SUBÜ YAZEM">
+          <img src="https://lh3.googleusercontent.com/d/1R338qkpal2ZJxHL68F4mBdxwRCxznzlK" alt="SUBÜ YAZEM Logo">
+        </a>
+      </div>
+    </header>
+
+    <!-- THREAD CONTINUITY BREADCRUMB BAR -->
+    <nav class="thread-bar" aria-label="Presentation Navigation">
+      <div id="thread-crumbs" class="thread-crumbs"></div>
+      <div class="thread-actions">
+        <button type="button" id="btn-poster-toggle" class="crumb-btn" title="Toggle Default Interactive Poster Showcase">&#10022; Poster</button>
+        <button type="button" id="btn-contact-bar" class="crumb-btn" style="display:none;" title="Toggle Contact &amp; Schedule Panel">&#9993; Contact</button>
+        <button type="button" id="btn-myths" class="crumb-btn">&#9732; Myths vs. Truths</button>
+        <button type="button" id="btn-prev" class="crumb-btn" title="Previous (Left Arrow)">&larr; Prev</button>
+        <button type="button" id="btn-next" class="crumb-btn" title="Next (Right Arrow)">Next &rarr;</button>
+        <button type="button" id="btn-close-finder" class="crumb-btn" style="display:none;">Full Space &times;</button>
+      </div>
+    </nav>
+
+    <!-- UNBROKEN CONTINUOUS SPACE + 3-COLUMN INTERACTIVE POSTER + MAC FINDER HORIZONTAL COLUMNS -->
+    <div class="stage-root poster-mode" id="stage-root">
+      <canvas id="orbit-canvas" aria-label="Continuous Orbital Curriculum Map"></canvas>
+
+      <!-- DEFAULT LANDING AREA 1 & 2A: LEFT COLUMN (PROGRAM TITLE + INSTRUCTOR + ANIMATED 0-9 RAIL) -->
+      <aside id="poster-left" class="poster-left" aria-label="Program Poster and Orbital Track">
+        <div class="poster-card poster-brand-card">
+          <span class="poster-kicker">GMM ENGINEERING &times; SUB&Uuml; YAZEM</span>
+          <div class="poster-h1">AI4LL &mdash; AI for All</div>
+          <div class="poster-sub">From Foundations to Applied Systems &middot; Zero-Prerequisite Seminar Series</div>
+        </div>
+
+        <!-- AREA 1: INSTRUCTOR CARD (GMM Engineering — FDE) -->
+        <div class="poster-card" id="poster-instructor-card">
+          <span class="poster-kicker" style="color:#93C5FD;margin-bottom:0.35rem;">01 // INSTRUCTOR</span>
+          <div class="inst-head">
+            <img class="inst-avatar" id="poster-inst-avatar" src="https://lh3.googleusercontent.com/d/1l9o8spoyl9iJ_Wwyw2woJzncfBrb8inQ" alt="M. Murat Güneş — GMM Engineering FDE">
+            <div>
+              <div class="inst-name">M. Murat G&uuml;ne&#351;</div>
+              <div class="inst-role">GMM Engineering &mdash; FDE</div>
+              <div style="font-size:0.68rem;color:#94A3B8;">Forward Deployed Engineer &middot; E&amp;E Eng.</div>
+            </div>
+          </div>
+          <p class="inst-bio">
+            10+ years delivering applied AI, industrial automation, and mission-critical systems across TOGG, NATO, Metro Istanbul &amp; clinical research.
+          </p>
+          <div class="inst-meta">
+            <div><strong>Academic Ref:</strong> Assoc. Prof. Dr. Ali Furkan Kamanl&#305;</div>
+            <div><strong>Coordination:</strong> Asst. Prof. Dr. Onur Canpolat (YAZEM)</div>
+          </div>
+        </div>
+
+      <!-- AREA 2A: VERTICAL ANIMATED NUMBERED TRACK (0 -> 1..9 WITH GLOWING LINE) -->
+        <div class="poster-card rail-card">
+          <div class="rail-head">
+            <span class="poster-kicker" style="margin:0;">02 // ORBITAL MODULES (0&ndash;9)</span>
+            <button type="button" id="btn-rail-autoplay" class="crumb-btn" style="padding:0.12rem 0.5rem;font-size:0.68rem;">&#10074;&#10074; Auto</button>
+          </div>
+          <div class="rail-list" id="poster-rail-list">
+            <div class="rail-track"></div>
+            <div class="rail-fill" id="poster-rail-fill"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- AREA 2B: CENTER SPACE ANIMATED LESSON SUMMARY SPOTLIGHT -->
+      <section id="poster-center-card" class="poster-center-card" aria-label="Animated Module Summary">
+        <div id="poster-spot-inner"></div>
+        <div class="spot-progress"><div id="poster-spot-bar" class="spot-progress-bar"></div></div>
+      </section>
+
+      <!-- AREA 3: RIGHT COLUMN — CONTACT, SCHEDULE & PORTAL (HIDES TO RIGHT ON INTERACTION!) -->
+      <aside id="poster-right" class="poster-right" aria-label="Contact and Schedule Information">
+        <div class="poster-card" style="border-top:3px solid #3B82F6;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+            <span class="poster-kicker" style="color:#93C5FD;margin:0;">03 // SCHEDULE &amp; CONTACT</span>
+            <button type="button" id="btn-hide-contact" class="crumb-btn" style="padding:0.12rem 0.52rem;font-size:0.7rem;" title="Hide Contact Panel to Right">Hide &rarr;</button>
+          </div>
+          <div class="contact-row">
+            <span class="contact-ico">&#128197;</span>
+            <div><strong style="color:#FFF;">Every Tuesday &middot; 10:00 &ndash; 12:00</strong><br><span style="color:#94A3B8;">10 Sessions &middot; 81 Structured Lessons</span></div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-ico">&#128205;</span>
+            <div><strong style="color:#FFF;">SUB&Uuml; YAZEM &mdash; Room 110-A</strong><br><span style="color:#94A3B8;">Sakarya Univ. of Applied Sciences</span></div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-ico">&#9889;</span>
+            <div><strong style="color:#86EFAC;">Zero Prerequisites &middot; Google Colab</strong><br><span style="color:#94A3B8;">Dual-Track A (Starter) &amp; B (Builder)</span></div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-ico">&#9993;</span>
+            <div><a href="mailto:ai@gmmengineering.com">ai@gmmengineering.com</a></div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-ico">&#128222;</span>
+            <div><a href="tel:+905369281587">+90 536 928 15 87</a></div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-ico">&#127760;</span>
+            <div>
+              <a href="/contact/">Corporate Registry &amp; Contact &#8599;</a><br>
+              <a href="https://www.youtube.com/playlist?list=PLbwcbFSK3SJmRRAfYUF-qSVokGHu5RTQL" target="_blank" rel="noopener noreferrer" style="color:#86EFAC;">Official Lecture Playlist &#8599;</a>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.4rem;margin-top:0.55rem;flex-wrap:wrap;">
+            <button type="button" id="btn-poster-explore" class="ctrl-btn active" style="flex:1;font-size:0.76rem;padding:0.36rem 0.65rem;">Explore 1&ndash;9 &rarr;</button>
+            <button type="button" id="btn-poster-myths" class="ctrl-btn" style="font-size:0.76rem;padding:0.36rem 0.65rem;">&#9732; Myths</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- TOP-RIGHT CONTACT SHORTCUT BUTTON (VISIBLE ONCE CONTACT HIDES TO RIGHT!) -->
+      <button type="button" id="contact-fab" class="contact-fab" aria-label="Toggle Contact and Schedule Panel">
+        <span>&#9993; Contact &amp; Schedule</span>
+      </button>
+
+      <!-- BOTTOM-LEFT CIRCULAR INSTRUCTOR PROFILE AVATAR BUTTON -->
+      <button type="button" id="instructor-fab" class="instructor-fab" aria-label="Instructor Profile — M. Murat Güneş (GMM Engineering FDE)" title="M. Murat Güneş — GMM Engineering FDE">
+        <img src="https://lh3.googleusercontent.com/d/1l9o8spoyl9iJ_Wwyw2woJzncfBrb8inQ" alt="M. Murat Güneş Profile">
+        <span class="instructor-fab-tag">FDE</span>
+      </button>
+
+      <!-- FLOATING INSTRUCTOR PROFILE POPOVER (OPENS FROM BOTTOM-LEFT AVATAR!) -->
+      <div id="instructor-popover" class="instructor-popover" role="dialog" aria-label="Instructor Bio">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
+          <span class="poster-kicker" style="margin:0;">INSTRUCTOR PROFILE</span>
+          <button type="button" id="btn-close-inst-pop" class="crumb-btn" style="padding:0.12rem 0.5rem;font-size:0.72rem;">&times;</button>
+        </div>
+        <div class="inst-head">
+          <img class="inst-avatar" style="width:58px;height:58px;" src="https://lh3.googleusercontent.com/d/1l9o8spoyl9iJ_Wwyw2woJzncfBrb8inQ" alt="M. Murat Güneş">
+          <div>
+            <div class="inst-name" style="font-size:1.02rem;">M. Murat G&uuml;ne&#351;</div>
+            <div class="inst-role">GMM Engineering &mdash; FDE</div>
+            <div style="font-size:0.74rem;color:#94A3B8;">Forward Deployed Engineer &middot; E&amp;E Eng.</div>
+          </div>
+        </div>
+        <p class="inst-bio" style="font-size:0.84rem;margin-bottom:0.55rem;">
+          Electrical &amp; Electronics Engineer (EMO 77575) with 10+ years delivering applied AI, industrial automation, and mission-critical engineering programs (TOGG, NATO, Metro Istanbul, clinical AI &amp; SUB&Uuml; YAZEM).
+        </p>
+        <div class="inst-meta" style="font-size:0.78rem;margin-bottom:0.65rem;">
+          <div><strong>Academic Curriculum Ref:</strong> Assoc. Prof. Dr. Ali Furkan Kamanl&#305;</div>
+          <div><strong>YAZEM Coordination:</strong> Asst. Prof. Dr. Onur Canpolat</div>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <a href="mailto:ai@gmmengineering.com" class="ctrl-btn" style="font-size:0.76rem;padding:0.32rem 0.7rem;">&#9993; ai@gmmengineering.com</a>
+          <a href="/contact/" class="ctrl-btn" style="font-size:0.76rem;padding:0.32rem 0.7rem;">Registry &#8599;</a>
+        </div>
+      </div>
+
+      <div class="space-hud-tl">
+        <div class="hud-pill" id="space-status">
+          <strong>Click / Hover</strong> &#9733; 0 Star, Planets 1&ndash;9, or Orbiting Moons (1.1&ndash;9.9)
+        </div>
+      </div>
+
+      <div class="space-hud-bl">
+        <button type="button" id="btn-open-star" class="ctrl-btn">&#9733; 0 Core</button>
+        <button type="button" id="btn-pause" class="ctrl-btn">&#10074;&#10074; Pause</button>
+        <button type="button" id="btn-reset" class="ctrl-btn">&#8635; Reset</button>
+        <button type="button" id="btn-zoom-in" class="ctrl-btn">+</button>
+        <button type="button" id="btn-zoom-out" class="ctrl-btn">&minus;</button>
+      </div>
+
+      <!-- macOS FINDER MULTI-COLUMN HORIZONTAL EXPLORER (SLIDES IN ON RIGHT WHILE SPACE STAYS LIVE ON LEFT!) -->
+      <aside id="finder-shell" class="finder-shell" aria-label="Horizontal Curriculum Columns"></aside>
+    </div>
+
+    <!-- BOTTOM-RIGHT ACCESSIBILITY LIVE-SYNC QR -->
+    <button type="button" id="qr-dock" class="qr-dock notranslate" aria-label="Open Live Accessibility Companion QR Code">
+      <img id="qr-thumb-img" class="qr-thumb" alt="Accessibility Live Companion QR Code">
+      <div class="qr-dock-text">
+        <span class="qr-dock-title">&#9855; Live Assist QR</span>
+        <span id="qr-sync-badge" class="qr-dock-sub">Live Sync &middot; Room 110A</span>
+      </div>
+    </button>
+
+    <!-- COMPACT FOOTER WITH BOTTOM-CENTER OFFLINE MODE SWITCH -->
+    <footer class="space-footer">
+      <div style="justify-self:start;">
+        <button type="button" id="active-build-btn" class="build-trigger" aria-haspopup="dialog" aria-controls="build-z-layer" style="padding:0.22rem 0.65rem;font-size:0.72rem;">
+          <span class="dot"></span>
+          <span>1209 V22 Kepler</span>
+        </button>
+      </div>
+
+      <div style="justify-self:center;">
+        <div id="offline-dock" class="offline-dock" style="padding:0.22rem 0.68rem;" title="Auto-pings main server every 3 minutes. Toggle right to run 100% locally in cache.">
+          <span id="ping-dot" class="ping-dot checking"></span>
+          <span style="font-weight:700;">Offline Mode</span>
+          <button type="button" id="offline-switch" class="offline-switch" role="switch" aria-checked="false" aria-label="Toggle Local Offline Cache Mode">
+            <span class="knob"></span>
+          </button>
+          <span id="ping-status" class="offline-meta">Checking...</span>
+        </div>
+      </div>
+
+      <div class="foot-right-hide" style="justify-self:end;">
+        <span>GMM Engineering &times; SUB&Uuml; YAZEM &middot; Ref: Assoc. Prof. Dr. Ali Furkan Kamanlı</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- LARGE PROJECTOR QR MODAL -->
+  <div id="qr-modal-backdrop" class="qr-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="qr-modal">
+      <span class="badge badge-green" style="margin-bottom:0.65rem;">WCAG AAA &middot; LIVE ROOM 110A SYNC</span>
+      <h3 id="qr-modal-title">Accessible Live Classroom Companion</h3>
+      <p>
+        Scan on any phone for real-time screen-reader voice narration (blind/low-vision learners), high-contrast AAA text, and live classroom speech-to-text captions (deaf/hard-of-hearing learners). Syncs live as you navigate columns.
+      </p>
+      <div class="qr-big-frame"><img id="qr-big-img" alt="Accessibility Companion QR"></div>
+      <div style="display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+        <a href="/poweredby/yazem/assist.html?room=110A" target="_blank" rel="noopener noreferrer" class="btn-accent" style="padding:0.55rem 1.05rem;font-size:0.84rem;">Open Companion &#8599;</a>
+        <button type="button" id="qr-close-btn" class="ctrl-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLLING-10 BUILD INDEX MODAL -->
+  <div id="build-z-layer" class="z-layer-backdrop" role="dialog" aria-modal="true" aria-labelledby="z-layer-title">
+    <div class="z-layer-modal">
+      <div class="z-layer-head">
+        <h3 id="z-layer-title">Build Index &mdash; Rolling 10</h3>
+        <button type="button" id="z-layer-close" class="z-layer-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="z-version-list" class="z-version-list">
+        <p style="font-size:0.84rem;color:var(--ink-400);">Loading builds...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/poweredby/yazem/ai4ll-curriculum.js"></script>
+  <script src="/assets/gmm-shell.js"></script>
+  <script>
+  (function () {
+    const DATA = window.AI4LL_DATA;
+    const ROOM = '110A';
+    const ASSIST_URL = 'https://gmmengineering.com/poweredby/yazem/assist.html?room=' + ROOM;
+    const QR_SRC = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=6&data=' + encodeURIComponent(ASSIST_URL);
+
+    document.getElementById('qr-thumb-img').src = QR_SRC;
+    document.getElementById('qr-big-img').src = QR_SRC;
+    const qrBackdrop = document.getElementById('qr-modal-backdrop');
+    document.getElementById('qr-dock').addEventListener('click', () => qrBackdrop.classList.add('open'));
+    document.getElementById('qr-close-btn').addEventListener('click', () => qrBackdrop.classList.remove('open'));
+    qrBackdrop.addEventListener('click', (e) => { if (e.target === qrBackdrop) qrBackdrop.classList.remove('open'); });
+
+    const bc = 'BroadcastChannel' in window ? new BroadcastChannel('gmm_yazem_room_' + ROOM) : null;
+    const qrSyncBadge = document.getElementById('qr-sync-badge');
+
+    function broadcastLive(view, nodeId, moonCode) {
+      const payload = { room: ROOM, view, nodeId, moonCode: moonCode || null, ts: Date.now() };
+      if (bc) bc.postMessage(payload);
+      if (!navigator.onLine) return;
+      fetch('/api/yazem-live?room=' + ROOM, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then((r) => {
+          if (r.ok && qrSyncBadge) {
+            const node = getNode(nodeId);
+            const label = moonCode ? `${node.num}.${node.moons.findIndex(m => m.code === moonCode) + 1}` : node.num;
+            qrSyncBadge.textContent = `Synced #${label} · ${ROOM}`;
+          }
+        })
+        .catch(() => {});
+    }
+
+    // ========================================================================
+    // LIVE CANVAS 2D TRANSLATION MIRROR (REAL NON-COLLAPSED BLOCKS BEHIND CANVAS)
+    // DOM panels (Rail, Spotlight, Finder, Breadcrumbs) are translated natively
+    // by Google Translate; Canvas 2D ctx.fillText reads live-translated strings
+    // from these real-geometry transparent <p> blocks positioned behind the canvas.
+    // ========================================================================
+    const gtNodes = new Map();
+    const gtMirror = document.createElement('div');
+    gtMirror.id = 'gt-curriculum-mirror';
+    gtMirror.setAttribute('role', 'presentation');
+    gtMirror.setAttribute('tabindex', '-1');
+    gtMirror.style.cssText = 'position:fixed;left:8px;top:8px;width:360px;height:240px;color:transparent;pointer-events:none;z-index:-1;user-select:none;font-size:12px;line-height:1.25;';
+
+    function registerGT(key, text) {
+      if (!text) return;
+      const p = document.createElement('p');
+      p.style.cssText = 'margin:0;padding:0;color:transparent;';
+      p.dataset.gtKey = key;
+      p.textContent = String(text);
+      gtMirror.appendChild(p);
+      gtNodes.set(key, p);
+    }
+
+    function gt(key, fallback) {
+      const el = gtNodes.get(key);
+      if (!el) return fallback || '';
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      return txt || fallback || '';
+    }
+
+    function initCurriculumMirror() {
+      const uiStrings = {
+        'ui.space': 'Space',
+        'ui.core': '0 Core (1–9)',
+        'ui.myths': 'Myths vs. Truths',
+        'ui.mythsCount': 'Myths vs. Truths (6)',
+        'ui.misconceptionBelt': 'Misconception Belt',
+        'ui.mythsKicker': 'MISCONCEPTION METEORS',
+        'ui.mythsHead': 'Myths (Orange → Crimson) vs. Scientific Truths (Blue)',
+        'ui.myth': 'MYTH',
+        'ui.truth': 'TRUTH',
+        'ui.verifiedTruth': 'VERIFIED TRUTH',
+        'ui.deviation': 'Deviation',
+        'ui.evidence': 'Evidence',
+        'ui.planetsCol': '9 Planets (1 – 9)',
+        'ui.curriculum': 'AI4LL CURRICULUM',
+        'ui.orientationAnchor': 'ORIENTATION ANCHOR',
+        'ui.orientationSub': 'Orientation Sub-Topics (0.1 – 0.9):',
+        'ui.verifiedFootnotes': 'Verified Reference Footnotes',
+        'ui.talkingCues': 'INSTRUCTOR TALKING CUES',
+        'ui.activeFocus': 'Active Focus',
+        'ui.keyTakeaway': 'Key Takeaway:',
+        'ui.orbitalContext': 'Orbital Context:',
+        'ui.footnotes': 'Footnotes',
+        'ui.mythsForModule': 'MYTHS vs. TRUTHS FOR MODULE',
+        'ui.centralStar': 'CENTRAL STAR · FOUNDATION ANCHOR',
+        'ui.planetWord': 'PLANET',
+        'ui.openWord': 'Open',
+        'ui.nextWord': 'Next',
+        'ui.paperWord': 'Paper'
+      };
+      Object.entries(uiStrings).forEach(([k, v]) => registerGT(k, v));
+
+      const s = DATA.star;
+      registerGT('s.title', s.title);
+      registerGT('s.short', s.short);
+      registerGT('s.phase', s.phase);
+      registerGT('s.summary', s.summary);
+      registerGT('s.outcome', s.outcome);
+      registerGT('s.geo', s.geometryNote);
+      (s.keywords || []).forEach((k, i) => registerGT(`s.kw.${i}`, k));
+      (s.moons || []).forEach((m) => registerGT(`s.m.${m.code}`, m.title));
+      (s.videos || []).forEach((v, i) => registerGT(`s.v.${i}`, v.title));
+
+      DATA.planets.forEach((p) => {
+        registerGT(`p.${p.id}.title`, p.title);
+        registerGT(`p.${p.id}.short`, p.short);
+        registerGT(`p.${p.id}.phase`, p.phase);
+        registerGT(`p.${p.id}.summary`, p.summary);
+        registerGT(`p.${p.id}.outcome`, p.outcome);
+        registerGT(`p.${p.id}.geo`, p.geometryNote);
+        (p.keywords || []).forEach((k, i) => registerGT(`p.${p.id}.kw.${i}`, k));
+        (p.inScope || []).forEach((x, i) => registerGT(`p.${p.id}.in.${i}`, x));
+        (p.moons || []).forEach((m) => registerGT(`p.${p.id}.m.${m.code}`, m.title));
+        (p.videos || []).forEach((v, i) => registerGT(`p.${p.id}.v.${i}`, v.title));
+      });
+
+      DATA.meteors.forEach((m) => {
+        registerGT(`met.${m.id}.myth`, m.myth);
+        registerGT(`met.${m.id}.truth`, m.truth);
+        registerGT(`met.${m.id}.v`, m.video.title);
+      });
+
+      document.body.appendChild(gtMirror);
+    }
+    initCurriculumMirror();
+
+    // Navigation State (persisted in URL hash so language reloads preserve exact Finder column!)
+    let finderOpen = false;
+    let showMythsMode = false;
+    let activePlanetId = null; // null = Star (0) showing Planets 1..9; 'M10'..'M90' = Planet selected
+    let activeMoonCode = null; // 'S10'..'S90'
+    let orbitsPaused = false;
+    let focusBody = null;
+    let hoveredHit = null;
+    let labelRevealPlanetId = null;
+    let labelRevealElapsed = 0;
+
+    // Scroll & Incremental DOM State (prevents vertical scroll reset on planet/moon clicks!)
+    let prevRenderedMythsMode = false;
+    let prevRenderedPlanetId = '__init__';
+    let lastCol1Scroll = 0;
+    let lastCol2Scroll = 0;
+
+    const finderShell = document.getElementById('finder-shell');
+    const crumbsEl = document.getElementById('thread-crumbs');
+    const closeFinderBtn = document.getElementById('btn-close-finder');
+    const spaceStatus = document.getElementById('space-status');
+
+    function getNode(id) {
+      return !id || id === 'M00' ? DATA.star : DATA.planets.find((p) => p.id === id) || DATA.star;
+    }
+
+    function syncHash() {
+      if (!finderOpen) { history.replaceState(null, '', '#space'); return; }
+      if (showMythsMode) { history.replaceState(null, '', '#myths'); return; }
+      const p = activePlanetId || 'M00';
+      history.replaceState(null, '', '#p=' + p + (activeMoonCode ? '&m=' + activeMoonCode : ''));
+    }
+
+    // Myth (Orange -> Crimson) & Truth (Sky -> Deep Blue) severity styles
+    function mythBoxStyle(score) {
+      const t = Math.max(0, Math.min(1, (score - 5) / 5));
+      const r = Math.round(234 - 14 * t);
+      const g = Math.round(138 - 98 * t);
+      const b = Math.round(38 - 10 * t);
+      return `background:rgba(${r},${g},${b},${(0.14 + t * 0.1).toFixed(2)});border-color:rgba(${r},${g},${b},${(0.55 + t * 0.35).toFixed(2)});`;
+    }
+    function truthBoxStyle(score) {
+      const t = Math.max(0, Math.min(1, (score - 5) / 5));
+      const r = Math.round(56 - 24 * t);
+      const g = Math.round(189 - 65 * t);
+      const b = Math.round(248 - 10 * t);
+      return `background:rgba(${r},${g},${b},${(0.13 + t * 0.1).toFixed(2)});border-color:rgba(${r},${g},${b},${(0.5 + t * 0.35).toFixed(2)});`;
+    }
+
+    function renderCrumbs() {
+      const parts = [
+        `<button type="button" class="crumb-btn ${!finderOpen ? 'active' : ''}" data-nav="space">&#127756; ${gt('ui.space', 'Space')}</button>`,
+        `<span class="crumb-sep">&rsaquo;</span>`,
+        `<button type="button" class="crumb-btn ${finderOpen && !activePlanetId && !showMythsMode ? 'active' : ''}" data-nav="star">&#9733; ${gt('ui.core', '0 Core (1–9)')}</button>`
+      ];
+      if (showMythsMode) {
+        parts.push(`<span class="crumb-sep">&rsaquo;</span><span class="crumb-btn active">&#9732; ${gt('ui.myths', 'Myths vs. Truths')}</span>`);
+      } else if (activePlanetId) {
+        const p = getNode(activePlanetId);
+        parts.push(`<span class="crumb-sep">&rsaquo;</span><button type="button" class="crumb-btn ${!activeMoonCode ? 'active' : ''}" data-nav="planet" data-id="${p.id}" style="border-color:${p.color};">${p.num}. ${gt(`p.${p.id}.short`, p.short)}</button>`);
+        if (activeMoonCode) {
+          const m = p.moons.find((x) => x.code === activeMoonCode);
+          if (m) parts.push(`<span class="crumb-sep">&rsaquo;</span><span class="crumb-btn active">${m.num}</span>`);
+        }
+      }
+      crumbsEl.innerHTML = parts.join('');
+      crumbsEl.querySelectorAll('[data-nav]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const n = b.getAttribute('data-nav');
+          if (n === 'space') closeFinder();
+          else if (n === 'star') openFinder(null, null, false, 'nav');
+          else if (n === 'planet') openFinder(b.getAttribute('data-id'), null, false, 'nav');
+        });
+      });
+      closeFinderBtn.style.display = finderOpen ? 'inline-flex' : 'none';
+    }
+
+    function buildCol1HTML() {
+      return `
+        <div class="finder-col col-planets ${activePlanetId ? 'compact' : ''}">
+          <div class="col-head">
+            <div>
+              <span class="col-kicker">&#9733; 0 &middot; ${gt('ui.curriculum', 'AI4LL CURRICULUM')}</span>
+              <div class="col-title">${gt('ui.planetsCol', '9 Planets (1 – 9)')}</div>
+            </div>
+          </div>
+          <div class="col-body">
+            ${DATA.planets.map((p) => {
+              const isAct = activePlanetId === p.id;
+              return `
+                <button type="button" class="f-row ${isAct ? 'active' : ''}" data-pick-planet="${p.id}" style="border-left-color:${p.color};">
+                  <div class="f-orb" style="border:2px solid ${p.color};box-shadow:0 0 12px ${p.color}55;">${p.num}</div>
+                  <div class="f-content">
+                    <span class="f-title">${p.num}. ${gt(`p.${p.id}.short`, p.short)}</span>
+                    <div class="kw-wrap">
+                      ${p.keywords.map((k, ki) => `<span class="kw-pill" style="border-color:${p.color}55;color:${isAct ? '#FFFFFF' : '#E2E8F0'};">${gt(`p.${p.id}.kw.${ki}`, k)}</span>`).join('')}
+                    </div>
+                  </div>
+                  <span class="f-chev">&rsaquo;</span>
+                </button>`;
+            }).join('')}
+
+            <button type="button" class="f-row" id="f-open-myths" style="border-left-color:#F97316;margin-top:0.35rem;">
+              <div class="f-orb" style="border:2px solid #F97316;">&#9732;</div>
+              <div class="f-content">
+                <span class="f-title">${gt('ui.mythsCount', 'Myths vs. Truths (6)')}</span>
+                <div class="kw-wrap"><span class="kw-pill" style="border-color:#F9731666;">${gt('ui.misconceptionBelt', 'Misconception Belt')}</span></div>
+              </div>
+              <span class="f-chev">&rsaquo;</span>
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function buildStarDetailHTML() {
+      const s = DATA.star;
+      return `
+        <div class="finder-col col-detail">
+          <div class="col-head">
+            <div>
+              <span class="col-kicker">&#9733; 0 &middot; ${gt('ui.orientationAnchor', 'ORIENTATION ANCHOR')}</span>
+              <div class="col-title">${gt('s.title', s.title)}</div>
+            </div>
+          </div>
+          <div class="col-body">
+            <div class="cue-card">
+              <h2 class="cue-h2">0. ${gt('s.short', s.short)}</h2>
+              <p class="cue-p">${gt('s.summary', s.summary)}</p>
+              <div class="cue-outcome">${gt('s.outcome', s.outcome)}</div>
+              <div class="kw-wrap" style="margin-bottom:0.85rem;">
+                ${s.keywords.map((k, ki) => `<span class="kw-pill" style="border-color:#5EC13288;color:#DCFCE7;">${gt(`s.kw.${ki}`, k)}</span>`).join('')}
+              </div>
+              <div style="font-size:0.85rem;color:#94A3B8;margin-bottom:0.35rem;">${gt('ui.orientationSub', 'Orientation Sub-Topics (0.1 – 0.9):')}</div>
+              <div style="display:flex;flex-direction:column;gap:0.38rem;">
+                ${s.moons.map((m) => `<div style="font-size:0.95rem;color:#E2E8F0;"><span class="m-num" style="margin-right:0.45rem;">${m.num}</span>${gt(`s.m.${m.code}`, m.title)}</div>`).join('')}
+              </div>
+              <div style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid rgba(148,163,184,0.16);">
+                <span style="font-size:0.78rem;color:#94A3B8;display:block;margin-bottom:0.35rem;">${gt('ui.verifiedFootnotes', 'Verified Reference Footnotes')} (Assoc. Prof. Dr. Ali Furkan Kamanlı):</span>
+                <div class="fn-bar">
+                  ${s.videos.map((v, i) => `<a class="fn-chip" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">[${i + 1}] ${gt(`s.v.${i}`, v.title)} (${v.duration}) &#8599;</a>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function buildMoonsColHTML(p) {
+      return `
+        <div class="finder-col col-moons">
+          <div class="col-head" style="border-top:3px solid ${p.color};">
+            <div>
+              <span class="col-kicker" style="color:${p.color};">${gt(`p.${p.id}.phase`, p.phase)} &middot; ${p.totalMin}m</span>
+              <div class="col-title">${p.num}. ${gt(`p.${p.id}.short`, p.short)} (${p.num}.1&ndash;${p.num}.9)</div>
+            </div>
+          </div>
+          <div class="col-body">
+            ${p.moons.map((m) => `
+              <button type="button" class="m-row ${activeMoonCode === m.code ? 'active' : ''}" data-pick-moon="${m.code}">
+                <span class="m-num">${m.num}</span>
+                <span>${gt(`p.${p.id}.m.${m.code}`, m.title)}</span>
+              </button>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function buildPlanetDetailHTML(p) {
+      const activeMoon = activeMoonCode ? p.moons.find((m) => m.code === activeMoonCode) : null;
+      const relMeteors = DATA.meteors.filter((met) => (met.relatedPlanets || []).includes(p.id));
+      const ref = DATA.meta.leadReference;
+      return `
+        <div class="finder-col col-detail">
+          <div class="col-head">
+            <div>
+              <span class="col-kicker" style="color:${p.color};">${gt('ui.talkingCues', 'INSTRUCTOR TALKING CUES')}</span>
+              <div class="col-title">${activeMoon ? `${activeMoon.num} · ${gt('ui.activeFocus', 'Active Focus')}` : `${p.num}. ${gt(`p.${p.id}.short`, p.short)}`}</div>
+            </div>
+          </div>
+          <div class="col-body">
+            <div class="cue-card" style="border-top:3px solid ${p.color};">
+              <h2 class="cue-h2">${activeMoon ? `${activeMoon.num} ${gt(`p.${p.id}.m.${activeMoon.code}`, activeMoon.title)}` : `${p.num}. ${gt(`p.${p.id}.title`, p.title)}`}</h2>
+              <div class="kw-wrap" style="margin-bottom:0.9rem;">
+                ${p.keywords.map((k, ki) => `<span class="kw-pill" style="border-color:${p.color};color:#FFFFFF;background:${p.color}22;">${gt(`p.${p.id}.kw.${ki}`, k)}</span>`).join('')}
+              </div>
+              <p class="cue-p">${gt(`p.${p.id}.summary`, p.summary)}</p>
+              <div class="cue-outcome">${gt('ui.keyTakeaway', 'Key Takeaway:')} ${gt(`p.${p.id}.outcome`, p.outcome)}</div>
+
+              <ul class="cue-list" style="margin-bottom:0.85rem;">
+                ${p.inScope.map((x, xi) => `<li><strong style="color:#5EC132;">+</strong> ${gt(`p.${p.id}.in.${xi}`, x)}</li>`).join('')}
+              </ul>
+
+              <div style="font-size:0.84rem;color:#93C5FD;background:rgba(59,130,246,0.1);padding:0.55rem 0.75rem;border-radius:8px;margin-bottom:0.9rem;">
+                <strong>${gt('ui.orbitalContext', 'Orbital Context:')}</strong> ${gt(`p.${p.id}.geo`, p.geometryNote)}
+              </div>
+
+              <!-- Discreet Academic Reference Footnotes (Compact, Non-Distracting!) -->
+              <div style="padding-top:0.75rem;border-top:1px solid rgba(148,163,184,0.18);">
+                <span style="font-size:0.78rem;color:#94A3B8;display:block;margin-bottom:0.35rem;">${gt('ui.footnotes', 'Footnotes')} &mdash; ${ref.name}:</span>
+                <div class="fn-bar">
+                  ${p.videos.map((v, i) => `<a class="fn-chip" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" title="${gt(`p.${p.id}.v.${i}`, v.title)}">[${i + 1}] ${v.duration} &#8599;</a>`).join('')}
+                  ${(p.papers || []).map((ap, i) => `<a class="fn-chip paper" href="${ap.url}" target="_blank" rel="noopener noreferrer" title="${ap.citation}">[${gt('ui.paperWord', 'Paper')} ${i + 1}] &#8599;</a>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            ${relMeteors.length ? `
+              <div class="cue-card">
+                <span class="col-kicker" style="color:#FDBA74;margin-bottom:0.5rem;">&#9732; ${gt('ui.mythsForModule', 'MYTHS vs. TRUTHS FOR MODULE')} ${p.num}</span>
+                <div class="mt-stack">
+                  ${relMeteors.map((m) => `
+                    <div class="mt-pair">
+                      <div class="mt-box" style="${mythBoxStyle(m.deviationScore)}">
+                        <div class="mt-top" style="color:${m.deviationScore >= 9 ? '#FCA5A5' : '#FDBA74'};"><span>${gt('ui.myth', 'MYTH')}</span><span>${m.deviationScore}/10</span></div>
+                        <div>&ldquo;${gt(`met.${m.id}.myth`, m.myth)}&rdquo;</div>
+                      </div>
+                      <div class="mt-box" style="${truthBoxStyle(m.evidenceStrength)}">
+                        <div class="mt-top" style="color:#93C5FD;"><span>${gt('ui.truth', 'TRUTH')}</span><span>${m.evidenceStrength}/10</span></div>
+                        <div>${gt(`met.${m.id}.truth`, m.truth)}</div>
+                      </div>
+                    </div>`).join('')}
+                </div>
+              </div>` : ''}
+          </div>
+        </div>`;
+    }
+
+    function htmlToEl(html) {
+      const tpl = document.createElement('template');
+      tpl.innerHTML = html.trim();
+      return tpl.content.firstElementChild;
+    }
+
+    function bindCol1Events(col1El) {
+      col1El.querySelectorAll('[data-pick-planet]').forEach((b) => {
+        b.addEventListener('click', () => openFinder(b.getAttribute('data-pick-planet'), null, false, 'col1'));
+      });
+      const myBtn = col1El.querySelector('#f-open-myths');
+      if (myBtn) myBtn.addEventListener('click', () => openFinder(null, null, true, 'col1'));
+      const body = col1El.querySelector('.col-body');
+      if (body) {
+        body.addEventListener('scroll', () => { lastCol1Scroll = body.scrollTop; }, { passive: true });
+      }
+    }
+
+    function bindCol2Events(col2El) {
+      col2El.querySelectorAll('[data-pick-moon]').forEach((b) => {
+        b.addEventListener('click', () => openFinder(activePlanetId, b.getAttribute('data-pick-moon'), false, 'col2'));
+      });
+      const body = col2El.querySelector('.col-body');
+      if (body) {
+        body.addEventListener('scroll', () => { lastCol2Scroll = body.scrollTop; }, { passive: true });
+      }
+    }
+
+    // Build / Incrementally Update macOS Finder Horizontal Columns WITHOUT Resetting Vertical Scroll!
+    function renderFinder(source) {
+      renderCrumbs();
+      if (!finderOpen) {
+        finderShell.classList.remove('open');
+        return;
+      }
+      finderShell.classList.add('open');
+
+      // Capture current scroll positions before any change
+      const existingCol1Body = finderShell.querySelector('.col-planets .col-body');
+      const existingCol2Body = finderShell.querySelector('.col-moons .col-body');
+      if (existingCol1Body) lastCol1Scroll = existingCol1Body.scrollTop;
+      if (existingCol2Body) lastCol2Scroll = existingCol2Body.scrollTop;
+
+      if (showMythsMode) {
+        finderShell.innerHTML = `
+          <div class="finder-col col-detail" style="flex:1 0 100%;">
+            <div class="col-head">
+              <div>
+                <span class="col-kicker">${gt('ui.mythsKicker', 'MISCONCEPTION METEORS')}</span>
+                <div class="col-title">${gt('ui.mythsHead', 'Myths (Orange → Crimson) vs. Scientific Truths (Blue)')}</div>
+              </div>
+            </div>
+            <div class="col-body">
+              <div class="mt-stack">
+                ${DATA.meteors.map((m) => `
+                  <div class="mt-pair">
+                    <div class="mt-box" style="${mythBoxStyle(m.deviationScore)}">
+                      <div class="mt-top" style="color:${m.deviationScore >= 9 ? '#FCA5A5' : '#FDBA74'};"><span>${gt('ui.myth', 'MYTH')}</span><span>${gt('ui.deviation', 'Deviation')} ${m.deviationScore}/10</span></div>
+                      <div>&ldquo;${gt(`met.${m.id}.myth`, m.myth)}&rdquo;</div>
+                    </div>
+                    <div class="mt-box" style="${truthBoxStyle(m.evidenceStrength)}">
+                      <div class="mt-top" style="color:#93C5FD;"><span>${gt('ui.verifiedTruth', 'VERIFIED TRUTH')}</span><span>${gt('ui.evidence', 'Evidence')} ${m.evidenceStrength}/10</span></div>
+                      <div>${gt(`met.${m.id}.truth`, m.truth)}</div>
+                      <div class="fn-bar">
+                        <a class="fn-chip" href="https://www.youtube.com/watch?v=${m.video.id}" target="_blank" rel="noopener noreferrer">[${m.numRef}] ${gt(`met.${m.id}.v`, m.video.title)} (${m.video.duration}) &#8599;</a>
+                      </div>
+                    </div>
+                  </div>`).join('')}
+              </div>
+            </div>
+          </div>`;
+        prevRenderedMythsMode = true;
+        prevRenderedPlanetId = '__myths__';
+        return;
+      }
+
+      // 1) COLUMN 1 (9 Planets): Reuse existing DOM node whenever possible so scrollTop NEVER resets!
+      let col1El = !prevRenderedMythsMode ? finderShell.querySelector('.col-planets') : null;
+      const col1WasRebuilt = !col1El;
+      if (col1WasRebuilt) {
+        finderShell.innerHTML = '';
+        col1El = htmlToEl(buildCol1HTML());
+        finderShell.appendChild(col1El);
+        bindCol1Events(col1El);
+        const body1 = col1El.querySelector('.col-body');
+        if (body1) body1.scrollTop = lastCol1Scroll;
+      } else {
+        col1El.classList.toggle('compact', Boolean(activePlanetId));
+        col1El.querySelectorAll('[data-pick-planet]').forEach((b) => {
+          const isAct = b.getAttribute('data-pick-planet') === activePlanetId;
+          b.classList.toggle('active', isAct);
+          b.querySelectorAll('.kw-pill').forEach((pill) => {
+            pill.style.color = isAct ? '#FFFFFF' : '#E2E8F0';
+          });
+        });
+      }
+
+      // If planet was selected externally (canvas / arrows / URL hash), gently reveal it in Col 1 if off-screen
+      if (activePlanetId && (source === 'canvas' || source === 'nav' || source === 'hash')) {
+        const actBtn = col1El.querySelector(`[data-pick-planet="${activePlanetId}"]`);
+        if (actBtn) actBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+
+      // 2) COLUMNS 2 & 3
+      const prevWasTwoCol = !prevRenderedPlanetId || prevRenderedPlanetId === '__init__' || prevRenderedPlanetId === '__myths__';
+      const existingMoonsCol = finderShell.querySelector('.col-moons');
+      const existingDetailCol = finderShell.querySelector('.col-detail');
+
+      if (!activePlanetId) {
+        if (existingMoonsCol) existingMoonsCol.remove();
+        if (existingDetailCol) existingDetailCol.remove();
+        finderShell.appendChild(htmlToEl(buildStarDetailHTML()));
+        prevRenderedMythsMode = false;
+        prevRenderedPlanetId = null;
+        return;
+      }
+
+      const p = getNode(activePlanetId);
+      const samePlanet = !prevRenderedMythsMode && prevRenderedPlanetId === activePlanetId && Boolean(existingMoonsCol);
+
+      if (samePlanet) {
+        // SAME PLANET: Keep Column 2 DOM & exact scrollTop untouched; only toggle active moon & update Column 3!
+        existingMoonsCol.querySelectorAll('[data-pick-moon]').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-pick-moon') === activeMoonCode);
+        });
+        if (existingDetailCol) existingDetailCol.remove();
+        finderShell.appendChild(htmlToEl(buildPlanetDetailHTML(p)));
+
+        // Only pan horizontally right on narrow screens if Column 3 is clipped out of view
+        if (source === 'col2') {
+          const maxH = finderShell.scrollWidth - finderShell.clientWidth;
+          if (maxH > 0 && finderShell.scrollLeft < maxH - 120) {
+            requestAnimationFrame(() => {
+              finderShell.scrollTo({ left: finderShell.scrollWidth, behavior: 'smooth' });
+            });
+          }
+        }
+      } else {
+        // NEW PLANET: Replace Column 2 (new planet's X.1..X.9) and Column 3 cleanly without touching Column 1!
+        if (existingMoonsCol) existingMoonsCol.remove();
+        if (existingDetailCol) existingDetailCol.remove();
+        const col2El = htmlToEl(buildMoonsColHTML(p));
+        const col3El = htmlToEl(buildPlanetDetailHTML(p));
+        finderShell.appendChild(col2El);
+        finderShell.appendChild(col3El);
+        bindCol2Events(col2El);
+        lastCol2Scroll = 0;
+
+        if (activeMoonCode && source === 'hash') {
+          const actMoonBtn = col2El.querySelector(`[data-pick-moon="${activeMoonCode}"]`);
+          if (actMoonBtn) actMoonBtn.scrollIntoView({ block: 'nearest' });
+        }
+
+        // Smoothly pan horizontally ONLY when expanding from 2 columns -> 3 columns
+        if (prevWasTwoCol || col1WasRebuilt) {
+          requestAnimationFrame(() => {
+            finderShell.scrollTo({ left: finderShell.scrollWidth, behavior: 'smooth' });
+          });
+        }
+      }
+
+      prevRenderedMythsMode = false;
+      prevRenderedPlanetId = activePlanetId;
+    }
+
+    // ========================================================================
+    // INTERACTIVE 3-COLUMN POSTER SHOWCASE & AUTO-COLLAPSE ENGINE (V20 HORIZON)
+    // ========================================================================
+    const stageRoot = document.getElementById('stage-root');
+    const posterRailList = document.getElementById('poster-rail-list');
+    const posterRailFill = document.getElementById('poster-rail-fill');
+    const posterCenterCard = document.getElementById('poster-center-card');
+    const posterSpotInner = document.getElementById('poster-spot-inner');
+    const posterSpotBar = document.getElementById('poster-spot-bar');
+    const posterRight = document.getElementById('poster-right');
+    const btnPosterToggle = document.getElementById('btn-poster-toggle');
+    const btnContactBar = document.getElementById('btn-contact-bar');
+    const btnRailAutoplay = document.getElementById('btn-rail-autoplay');
+    const contactFab = document.getElementById('contact-fab');
+    const instructorFab = document.getElementById('instructor-fab');
+    const instructorPopover = document.getElementById('instructor-popover');
+
+    let posterMode = window.innerWidth > 960;
+    let posterAutoPlay = true;
+    let posterHoverPaused = false;
+    let posterStep = 0; // 0 = Star (0), 1..9 = Planets 1..9
+    const POSTER_STEP_MS = 5200;
+    let posterStepElapsed = 0;
+
+    const showcaseNodes = [DATA.star, ...DATA.planets];
+
+    function setContactDrawer(open) {
+      posterRight.classList.toggle('drawer-open', Boolean(open));
+      if (open) instructorPopover.classList.remove('open');
+    }
+    function setInstructorPopover(open) {
+      instructorPopover.classList.toggle('open', Boolean(open));
+      if (open) posterRight.classList.remove('drawer-open');
+    }
+
+    function syncStageClasses() {
+      stageRoot.classList.toggle('poster-mode', posterMode && !finderOpen);
+      stageRoot.classList.toggle('finder-active', finderOpen);
+      btnPosterToggle.classList.toggle('active', posterMode && !finderOpen);
+      btnContactBar.style.display = finderOpen ? 'inline-flex' : 'none';
+    }
+
+    function refreshRailLabels() {
+      posterRailList.querySelectorAll('.rail-item').forEach((el, i) => {
+        const lbl = el.querySelector('.rail-label');
+        const node = showcaseNodes[i];
+        if (!lbl || !node) return;
+        lbl.textContent = i === 0 ? `0. ${gt('s.short', node.short)}` : `${node.num}. ${gt(`p.${node.id}.short`, node.short)}`;
+      });
+    }
+
+    function buildPosterRail() {
+      showcaseNodes.forEach((node, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rail-item';
+        btn.dataset.step = String(idx);
+        btn.innerHTML = `
+          <span class="rail-dot" style="border-color:${node.color}77;">${idx === 0 ? '★' : node.num}</span>
+          <span class="rail-label">${idx === 0 ? `0. ${gt('s.short', node.short)}` : `${node.num}. ${gt(`p.${node.id}.short`, node.short)}`}</span>
+          <span class="rail-arrow">&rsaquo;</span>`;
+        btn.addEventListener('mouseenter', () => {
+          if (!posterMode) return;
+          posterHoverPaused = true;
+          setPosterStep(idx, false);
+        });
+        btn.addEventListener('mouseleave', () => { posterHoverPaused = false; });
+        btn.addEventListener('click', () => {
+          openFinder(idx === 0 ? null : node.id, null, false, 'nav');
+        });
+        posterRailList.appendChild(btn);
+      });
+    }
+
+    function setPosterStep(idx, resetTimer) {
+      posterStep = ((idx % showcaseNodes.length) + showcaseNodes.length) % showcaseNodes.length;
+      if (resetTimer !== false) posterStepElapsed = 0;
+      const node = showcaseNodes[posterStep];
+      const isStar = posterStep === 0;
+      const tTitle = isStar ? gt('s.title', node.title) : gt(`p.${node.id}.title`, node.title);
+      const tSummary = isStar ? gt('s.summary', node.summary) : gt(`p.${node.id}.summary`, node.summary);
+      const tPhase = isStar ? gt('ui.centralStar', 'CENTRAL STAR · FOUNDATION ANCHOR') : `${gt('ui.planetWord', 'PLANET')} ${node.num} · ${gt(`p.${node.id}.phase`, node.phase).toUpperCase()} · ${node.totalMin}m`;
+
+      // Animate vertical progress line smoothly down to the active circle!
+      const pct = (posterStep / (showcaseNodes.length - 1)) * 100;
+      posterRailFill.style.height = `calc(${pct.toFixed(1)}% * 0.92)`;
+      posterRailFill.style.background = `linear-gradient(180deg, #5EC132, ${node.color})`;
+
+      posterRailList.querySelectorAll('.rail-item').forEach((el, i) => {
+        const isAct = i === posterStep;
+        el.classList.toggle('active', isAct);
+        el.classList.toggle('passed', i < posterStep);
+        const dot = el.querySelector('.rail-dot');
+        if (dot) {
+          dot.style.borderColor = isAct ? node.color : i < posterStep ? '#5EC132' : `${showcaseNodes[i].color}66`;
+          dot.style.color = isAct ? '#FFFFFF' : i < posterStep ? '#86EFAC' : '#E2E8F0';
+          dot.style.background = isAct ? `${node.color}33` : '#0B1120';
+        }
+      });
+
+      // Smooth animated center lesson summary spotlight
+      posterCenterCard.style.borderTopColor = node.color;
+      posterSpotInner.classList.remove('spot-anim');
+      void posterSpotInner.offsetWidth;
+      posterSpotInner.classList.add('spot-anim');
+      posterSpotInner.innerHTML = `
+        <div class="spot-top">
+          <span class="poster-kicker" style="color:${node.color};margin:0;">
+            ${isStar ? '★ 0 ' + tPhase : tPhase}
+          </span>
+          <span style="font-family:'Space Mono',monospace;font-size:0.72rem;color:#94A3B8;">${isStar ? '0.1–0.9' : `${node.num}.1–${node.num}.9`}</span>
+        </div>
+        <div class="spot-title">${isStar ? '0. ' + tTitle : `${node.num}. ${tTitle}`}</div>
+        <p class="spot-desc">${tSummary}</p>
+        <div class="spot-foot">
+          <div class="kw-wrap" style="margin:0;">
+            ${(node.keywords || []).slice(0, 3).map((k, ki) => `<span class="kw-pill" style="border-color:${node.color}77;color:#FFFFFF;font-size:0.72rem;padding:0.12rem 0.48rem;">${isStar ? gt(`s.kw.${ki}`, k) : gt(`p.${node.id}.kw.${ki}`, k)}</span>`).join('')}
+          </div>
+          <div style="display:flex;gap:0.35rem;">
+            <button type="button" class="ctrl-btn active" data-spot-open="${isStar ? 'M00' : node.id}" style="font-size:0.74rem;padding:0.26rem 0.68rem;">${gt('ui.openWord', 'Open')} ${isStar ? '0' : `${node.num}.1–${node.num}.9`} &rarr;</button>
+            <button type="button" class="ctrl-btn" data-spot-next="1" style="font-size:0.74rem;padding:0.26rem 0.58rem;">${gt('ui.nextWord', 'Next')} &rsaquo;</button>
+          </div>
+        </div>`;
+
+      const openBtn = posterSpotInner.querySelector('[data-spot-open]');
+      if (openBtn) {
+        openBtn.addEventListener('click', () => {
+          const id = openBtn.getAttribute('data-spot-open');
+          openFinder(id === 'M00' ? null : id, null, false, 'nav');
+        });
+      }
+      const nextBtn = posterSpotInner.querySelector('[data-spot-next]');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => setPosterStep(posterStep + 1, true));
+      }
+
+      // Gently guide center space camera toward spotlighted body while in posterMode
+      if (posterMode && !finderOpen) {
+        if (posterStep === 0) {
+          focusBody = starBody;
+          cam.targetZoom = 0.64;
+        } else {
+          focusBody = planets[posterStep - 1] || starBody;
+          cam.targetZoom = 1.02;
+        }
+      }
+    }
+
+    function exitPosterMode(keepFocus) {
+      if (!posterMode) return;
+      posterMode = false;
+      setContactDrawer(false);
+      setInstructorPopover(false);
+      if (!keepFocus) {
+        focusBody = null;
+        if (!finderOpen) cam.targetZoom = 0.76;
+      }
+      syncStageClasses();
+    }
+
+    function enterPosterMode() {
+      if (finderOpen) closeFinder(true);
+      setContactDrawer(false);
+      setInstructorPopover(false);
+      posterMode = true;
+      posterAutoPlay = true;
+      btnRailAutoplay.innerHTML = '&#10074;&#10074; Auto';
+      syncStageClasses();
+      setPosterStep(posterStep, true);
+    }
+
+    posterCenterCard.addEventListener('mouseenter', () => { posterHoverPaused = true; });
+    posterCenterCard.addEventListener('mouseleave', () => { posterHoverPaused = false; });
+
+    btnRailAutoplay.addEventListener('click', () => {
+      posterAutoPlay = !posterAutoPlay;
+      btnRailAutoplay.innerHTML = posterAutoPlay ? '&#10074;&#10074; Auto' : '&#9654; Auto';
+    });
+    btnPosterToggle.addEventListener('click', () => {
+      if (posterMode && !finderOpen) exitPosterMode(false);
+      else enterPosterMode();
+    });
+    document.getElementById('btn-hide-contact').addEventListener('click', () => {
+      if (posterMode && !finderOpen) exitPosterMode(false);
+      else setContactDrawer(false);
+    });
+    document.getElementById('btn-poster-explore').addEventListener('click', () => openFinder('M10', null, false, 'nav'));
+    document.getElementById('btn-poster-myths').addEventListener('click', () => openFinder(null, null, true, 'nav'));
+
+    contactFab.addEventListener('click', () => setContactDrawer(!posterRight.classList.contains('drawer-open')));
+    btnContactBar.addEventListener('click', () => setContactDrawer(!posterRight.classList.contains('drawer-open')));
+    instructorFab.addEventListener('click', () => setInstructorPopover(!instructorPopover.classList.contains('open')));
+    document.getElementById('btn-close-inst-pop').addEventListener('click', () => setInstructorPopover(false));
+
+    function openFinder(planetId, moonCode, mythsOnly, source) {
+      if (posterMode) exitPosterMode(true);
+      setContactDrawer(false);
+      setInstructorPopover(false);
+      finderOpen = true;
+      showMythsMode = Boolean(mythsOnly);
+      activePlanetId = mythsOnly ? null : (planetId || null);
+      activeMoonCode = mythsOnly ? null : (moonCode || null);
+
+      // Keep live space locked onto the corresponding orbital body on the LEFT!
+      if (mythsOnly) {
+        focusBody = starBody;
+        cam.targetZoom = 0.68;
+        spaceStatus.innerHTML = '<strong>Live Space:</strong> Outer Myth Belt &middot; Finder open on right';
+      } else if (!activePlanetId) {
+        focusBody = starBody;
+        cam.targetZoom = 0.72;
+        spaceStatus.innerHTML = '<strong>★ 0 Core:</strong> Star anchored on left &middot; Planets 1&ndash;9 listed';
+      } else {
+        const pb = planets.find((x) => x.data.id === activePlanetId);
+        if (pb) {
+          focusBody = pb;
+          cam.targetZoom = 1.48;
+          spaceStatus.innerHTML = `<strong>Planet ${pb.data.num}:</strong> Orbiting live on left &middot; ${pb.data.num}.1&ndash;${pb.data.num}.9 open`;
+        }
+      }
+      syncStageClasses();
+      renderFinder(source || 'nav');
+      syncHash();
+      broadcastLive(mythsOnly ? 'myths' : activePlanetId ? 'planet' : 'star', activePlanetId || 'M00', activeMoonCode);
+    }
+
+    function closeFinder(silent) {
+      finderOpen = false;
+      showMythsMode = false;
+      activePlanetId = null;
+      activeMoonCode = null;
+      focusBody = null;
+      cam.targetZoom = 0.76;
+      spaceStatus.innerHTML = '<strong>Click / Middle-Click</strong> ★ 0 Star or Planets 1&ndash;9 to open horizontal teaching columns';
+      syncStageClasses();
+      renderFinder('nav');
+      if (!silent) {
+        syncHash();
+        broadcastLive('system', 'M00', null);
+      }
+    }
+
+    document.getElementById('btn-open-star').addEventListener('click', () => openFinder(null, null, false, 'nav'));
+    document.getElementById('btn-myths').addEventListener('click', () => openFinder(null, null, true, 'nav'));
+    closeFinderBtn.addEventListener('click', () => closeFinder(false));
+
+    const navOrder = [null, ...DATA.planets.map((p) => p.id)];
+    function stepPlanet(dir) {
+      if (posterMode && !finderOpen) {
+        setPosterStep(posterStep + dir, true);
+        return;
+      }
+      const idx = Math.max(0, navOrder.indexOf(activePlanetId));
+      const next = navOrder[(idx + dir + navOrder.length) % navOrder.length];
+      openFinder(next, null, false, 'nav');
+    }
+    document.getElementById('btn-prev').addEventListener('click', () => stepPlanet(-1));
+    document.getElementById('btn-next').addEventListener('click', () => stepPlanet(1));
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'Escape') {
+        if (instructorPopover.classList.contains('open')) { setInstructorPopover(false); return; }
+        if (posterRight.classList.contains('drawer-open')) { setContactDrawer(false); return; }
+        if (finderOpen) { closeFinder(false); return; }
+      }
+      if (e.key === 'ArrowRight') stepPlanet(1);
+      if (e.key === 'ArrowLeft') stepPlanet(-1);
+    });
+
+    // ========================================================================
+    // KEPLERIAN CONTINUOUS ORBITAL SPACE ENGINE (1209 V22 KEPLER)
+    // - Kepler's 3rd Law: omega = sqrt(mu / a^3)  (T^2 proportional to a^3)
+    // - Kepler's 2nd Law: d(nu)/dt = omega * (a / r(nu))^2 (faster at periapsis)
+    // - Multi-layered Planetary Atmosphere Shells (exosphere + glowing limb)
+    // - 3-4 Distinct Elliptical Moon Orbital Shells per Planet (not one ring!)
+    // - Rocket-Exhaust Directional Wake Trails (bright behind, airy transparent ahead)
+    // - Moon Hover Labels + Sequential Persistent Labels on Selected Planet
+    // ========================================================================
+    const canvas = document.getElementById('orbit-canvas');
+    const ctx = canvas.getContext('2d');
+    const cam = { x: 0, y: 0, vx: 0, vy: 0, zoom: 0.72, targetZoom: 0.72, shiftX: 0, shiftY: 0 };
+    let W = 1000, H = 640, DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resize() {
+      const r = stageRoot.getBoundingClientRect();
+      W = Math.max(300, r.width);
+      H = Math.max(300, r.height);
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const bgStars = Array.from({ length: 185 }, () => ({
+      x: (Math.random() - 0.5) * 2600,
+      y: (Math.random() - 0.5) * 2000,
+      r: Math.random() * 1.25 + 0.3,
+      a: Math.random() * 0.48 + 0.12
+    }));
+
+    const MU_STAR = 155000; // Central star gravitational parameter (G * M_star)
+    const starBody = { type: 'star', data: DATA.star, x: 0, y: 0, r: 34 };
+
+    // Exact Keplerian ellipse position at angle nu (star at focal offset c = a * e * 0.65)
+    function planetOrbitPoint(p, nu) {
+      const ux = Math.cos(nu) * p.a - p.focalOffset;
+      const uy = Math.sin(nu) * p.b;
+      const ct = Math.cos(p.tilt), st = Math.sin(p.tilt);
+      return { x: ux * ct - uy * st, y: ux * st + uy * ct };
+    }
+
+    function moonOrbitPoint(p, m, nu) {
+      const ux = Math.cos(nu) * m.a - m.focalOffset;
+      const uy = Math.sin(nu) * m.b;
+      const ct = Math.cos(m.tilt), st = Math.sin(m.tilt);
+      return { x: p.x + (ux * ct - uy * st), y: p.y + (ux * st + uy * ct) };
+    }
+
+    const planets = DATA.planets.map((p, idx) => {
+      const a = 128 + idx * 66;
+      const e = Math.min(0.28, Math.max(0.06, p.eccentricity || 0.14));
+      const b = a * Math.sqrt(1 - e * e) * 0.84;
+      const focalOffset = a * e * 0.62;
+      const tilt = ((p.azimuthDeg || 0) * Math.PI) / 180;
+      const weight = p.weightScore || 6.5;
+      const r = 14 + (weight / 10) * 14;
+      const mass = Math.pow(weight / 5, 1.45); // Planetary mass scales moon Keplerian speeds
+      const muPlanet = 16500 * mass;
+      // Kepler's 3rd Law: mean angular speed omega = sqrt(MU_STAR / a^3)
+      const meanMotion = Math.sqrt(MU_STAR / (a * a * a));
+
+      // Distribute 9 moons across 4 distinct Keplerian orbital shells (inner -> outer)
+      const shellBands = [0, 0, 1, 1, 1, 2, 2, 3, 3];
+      const moons = p.moons.map((m, mi) => {
+        const shell = shellBands[mi % shellBands.length];
+        const aM = r + 24 + shell * 15.5 + (mi % 2) * 3.8;
+        const eM = 0.05 + shell * 0.042 + ((mi * 7) % 3) * 0.015;
+        const bM = aM * Math.sqrt(1 - eM * eM) * (0.86 - shell * 0.03);
+        const tiltM = tilt * 0.45 + shell * 0.48 + (mi % 2 ? 0.18 : -0.14);
+        const omegaM = Math.sqrt(muPlanet / (aM * aM * aM)); // True Keplerian moon speed!
+        return {
+          ...m,
+          shell,
+          a: aM,
+          b: bM,
+          e: eM,
+          focalOffset: aM * eM * 0.55,
+          tilt: tiltM,
+          angle: (mi / 9) * Math.PI * 2 + shell * 0.65,
+          meanMotion: omegaM,
+          r: Math.max(2.6, 3.6 - shell * 0.25),
+          x: 0,
+          y: 0
+        };
+      });
+
+      return {
+        type: 'planet',
+        data: p,
+        a, b, e, focalOffset, tilt,
+        weight, mass,
+        angle: idx * 0.88 + 0.25,
+        meanMotion,
+        r,
+        atmoR: r * (1.42 + (weight / 10) * 0.24),
+        exoR: r * (2.15 + (weight / 10) * 0.35),
+        x: 0, y: 0,
+        moons
+      };
+    });
+
+    const meteors = DATA.meteors.map((m, i) => {
+      const ang = (i / DATA.meteors.length) * Math.PI * 2 + 0.45;
+      const rad = 310 + (i % 3) * 165;
+      return {
+        type: 'meteor',
+        data: m,
+        x: Math.cos(ang) * rad,
+        y: Math.sin(ang) * rad * 0.72,
+        vx: -Math.sin(ang) * 16,
+        vy: Math.cos(ang) * 11.5,
+        r: 7 + (m.deviationScore / 10) * 4
+      };
+    });
+
+    const pauseBtn = document.getElementById('btn-pause');
+    pauseBtn.addEventListener('click', () => {
+      orbitsPaused = !orbitsPaused;
+      pauseBtn.classList.toggle('active', orbitsPaused);
+      pauseBtn.innerHTML = orbitsPaused ? '&#9654; Play' : '&#10074;&#10074; Pause';
+    });
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      closeFinder(false);
+      cam.x = 0; cam.y = 0; cam.vx = 0; cam.vy = 0; cam.targetZoom = 0.76;
+    });
+    document.getElementById('btn-zoom-in').addEventListener('click', () => {
+      if (posterMode) exitPosterMode(false);
+      cam.targetZoom = Math.min(2.6, cam.targetZoom * 1.22);
+    });
+    document.getElementById('btn-zoom-out').addEventListener('click', () => {
+      if (posterMode) exitPosterMode(false);
+      cam.targetZoom = Math.max(0.38, cam.targetZoom * 0.82);
+    });
+
+    function getOriginX() { return W / 2 + cam.shiftX; }
+    function getOriginY() { return H / 2 + cam.shiftY; }
+    function w2s(wx, wy) { return { x: (wx - cam.x) * cam.zoom + getOriginX(), y: (wy - cam.y) * cam.zoom + getOriginY() }; }
+    function s2w(sx, sy) { return { x: (sx - getOriginX()) / cam.zoom + cam.x, y: (sy - getOriginY()) / cam.zoom + cam.y }; }
+
+    function hitTest(cx, cy) {
+      const rect = canvas.getBoundingClientRect();
+      const sx = cx - rect.left;
+      const sy = cy - rect.top;
+      const w = s2w(sx, sy);
+      const pad = 16 / Math.max(0.5, cam.zoom);
+
+      // 1) Check Moons first (so hovering/clicking orbiting moons works smoothly!)
+      const moonHitScreenRad = 12;
+      let bestMoon = null;
+      let bestMoonDist = moonHitScreenRad;
+      for (const p of planets) {
+        const isPriority = activePlanetId === p.data.id || focusBody === p || cam.zoom >= 0.7;
+        if (!isPriority) continue;
+        for (const m of p.moons) {
+          const ms = w2s(m.x, m.y);
+          const d = Math.hypot(sx - ms.x, sy - ms.y);
+          if (d < bestMoonDist) {
+            bestMoonDist = d;
+            bestMoon = { type: 'moon', planet: p, moon: m };
+          }
+        }
+      }
+      if (bestMoon) return bestMoon;
+
+      // 2) Star, Planets, Meteors
+      if (Math.hypot(w.x - starBody.x, w.y - starBody.y) < starBody.r + pad) return starBody;
+      for (const p of planets) {
+        if (Math.hypot(w.x - p.x, w.y - p.y) < p.r + pad) return p;
+      }
+      for (const m of meteors) {
+        if (Math.hypot(w.x - m.x, w.y - m.y) < m.r + pad) return m;
+      }
+      return null;
+    }
+
+    canvas.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); });
+    canvas.addEventListener('auxclick', (e) => { if (e.button === 1) e.preventDefault(); });
+
+    let dragging = false, moved = false, lx = 0, ly = 0;
+    canvas.addEventListener('pointerdown', (e) => {
+      if (posterMode) exitPosterMode(false);
+      setContactDrawer(false);
+      setInstructorPopover(false);
+
+      if (e.button === 1) {
+        e.preventDefault();
+        const hit = hitTest(e.clientX, e.clientY);
+        if (!hit) return;
+        if (hit.type === 'star') openFinder(null, null, false, 'canvas');
+        else if (hit.type === 'planet') openFinder(hit.data.id, null, false, 'canvas');
+        else if (hit.type === 'moon') openFinder(hit.planet.data.id, hit.moon.code, false, 'canvas');
+        else if (hit.type === 'meteor') openFinder(null, null, true, 'canvas');
+        return;
+      }
+      if (e.button !== 0) return;
+      dragging = true; moved = false; lx = e.clientX; ly = e.clientY;
+      cam.vx = 0; cam.vy = 0;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragging) {
+        hoveredHit = hitTest(e.clientX, e.clientY);
+        canvas.style.cursor = hoveredHit ? 'pointer' : 'grab';
+        return;
+      }
+      const dx = e.clientX - lx, dy = e.clientY - ly;
+      if (Math.hypot(dx, dy) > 3) { moved = true; focusBody = null; }
+      cam.x -= dx / cam.zoom; cam.y -= dy / cam.zoom;
+      cam.vx = -dx / cam.zoom; cam.vy = -dy / cam.zoom;
+      lx = e.clientX; ly = e.clientY;
+    });
+    canvas.addEventListener('pointerleave', () => { hoveredHit = null; });
+    canvas.addEventListener('pointerup', (e) => {
+      if (e.button !== 0 || !dragging) return;
+      dragging = false;
+      if (!moved) {
+        const hit = hitTest(e.clientX, e.clientY);
+        if (!hit) return;
+        if (hit.type === 'star') openFinder(null, null, false, 'canvas');
+        else if (hit.type === 'planet') openFinder(hit.data.id, null, false, 'canvas');
+        else if (hit.type === 'moon') openFinder(hit.planet.data.id, hit.moon.code, false, 'canvas');
+        else if (hit.type === 'meteor') openFinder(null, null, true, 'canvas');
+      }
+    });
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      if (posterMode) exitPosterMode(false);
+      cam.targetZoom = Math.min(2.6, Math.max(0.38, cam.targetZoom * (e.deltaY < 0 ? 1.14 : 0.88)));
+    }, { passive: false });
+
+    function hexToRgb(hex) {
+      const h = (hex || '#38BDF8').replace('#', '');
+      const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+
+    function drawRoundedRect(x, y, w, h, rad) {
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.lineTo(x + w - rad, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+      ctx.lineTo(x + w, y + h - rad);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      ctx.lineTo(x + rad, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+      ctx.lineTo(x, y + rad);
+      ctx.quadraticCurveTo(x, y, x + rad, y);
+      ctx.closePath();
+    }
+
+    function truncateText(str, maxChars) {
+      if (!str || str.length <= maxChars) return str || '';
+      return str.slice(0, maxChars - 1).trimEnd() + '…';
+    }
+
+    let lastTs = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      const step = orbitsPaused ? 0 : dt;
+
+      // Track sequential moon label entrance animation whenever active/focused planet changes
+      const spotlightPlanetId = posterMode && !finderOpen && posterStep > 0 ? showcaseNodes[posterStep].id : null;
+      const curSelId = activePlanetId || spotlightPlanetId || (focusBody && focusBody.type === 'planet' ? focusBody.data.id : null);
+      if (curSelId !== labelRevealPlanetId) {
+        labelRevealPlanetId = curSelId;
+        labelRevealElapsed = 0;
+      } else if (curSelId) {
+        labelRevealElapsed = Math.min(4, labelRevealElapsed + dt);
+      }
+
+      // Auto-advance smooth animated 0->9 showcase during default Poster Mode!
+      if (posterMode && !finderOpen && posterAutoPlay && !posterHoverPaused) {
+        posterStepElapsed += dt * 1000;
+        const prog = Math.min(100, (posterStepElapsed / POSTER_STEP_MS) * 100);
+        if (posterSpotBar) posterSpotBar.style.width = prog.toFixed(1) + '%';
+        if (posterStepElapsed >= POSTER_STEP_MS) {
+          setPosterStep(posterStep + 1, true);
+        }
+      }
+
+      // Smooth framing shifts: Finder shifts space LEFT; Poster centers space nicely ABOVE bottom spotlight card!
+      let targetShiftX = 0;
+      let targetShiftY = 0;
+      if (finderOpen && W > 1024) {
+        targetShiftX = -W * 0.33;
+      } else if (posterMode && W > 960) {
+        targetShiftX = 14;
+        targetShiftY = -66;
+      }
+      cam.shiftX += (targetShiftX - cam.shiftX) * Math.min(1, dt * 6);
+      cam.shiftY += (targetShiftY - cam.shiftY) * Math.min(1, dt * 6);
+
+      // Keplerian Orbital Integration (Kepler's 3rd + 2nd Law areal velocity!)
+      planets.forEach((p) => {
+        const curPos = planetOrbitPoint(p, p.angle);
+        const rCur = Math.max(p.a * 0.6, Math.hypot(curPos.x, curPos.y));
+        const arealBoost = Math.pow(p.a / rCur, 2);
+        const hoverSlow = (hoveredHit && ((hoveredHit.type === 'planet' && hoveredHit === p) || (hoveredHit.type === 'moon' && hoveredHit.planet === p))) ? 0.22 : 1;
+        p.angle += p.meanMotion * arealBoost * hoverSlow * step;
+
+        const nextPos = planetOrbitPoint(p, p.angle);
+        p.x = nextPos.x;
+        p.y = nextPos.y;
+
+        const mScale = (focusBody === p || activePlanetId === p.data.id) ? 0.28 : (hoveredHit && hoveredHit.type === 'moon' && hoveredHit.planet === p ? 0.14 : 1);
+        p.moons.forEach((m) => {
+          const mp = moonOrbitPoint(p, m, m.angle);
+          const rm = Math.max(m.a * 0.65, Math.hypot(mp.x - p.x, mp.y - p.y));
+          const mAreal = Math.pow(m.a / rm, 2);
+          m.angle += m.meanMotion * mAreal * mScale * step;
+          const mNext = moonOrbitPoint(p, m, m.angle);
+          m.x = mNext.x;
+          m.y = mNext.y;
+        });
+      });
+
+      meteors.forEach((met) => {
+        met.x += met.vx * step; met.y += met.vy * step;
+        if (Math.hypot(met.x, met.y) > 740) { met.vx -= met.x * 0.03 * step; met.vy -= met.y * 0.03 * step; }
+      });
+
+      const camSmooth = posterMode ? 4.2 : 9;
+      cam.zoom += (cam.targetZoom - cam.zoom) * Math.min(1, dt * camSmooth);
+      if (focusBody && !dragging) {
+        const dx = focusBody.x - cam.x, dy = focusBody.y - cam.y;
+        if (Math.hypot(dx, dy) < 1.2) { cam.x = focusBody.x; cam.y = focusBody.y; }
+        else {
+          const trackRate = posterMode ? 4.8 : 12;
+          cam.x += dx * Math.min(1, dt * trackRate);
+          cam.y += dy * Math.min(1, dt * trackRate);
+        }
+      } else if (!dragging) {
+        cam.x += cam.vx; cam.y += cam.vy;
+        cam.vx *= Math.pow(0.06, dt); cam.vy *= Math.pow(0.06, dt);
+      }
+
+      draw(now);
+      requestAnimationFrame(tick);
+    }
+
+    function draw(now) {
+      ctx.clearRect(0, 0, W, H);
+      const pulse = 0.5 + 0.5 * Math.sin((now || 0) * 0.004);
+      const spotlightPlanetId = posterMode && !finderOpen && posterStep > 0 ? showcaseNodes[posterStep].id : null;
+
+      // Deep space starfield
+      bgStars.forEach((s) => {
+        const p = w2s(s.x * 0.45, s.y * 0.45);
+        if (p.x < -4 || p.x > W + 4 || p.y < -4 || p.y > H + 4) return;
+        ctx.fillStyle = `rgba(226, 232, 240, ${s.a})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, s.r, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // 1) PLANETARY ORBITS: Faint translucent future path ahead + Luminous tapered rocket-exhaust wake behind!
+      planets.forEach((p) => {
+        const isAct = activePlanetId === p.data.id || spotlightPlanetId === p.data.id;
+        const rgb = hexToRgb(p.data.color);
+
+        // 1a) Translucent future orbital guide (sampled along true Keplerian ellipse)
+        const futureSegs = 44;
+        const futureArc = Math.PI * 1.45;
+        ctx.save();
+        ctx.strokeStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},${isAct ? 0.24 : 0.1})`;
+        ctx.lineWidth = isAct ? 1.25 : 0.9;
+        ctx.setLineDash([4, 6]);
+        ctx.beginPath();
+        for (let i = 0; i <= futureSegs; i++) {
+          const nu = p.angle + (i / futureSegs) * futureArc;
+          const pt = planetOrbitPoint(p, nu);
+          const sp = w2s(pt.x, pt.y);
+          if (i === 0) ctx.moveTo(sp.x, sp.y);
+          else ctx.lineTo(sp.x, sp.y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // 1b) Directional Rocket-Exhaust / Propellant Wake Trail behind the planet!
+        const trailSegs = 22;
+        const trailArc = isAct ? 0.92 : 0.68;
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (let i = 0; i < trailSegs; i++) {
+          const t0 = i / trailSegs;
+          const t1 = (i + 1) / trailSegs;
+          const pt0 = planetOrbitPoint(p, p.angle - t0 * trailArc);
+          const pt1 = planetOrbitPoint(p, p.angle - t1 * trailArc);
+          const s0 = w2s(pt0.x, pt0.y);
+          const s1 = w2s(pt1.x, pt1.y);
+          const falloff = Math.pow(1 - t0, 1.85);
+          // Outer colored plasma plume
+          ctx.strokeStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},${(falloff * (isAct ? 0.68 : 0.42)).toFixed(3)})`;
+          ctx.lineWidth = Math.max(0.8, (p.r * 0.44 * cam.zoom) * falloff);
+          ctx.beginPath();
+          ctx.moveTo(s0.x, s0.y);
+          ctx.lineTo(s1.x, s1.y);
+          ctx.stroke();
+          // Hot white-tinted propellant core right behind planet
+          if (t0 < 0.45) {
+            const coreFall = Math.pow(1 - t0 / 0.45, 2.0);
+            ctx.strokeStyle = `rgba(255,255,255,${(coreFall * (isAct ? 0.65 : 0.32)).toFixed(3)})`;
+            ctx.lineWidth = Math.max(0.6, (p.r * 0.16 * cam.zoom) * coreFall);
+            ctx.beginPath();
+            ctx.moveTo(s0.x, s0.y);
+            ctx.lineTo(s1.x, s1.y);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      });
+
+      // 2) CENTRAL STAR (★ 0) WITH MULTI-LAYERED CORONA & ATMOSPHERE
+      const sc = w2s(0, 0);
+      const sr = starBody.r * cam.zoom;
+      const sg = ctx.createRadialGradient(sc.x, sc.y, sr * 0.12, sc.x, sc.y, sr * 2.8);
+      sg.addColorStop(0, 'rgba(94, 193, 50, 0.92)');
+      sg.addColorStop(0.38, 'rgba(56, 189, 248, 0.28)');
+      sg.addColorStop(0.72, 'rgba(94, 193, 50, 0.08)');
+      sg.addColorStop(1, 'rgba(6, 9, 17, 0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(sc.x, sc.y, sr * 2.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0B1120'; ctx.strokeStyle = '#5EC132'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.arc(sc.x, sc.y, sr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `700 ${Math.max(12, Math.round(14 * cam.zoom))}px "Space Mono", monospace`;
+      ctx.fillText('★ 0', sc.x, sc.y - 4 * cam.zoom);
+      ctx.fillStyle = '#86EFAC';
+      ctx.font = `600 ${Math.max(9, Math.round(10 * cam.zoom))}px "Inter", sans-serif`;
+      ctx.fillText('AI4LL', sc.x, sc.y + 10 * cam.zoom);
+
+      if (posterMode && !finderOpen && posterStep === 0) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(94, 193, 50, ${(0.35 + pulse * 0.45).toFixed(2)})`;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        ctx.arc(sc.x, sc.y, sr + 14 + pulse * 8, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3) 9 PLANETS (1..9) + ATMOSPHERIC SHELLS + MULTI-SHELL MOONS + PROPELLANT WAKES + LABELS
+      let deferredHoverMoon = null;
+
+      planets.forEach((p) => {
+        const ps = w2s(p.x, p.y);
+        const r = p.r * cam.zoom;
+        const atmoR = p.atmoR * cam.zoom;
+        const exoR = p.exoR * cam.zoom;
+        const rgb = hexToRgb(p.data.color);
+        const isAct = activePlanetId === p.data.id || spotlightPlanetId === p.data.id || focusBody === p;
+        const isHovPlanet = hoveredHit && ((hoveredHit.type === 'planet' && hoveredHit === p) || (hoveredHit.type === 'moon' && hoveredHit.planet === p));
+        const showShells = isAct || isHovPlanet || cam.zoom >= 1.15;
+
+        // 3a) Multi-Shell Elliptical Moon Orbits (distinct shells, NOT one single ring!)
+        if (showShells) {
+          const drawnShells = new Set();
+          p.moons.forEach((m) => {
+            if (drawnShells.has(m.shell)) return;
+            drawnShells.add(m.shell);
+            const isHovShell = hoveredHit && hoveredHit.type === 'moon' && hoveredHit.planet === p && hoveredHit.moon.shell === m.shell;
+            ctx.save();
+            ctx.strokeStyle = isHovShell ? `rgba(250,204,21,0.52)` : `rgba(${rgb.r},${rgb.g},${rgb.b},${isAct ? 0.22 : 0.14})`;
+            ctx.lineWidth = isHovShell ? 1.3 : 0.85;
+            ctx.setLineDash([2, 4]);
+            ctx.beginPath();
+            const segs = 36;
+            for (let i = 0; i <= segs; i++) {
+              const mp = moonOrbitPoint(p, m, (i / segs) * Math.PI * 2);
+              const sp = w2s(mp.x, mp.y);
+              if (i === 0) ctx.moveTo(sp.x, sp.y);
+              else ctx.lineTo(sp.x, sp.y);
+            }
+            ctx.closePath();
+            ctx.stroke();
+            ctx.restore();
+          });
+        }
+
+        // 3b) Planetary Atmosphere Shell (Exosphere Halo + Troposphere Limb Ring!)
+        const exoGrad = ctx.createRadialGradient(ps.x, ps.y, r * 0.75, ps.x, ps.y, exoR);
+        exoGrad.addColorStop(0, `rgba(${rgb.r},${rgb.g},${rgb.b},${isAct ? 0.42 : 0.24})`);
+        exoGrad.addColorStop(0.52, `rgba(${rgb.r},${rgb.g},${rgb.b},${isAct ? 0.18 : 0.09})`);
+        exoGrad.addColorStop(1, 'rgba(6, 9, 17, 0)');
+        ctx.fillStyle = exoGrad;
+        ctx.beginPath(); ctx.arc(ps.x, ps.y, exoR, 0, Math.PI * 2); ctx.fill();
+
+        // Atmospheric shell translucent ring
+        ctx.save();
+        ctx.strokeStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},${isAct ? 0.48 : 0.24})`;
+        ctx.lineWidth = Math.max(1, 1.35 * cam.zoom);
+        ctx.beginPath(); ctx.arc(ps.x, ps.y, atmoR, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        // 3c) Moons + Mini Rocket-Exhaust Trails along their own elliptical shells
+        p.moons.forEach((m, mi) => {
+          const ms = w2s(m.x, m.y);
+          const mSel = activePlanetId === p.data.id && activeMoonCode === m.code;
+          const mHov = hoveredHit && hoveredHit.type === 'moon' && hoveredHit.planet === p && hoveredHit.moon.code === m.code;
+
+          // Mini directional propellant wake behind each moon
+          const mTrailSegs = showShells ? 7 : 4;
+          const mTrailArc = showShells ? 0.78 : 0.52;
+          ctx.save();
+          ctx.lineCap = 'round';
+          for (let i = 0; i < mTrailSegs; i++) {
+            const t0 = i / mTrailSegs;
+            const t1 = (i + 1) / mTrailSegs;
+            const p0 = moonOrbitPoint(p, m, m.angle - t0 * mTrailArc);
+            const p1 = moonOrbitPoint(p, m, m.angle - t1 * mTrailArc);
+            const s0 = w2s(p0.x, p0.y);
+            const s1 = w2s(p1.x, p1.y);
+            const fall = Math.pow(1 - t0, 1.8);
+            ctx.strokeStyle = mSel || mHov
+              ? `rgba(250,204,21,${(fall * 0.75).toFixed(2)})`
+              : `rgba(${rgb.r},${rgb.g},${rgb.b},${(fall * (isAct ? 0.56 : 0.3)).toFixed(2)})`;
+            ctx.lineWidth = Math.max(0.7, (m.r * 0.9 * cam.zoom) * fall);
+            ctx.beginPath(); ctx.moveTo(s0.x, s0.y); ctx.lineTo(s1.x, s1.y); ctx.stroke();
+          }
+          ctx.restore();
+
+          // Moon body + soft mini atmosphere dot
+          const mRad = mSel || mHov ? Math.max(4.6, m.r * 1.45 * cam.zoom) : Math.max(2.2, m.r * cam.zoom * 0.88);
+          if (mSel || mHov || isAct) {
+            ctx.fillStyle = mSel || mHov ? 'rgba(250,204,21,0.34)' : `rgba(${rgb.r},${rgb.g},${rgb.b},0.28)`;
+            ctx.beginPath(); ctx.arc(ms.x, ms.y, mRad * 2.1, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = mSel || mHov ? '#FACC15' : isAct ? '#FFFFFF' : `rgba(${Math.min(255, rgb.r + 75)},${Math.min(255, rgb.g + 75)},${Math.min(255, rgb.b + 75)},0.86)`;
+          ctx.beginPath(); ctx.arc(ms.x, ms.y, mRad, 0, Math.PI * 2); ctx.fill();
+
+          if (mHov) {
+            deferredHoverMoon = { planet: p, moon: m, ms, rgb };
+          }
+        });
+
+        // 3d) Planet Core Body + Sun-Lit Atmospheric Crescent
+        if (spotlightPlanetId === p.data.id) {
+          ctx.save();
+          ctx.strokeStyle = p.data.color;
+          ctx.globalAlpha = 0.4 + pulse * 0.45;
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath();
+          ctx.arc(ps.x, ps.y, atmoR + 10 + pulse * 6, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Sun-lit directional gradient inside planet core
+        const angToStar = Math.atan2(sc.y - ps.y, sc.x - ps.x);
+        const litX = ps.x + Math.cos(angToStar) * r * 0.45;
+        const litY = ps.y + Math.sin(angToStar) * r * 0.45;
+        const pGrad = ctx.createRadialGradient(litX, litY, r * 0.08, ps.x, ps.y, r * 1.15);
+        pGrad.addColorStop(0, `rgba(${Math.min(255, rgb.r + 65)},${Math.min(255, rgb.g + 65)},${Math.min(255, rgb.b + 65)},0.58)`);
+        pGrad.addColorStop(0.55, '#0F172A');
+        pGrad.addColorStop(1, '#070B14');
+
+        ctx.fillStyle = pGrad;
+        ctx.strokeStyle = p.data.color;
+        ctx.lineWidth = isAct || isHovPlanet ? 3.1 : 2.1;
+        ctx.beginPath(); ctx.arc(ps.x, ps.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `700 ${Math.max(11, Math.round(13 * cam.zoom))}px "Space Mono", monospace`;
+        ctx.fillText(p.data.num, ps.x, ps.y);
+
+        // Planet Title + Keywords
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `700 ${Math.max(12, Math.round(13 * cam.zoom))}px "Inter", sans-serif`;
+        ctx.fillText(`${p.data.num}. ${gt(`p.${p.data.id}.short`, p.data.short)}`, ps.x, ps.y + atmoR + 14);
+        if (!finderOpen || isAct) {
+          ctx.fillStyle = p.data.color;
+          ctx.font = `600 ${Math.max(10, Math.round(11 * cam.zoom))}px "Inter", sans-serif`;
+          const tKws = p.data.keywords.slice(0, 3).map((k, ki) => gt(`p.${p.data.id}.kw.${ki}`, k));
+          ctx.fillText(tKws.join(' · '), ps.x, ps.y + atmoR + 28);
+        }
+
+        // 3e) SELECTED-PLANET SEQUENTIAL PERSISTENT MOON LABELS (stagger-reveal 0..8, highlighted by planet color!)
+        if (isAct && cam.zoom >= 0.82) {
+          ctx.save();
+          ctx.font = '600 10.5px "Inter", sans-serif';
+          ctx.textBaseline = 'middle';
+          p.moons.forEach((m, mi) => {
+            const delay = mi * 0.085;
+            const alpha = Math.max(0, Math.min(1, (labelRevealElapsed - delay) / 0.28));
+            if (alpha <= 0.02) return;
+            const ms = w2s(m.x, m.y);
+            const mSel = activePlanetId === p.data.id && activeMoonCode === m.code;
+            const mHov = hoveredHit && hoveredHit.type === 'moon' && hoveredHit.planet === p && hoveredHit.moon.code === m.code;
+            if (mHov) return; // drawn prominently on top as deferred hover pill
+
+            const title = truncateText(gt(`p.${p.data.id}.m.${m.code}`, m.title), 22);
+            const label = `${m.num} ${title}`;
+            const tw = ctx.measureText(label).width;
+            const bw = tw + 12;
+            const bh = 18;
+            // Offset label radially outward from planet center so labels breathe cleanly!
+            const outAng = Math.atan2(ms.y - ps.y, ms.x - ps.x);
+            const rightSide = Math.cos(outAng) >= 0;
+            const lxPos = rightSide ? ms.x + 8 : ms.x - 8 - bw;
+            const lyPos = ms.y - bh / 2;
+
+            ctx.globalAlpha = alpha * (mSel ? 1 : 0.88);
+            ctx.fillStyle = mSel ? 'rgba(15, 23, 42, 0.96)' : 'rgba(9, 14, 26, 0.82)';
+            ctx.strokeStyle = mSel ? '#FACC15' : `rgba(${rgb.r},${rgb.g},${rgb.b},0.62)`;
+            ctx.lineWidth = mSel ? 1.5 : 1;
+            drawRoundedRect(lxPos, lyPos, bw, bh, 6);
+            ctx.fill();
+            ctx.stroke();
+
+            // Accent dot inside pill
+            ctx.fillStyle = mSel ? '#FACC15' : p.data.color;
+            ctx.beginPath(); ctx.arc(lxPos + 5, lyPos + bh / 2, 2.2, 0, Math.PI * 2); ctx.fill();
+
+            ctx.fillStyle = mSel ? '#FEF08A' : '#F1F5F9';
+            ctx.textAlign = 'left';
+            ctx.fillText(label, lxPos + 10, lyPos + bh / 2 + 0.5);
+          });
+          ctx.restore();
+        }
+      });
+
+      // 4) 6 MYTH METEORS
+      meteors.forEach((met) => {
+        const ms = w2s(met.x, met.y);
+        const col = met.data.deviationScore >= 9 ? '#EF4444' : '#F97316';
+        const rgb = hexToRgb(col);
+        const grad = ctx.createLinearGradient(ms.x, ms.y, ms.x - met.vx * 2.2, ms.y - met.vy * 2.2);
+        grad.addColorStop(0, `rgba(${rgb.r},${rgb.g},${rgb.b},0.85)`);
+        grad.addColorStop(1, `rgba(${rgb.r},${rgb.g},${rgb.b},0)`);
+        ctx.strokeStyle = grad; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(ms.x, ms.y); ctx.lineTo(ms.x - met.vx * 2.2, ms.y - met.vy * 2.2); ctx.stroke();
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(ms.x, ms.y, Math.max(4, met.r * 0.55 * cam.zoom), 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FED7AA';
+        ctx.textAlign = 'center';
+        ctx.font = '700 10px "Inter", sans-serif';
+        ctx.fillText(`${gt('ui.myth', 'Myth')} ${met.data.deviationScore}/10`, ms.x, ms.y - 11);
+      });
+
+      // 5) TOP-LAYER MOON HOVER TOOLTIP (CRISP FLOATING GLASS PILL WITH FULL LESSON TITLE!)
+      if (deferredHoverMoon) {
+        const { planet, moon, ms, rgb } = deferredHoverMoon;
+        const fullTitle = gt(`p.${planet.data.id}.m.${moon.code}`, moon.title);
+        const topLine = `${moon.num} · ${gt(`p.${planet.data.id}.short`, planet.data.short)}`;
+        ctx.save();
+        ctx.font = '700 11px "Space Mono", monospace';
+        const w1 = ctx.measureText(topLine).width;
+        ctx.font = '700 12.5px "Inter", sans-serif';
+        const w2 = ctx.measureText(fullTitle).width;
+        const bw = Math.min(340, Math.max(w1, w2) + 22);
+        const bh = 44;
+        let bx = ms.x + 14;
+        let by = ms.y - bh - 10;
+        if (bx + bw > W - 14) bx = ms.x - bw - 14;
+        if (by < 14) by = ms.y + 14;
+
+        ctx.fillStyle = 'rgba(9, 14, 26, 0.96)';
+        ctx.strokeStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},0.92)`;
+        ctx.lineWidth = 1.6;
+        drawRoundedRect(bx, by, bw, bh, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = planet.data.color;
+        ctx.font = '700 10.5px "Space Mono", monospace';
+        ctx.fillText(topLine, bx + 11, by + 14);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 12.5px "Inter", sans-serif';
+        ctx.fillText(truncateText(fullTitle, 44), bx + 11, by + 31);
+        ctx.restore();
+      }
+    }
+
+    // Initialize Animated Vertical Rail & Restore Hash State Cleanly!
+    buildPosterRail();
+    (function restoreHash() {
+      const h = (window.location.hash || '').replace(/^#/, '');
+      if (h === 'myths') { openFinder(null, null, true, 'hash'); return; }
+      if (h.startsWith('p=')) {
+        const sp = new URLSearchParams(h);
+        const p = sp.get('p');
+        const m = sp.get('m');
+        openFinder(p === 'M00' ? null : p, m, false, 'hash');
+        return;
+      }
+      renderCrumbs();
+      syncStageClasses();
+      if (posterMode) setPosterStep(0, true);
+      broadcastLive('system', 'M00', null);
+    })();
+
+    requestAnimationFrame(tick);
+  })();
+  </script>
+</body>
+</html>

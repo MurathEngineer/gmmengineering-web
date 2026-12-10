@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMM Engineering × YAZEM | Live Accessible Classroom Companion</title>
+  <meta name="description" content="WCAG AAA live-synced accessibility companion for blind, low-vision, deaf, and hard-of-hearing learners in the GMM Engineering × SUBÜ YAZEM AI4LL classroom.">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="icon" type="image/png" href="/assets/logo-bare.png">
+  <style>
+    :root {
+      --bg: #0B1120;
+      --card: #111827;
+      --text: #F8FAFC;
+      --muted: #CBD5E1;
+      --border: #334155;
+      --accent: #5EC132;
+      --blue: #60A5FA;
+      --myth-bg: #2A1215;
+      --myth-border: #EF4444;
+      --truth-bg: #0C1E35;
+      --truth-border: #3B82F6;
+      --scale: 1;
+    }
+    body.high-contrast {
+      --bg: #000000;
+      --card: #000000;
+      --text: #FFFFFF;
+      --muted: #FFEE00;
+      --border: #FFEE00;
+      --accent: #00FF66;
+      --blue: #38BDF8;
+      --myth-bg: #1A0000;
+      --myth-border: #FF4444;
+      --truth-bg: #00112A;
+      --truth-border: #00CCFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(18px * var(--scale));
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+    body.dyslexia-spacing { letter-spacing: 0.06em; word-spacing: 0.14em; line-height: 1.85; }
+    a { color: var(--blue); text-decoration: underline; }
+    button, select { font-family: inherit; font-size: 0.9rem; cursor: pointer; }
+    :focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: #FACC15; color: #000; font-weight: 700; padding: 0.75rem 1rem; z-index: 100;
+    }
+    .skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+    header {
+      background: var(--card);
+      border-bottom: 2px solid var(--border);
+      padding: 0.9rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 1rem; }
+    .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .brand { font-weight: 800; font-size: 1rem; }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.3rem 0.75rem; border-radius: 999px;
+      border: 1px solid var(--accent); font-size: 0.8rem; font-weight: 700;
+    }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin: 1rem 0;
+      padding: 0.85rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .t-btn {
+      background: transparent; color: var(--text);
+      border: 2px solid var(--border); border-radius: 10px;
+      padding: 0.5rem 0.85rem; font-weight: 700;
+    }
+    .t-btn[aria-pressed="true"], .t-btn.active {
+      background: var(--accent); color: #000000; border-color: var(--accent);
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-bottom: 1.15rem;
+    }
+    .card.flash { animation: pulseFlash 0.9s ease; }
+    @keyframes pulseFlash {
+      0% { border-color: #FACC15; box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.35); }
+      100% { border-color: var(--border); box-shadow: none; }
+    }
+    h1 { font-size: 1.55em; line-height: 1.25; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.2em; margin-bottom: 0.6rem; color: var(--accent); }
+    .kicker { font-size: 0.78em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 0.3rem; display: block; }
+
+    .moon-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .moon-item {
+      border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.85rem;
+    }
+    .moon-item.current {
+      border: 2px solid var(--accent); background: rgba(94, 193, 50, 0.14); font-weight: 700;
+    }
+
+    .mt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.85rem; }
+    .myth-box { background: var(--myth-bg); border: 2px solid var(--myth-border); border-radius: 12px; padding: 0.85rem; }
+    .truth-box { background: var(--truth-bg); border: 2px solid var(--truth-border); border-radius: 12px; padding: 0.85rem; }
+
+    .caption-box {
+      min-height: 68px;
+      background: #000; color: #FFF; border: 2px solid #FACC15; border-radius: 12px;
+      padding: 0.85rem; margin-top: 0.75rem; font-size: 1.05em;
+    }
+
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+    .nav-pill {
+      padding: 0.4rem 0.7rem; border-radius: 8px; border: 1px solid var(--border);
+      background: transparent; color: var(--text); font-weight: 700; font-size: 0.82rem;
+    }
+    .nav-pill.active { background: var(--blue); color: #000; border-color: var(--blue); }
+
+    @media (max-width: 720px) { .mt-grid { grid-template-columns: 1fr; } }
+    .goog-te-banner-frame, iframe.skiptranslate, .goog-te-balloon-frame, #goog-gt-tt { display: none !important; }
+    body { top: 0 !important; }
+    #gmm_gt_hidden { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to live classroom content</a>
+
+  <header>
+    <div class="wrap head-row">
+      <div>
+        <div class="brand">GMM Engineering &times; SUB&Uuml; YAZEM &mdash; Accessible Live Feed</div>
+        <div style="font-size:0.78rem;color:var(--muted);">Room <span id="room-label">110A</span> &middot; Visual, Audio &amp; Screen-Reader Companion</div>
+      </div>
+      <div class="live-badge" role="status" aria-live="polite">
+        <span class="live-dot" id="sync-dot"></span>
+        <span id="sync-status">Connecting Live Stream...</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <!-- Accessibility Controls (Blind, Low-Vision, Deaf, Hard-of-Hearing) -->
+    <section class="toolbar" aria-label="Accessibility Controls">
+      <button type="button" id="btn-read-now" class="t-btn">&#128266; Read Slide Aloud</button>
+      <button type="button" id="btn-auto-tts" class="t-btn" aria-pressed="false">&#128483; Auto-Read Updates: OFF</button>
+      <button type="button" id="btn-live-captions" class="t-btn" aria-pressed="false">&#127908; Live Room Captions: OFF</button>
+      <button type="button" id="btn-contrast" class="t-btn" aria-pressed="false">&#9680; High Contrast AAA</button>
+      <button type="button" id="btn-spacing" class="t-btn" aria-pressed="false">Aa+ Wide Spacing</button>
+      <button type="button" id="btn-font-up" class="t-btn">A+</button>
+      <button type="button" id="btn-font-down" class="t-btn">A&minus;</button>
+      <a href="/poweredby/yazem/" class="t-btn" style="text-decoration:none;">Visual Map &rarr;</a>
+    </section>
+
+    <!-- Optional Live Room Mic Captions for Deaf / Hard-of-Hearing Students -->
+    <section id="captions-wrap" class="card" hidden aria-label="Live Speech-to-Text Captions">
+      <h2>Live Classroom Captions (Deaf / Hard-of-Hearing Assist)</h2>
+      <p style="font-size:0.85em;color:var(--muted);">Transcribes spoken classroom audio directly on your device in real time (zero server upload).</p>
+      <div id="caption-output" class="caption-box" role="log" aria-live="polite">Listening for classroom speech...</div>
+    </section>
+
+    <!-- Live Synced Active Slide Card -->
+    <article id="live-slide-card" class="card" aria-live="assertive" aria-atomic="true">
+      <span id="slide-kicker" class="kicker">SYNCING LIVE CLASSROOM...</span>
+      <h1 id="slide-title">GMM Engineering &times; SUB&Uuml; YAZEM — AI4LL</h1>
+      <p id="slide-summary" style="margin-bottom:0.8rem;"></p>
+      <p id="slide-outcome" style="color:var(--accent);font-weight:700;margin-bottom:0.8rem;"></p>
+      <div id="slide-geo" style="font-size:0.85em;color:var(--muted);"></div>
+    </article>
+
+    <!-- 9 Moons / Sub-Topics Hierarchy -->
+    <section id="moons-section" class="card" aria-label="Current Module Lessons">
+      <h2 id="moons-heading">9 Structured Lessons</h2>
+      <ol id="moons-list" class="moon-list"></ol>
+    </section>
+
+    <!-- Verified Video & Academic Citations -->
+    <section id="citations-section" class="card" aria-label="Verified Citations and Footnotes">
+      <h2>Verified Video &amp; Academic Citations</h2>
+      <div id="citations-list"></div>
+    </section>
+
+    <!-- Myths vs. Truths (Accessible High-Contrast Table) -->
+    <section id="myths-section" class="card" aria-label="Myths vs Scientific Truths">
+      <h2>Myths vs. Scientific Truths</h2>
+      <div id="myths-list"></div>
+    </section>
+
+    <!-- Manual Self-Paced Navigation (for offline or independent study) -->
+    <section class="card" aria-label="Browse All Modules">
+      <h2>Browse Any Module Manually</h2>
+      <div id="manual-nav" class="nav-pills"></div>
+    </section>
+  </main>
+
+  <script src="/poweredby/yazem/ai4ll-curriculum.js"></script>
+  <script src="/assets/gmm-shell.js"></script>
+  <script>
+  (function () {
+    const DATA = window.AI4LL_DATA;
+    const params = new URLSearchParams(window.location.search);
+    const room = (params.get('room') || '110A').replace(/[^a-zA-Z0-9_-]/g, '') || '110A';
+    document.getElementById('room-label').textContent = room;
+
+    const syncStatus = document.getElementById('sync-status');
+    const slideCard = document.getElementById('live-slide-card');
+    const slideKicker = document.getElementById('slide-kicker');
+    const slideTitle = document.getElementById('slide-title');
+    const slideSummary = document.getElementById('slide-summary');
+    const slideOutcome = document.getElementById('slide-outcome');
+    const slideGeo = document.getElementById('slide-geo');
+    const moonsList = document.getElementById('moons-list');
+    const citationsList = document.getElementById('citations-list');
+    const mythsList = document.getElementById('myths-list');
+    const manualNav = document.getElementById('manual-nav');
+
+    let currentState = {
+      view: params.get('view') || 'star',
+      nodeId: params.get('node') || 'M00',
+      moonCode: params.get('moon') || null,
+      ts: 0
+    };
+    let autoSpeak = false;
+    let fontScale = 1;
+
+    function getNode(id) {
+      if (id === 'M00') return DATA.star;
+      return DATA.planets.find((p) => p.id === id) || DATA.star;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = document.documentElement.lang || 'en-US';
+      u.rate = 0.98;
+      window.speechSynthesis.speak(u);
+    }
+
+    function buildSpeechSummary(node, moonCode) {
+      let msg = `Module ${node.num}: ${node.title}. Key concepts: ${(node.keywords || []).join(', ')}. ${node.summary}`;
+      if (moonCode) {
+        const m = node.moons.find((x) => x.code === moonCode);
+        if (m) msg = `Topic ${m.num}: ${m.title}. Module ${node.num}, ${node.title}.`;
+      }
+      return msg;
+    }
+
+    function renderState(st, isLiveUpdate) {
+      const node = getNode(st.nodeId);
+      currentState = st;
+      const activeMoon = st.moonCode ? node.moons.find((x) => x.code === st.moonCode) : null;
+
+      slideKicker.textContent = `${st.view.toUpperCase()} · ${node.phase} · #${node.num}` + (activeMoon ? ` · ACTIVE ${activeMoon.num}` : '');
+      slideTitle.textContent = activeMoon ? `${activeMoon.num} — ${activeMoon.title}` : `${node.num}. ${node.title}`;
+      slideSummary.textContent = node.summary;
+      slideOutcome.textContent = 'Keywords: ' + (node.keywords || []).join(' · ') + ' — Outcome: ' + node.outcome;
+      slideGeo.textContent = node.geometryNote || '';
+
+      if (isLiveUpdate) {
+        slideCard.classList.remove('flash');
+        void slideCard.offsetWidth;
+        slideCard.classList.add('flash');
+        if (autoSpeak) speakText(buildSpeechSummary(node, st.moonCode));
+      }
+
+      // Moons (1.1 .. 1.9)
+      const moonsHeading = document.getElementById('moons-heading');
+      if (moonsHeading) moonsHeading.textContent = `9 Structured Lessons (${node.num}.1 – ${node.num}.9)`;
+      moonsList.innerHTML = node.moons.map((m) => `
+        <li class="moon-item ${st.moonCode === m.code ? 'current' : ''}">
+          <strong>${m.num}</strong> &mdash; ${m.title}
+        </li>`).join('');
+
+      // Citations
+      const ref = DATA.meta.leadReference;
+      const vidHtml = node.videos.map((v, i) => `
+        <p style="margin-bottom:0.55rem;">
+          <strong>[${i + 1}]</strong> ${v.title} (Duration: ${v.duration}) &mdash; ${ref.name}.
+          <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">Open Video</a>
+        </p>`).join('');
+      const papHtml = (node.papers || []).map((p, i) => `
+        <p style="margin-bottom:0.55rem;">
+          <strong>[Academic ${i + 1}]</strong> ${p.citation} <em>(${p.note})</em>
+          <a href="${p.url}" target="_blank" rel="noopener noreferrer">DergiPark Index</a>
+        </p>`).join('');
+      citationsList.innerHTML = vidHtml + papHtml;
+
+      // Myths vs Truths (prioritize related meteors first)
+      const sortedMeteors = [...DATA.meteors].sort((a, b) => {
+        const ra = (a.relatedPlanets || []).includes(node.id) ? 0 : 1;
+        const rb = (b.relatedPlanets || []).includes(node.id) ? 0 : 1;
+        return ra - rb;
+      });
+      mythsList.innerHTML = sortedMeteors.map((m) => `
+        <div class="mt-grid">
+          <div class="myth-box">
+            <strong style="color:#FCA5A5;">MYTH (Deviation ${m.deviationScore}/10)</strong>
+            <p>${m.myth}</p>
+          </div>
+          <div class="truth-box">
+            <strong style="color:#93C5FD;">VERIFIED TRUTH (Evidence ${m.evidenceStrength}/10)</strong>
+            <p>${m.truth}</p>
+            <p style="font-size:0.8em;margin-top:0.35rem;">Ref [${m.numRef || m.slideRef}] &middot; <a href="https://www.youtube.com/watch?v=${m.video.id}" target="_blank" rel="noopener noreferrer">${m.video.title} (${m.video.duration})</a></p>
+          </div>
+        </div>`).join('');
+
+      manualNav.querySelectorAll('.nav-pill').forEach((b) => b.classList.toggle('active', b.dataset.id === node.id));
+    }
+
+    // Build manual browse buttons (0, 1..9)
+    [DATA.star, ...DATA.planets].forEach((n) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nav-pill';
+      btn.dataset.id = n.id;
+      btn.textContent = `${n.num}. ${n.short}`;
+      btn.addEventListener('click', () => renderState({ view: n.id === 'M00' ? 'star' : 'planet', nodeId: n.id, moonCode: null, ts: Date.now() }, true));
+      manualNav.appendChild(btn);
+    });
+
+    // Accessibility Toolbar Bindings
+    document.getElementById('btn-read-now').addEventListener('click', () => {
+      speakText(buildSpeechSummary(getNode(currentState.nodeId), currentState.moonCode));
+    });
+    const autoBtn = document.getElementById('btn-auto-tts');
+    autoBtn.addEventListener('click', () => {
+      autoSpeak = !autoSpeak;
+      autoBtn.setAttribute('aria-pressed', String(autoSpeak));
+      autoBtn.textContent = autoSpeak ? '🗣️ Auto-Read Updates: ON' : '🗣️ Auto-Read Updates: OFF';
+      if (autoSpeak) speakText('Auto-read enabled. ' + buildSpeechSummary(getNode(currentState.nodeId), currentState.moonCode));
+    });
+    const hcBtn = document.getElementById('btn-contrast');
+    hcBtn.addEventListener('click', () => {
+      const on = document.body.classList.toggle('high-contrast');
+      hcBtn.setAttribute('aria-pressed', String(on));
+    });
+    const spBtn = document.getElementById('btn-spacing');
+    spBtn.addEventListener('click', () => {
+      const on = document.body.classList.toggle('dyslexia-spacing');
+      spBtn.setAttribute('aria-pressed', String(on));
+    });
+    document.getElementById('btn-font-up').addEventListener('click', () => {
+      fontScale = Math.min(2.0, +(fontScale + 0.15).toFixed(2));
+      document.documentElement.style.setProperty('--scale', fontScale);
+    });
+    document.getElementById('btn-font-down').addEventListener('click', () => {
+      fontScale = Math.max(0.85, +(fontScale - 0.15).toFixed(2));
+      document.documentElement.style.setProperty('--scale', fontScale);
+    });
+
+    // Live Classroom Speech-to-Text Captions for Deaf / Hard-of-Hearing learners
+    const capBtn = document.getElementById('btn-live-captions');
+    const capWrap = document.getElementById('captions-wrap');
+    const capOut = document.getElementById('caption-output');
+    let recog = null, capOn = false;
+    capBtn.addEventListener('click', () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        capWrap.hidden = false;
+        capOut.textContent = 'Browser speech recognition is unavailable here. Please use Chrome/Edge for live mic captions; live slide text above remains active.';
+        return;
+      }
+      capOn = !capOn;
+      capBtn.setAttribute('aria-pressed', String(capOn));
+      capBtn.textContent = capOn ? '🎙 Live Room Captions: ON' : '🎙 Live Room Captions: OFF';
+      capWrap.hidden = !capOn;
+      if (capOn) {
+        recog = new SR();
+        recog.continuous = true;
+        recog.interimResults = true;
+        recog.lang = 'tr-TR';
+        recog.onresult = (ev) => {
+          let txt = '';
+          for (let i = Math.max(0, ev.results.length - 4); i < ev.results.length; i++) {
+            txt += ev.results[i][0].transcript + ' ';
+          }
+          capOut.textContent = txt.trim();
+        };
+        recog.onend = () => { if (capOn) try { recog.start(); } catch (e) {} };
+        try { recog.start(); } catch (e) {}
+      } else if (recog) {
+        try { recog.stop(); } catch (e) {}
+      }
+    });
+
+    // Real-Time Live Sync Engine: Cloudflare SSE Stream + BroadcastChannel + Poll Fallback
+    let lastAppliedTs = 0;
+    function ingestLive(payload) {
+      if (!payload || !payload.nodeId) return;
+      if (payload.ts && payload.ts <= lastAppliedTs) return;
+      lastAppliedTs = payload.ts || Date.now();
+      renderState(payload, true);
+    }
+
+    if ('BroadcastChannel' in window) {
+      const bc = new BroadcastChannel('gmm_yazem_room_' + room);
+      bc.onmessage = (ev) => ingestLive(ev.data);
+    }
+
+    function connectSSE() {
+      if (!('EventSource' in window)) return false;
+      const es = new EventSource('/api/yazem-live/stream?room=' + encodeURIComponent(room));
+      es.onopen = () => { syncStatus.textContent = 'LIVE SYNC · ROOM ' + room; };
+      es.addEventListener('state', (ev) => {
+        try { ingestLive(JSON.parse(ev.data)); } catch (e) {}
+      });
+      es.onerror = () => {
+        syncStatus.textContent = 'Reconnecting Room ' + room + '...';
+        es.close();
+        setTimeout(connectSSE, 3000);
+      };
+      return true;
+    }
+
+    renderState(currentState, false);
+    if (!connectSSE()) {
+      setInterval(() => {
+        fetch('/api/yazem-live?room=' + encodeURIComponent(room), { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => { if (d) { syncStatus.textContent = 'LIVE SYNC · ROOM ' + room; ingestLive(d); } })
+          .catch(() => { syncStatus.textContent = 'Offline Self-Paced Mode'; });
+      }, 2500);
+    }
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K2KN9MNH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMM Engineering | Parent Engineering Group — AI, Automation &amp; Ventures</title>
+  <meta name="description" content="GMM Engineering is a parent engineering group governing AI systems, scientific platforms, industrial automation, and technical education ventures.">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="icon" type="image/png" href="/assets/logo-bare.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/gmm-shell.css">
+  <style>
+    .umbrella-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: var(--radius-xl);
+      padding: 1.35rem;
+      backdrop-filter: blur(12px);
+    }
+    .umbrella-root {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, rgba(73, 111, 190, 0.22), rgba(94, 193, 50, 0.14));
+      border: 1px solid rgba(94, 193, 50, 0.42);
+      border-radius: var(--radius-md);
+      padding: 0.78rem 0.95rem;
+      margin-bottom: 0.8rem;
+    }
+    .umbrella-root-left { display: flex; align-items: center; gap: 0.65rem; }
+    .umbrella-root-left img { height: 28px; background: #FFF; padding: 3px 6px; border-radius: 6px; }
+    .umbrella-root-title { font-size: 0.82rem; font-weight: 700; color: #FFF; display: block; }
+    .umbrella-root-sub { font-size: 0.66rem; color: #CBD5E1; display: block; }
+    .umbrella-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .umbrella-node {
+      display: block;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.82rem;
+      transition: all 0.2s var(--ease);
+    }
+    .umbrella-node:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(94, 193, 50, 0.55); transform: translateY(-2px); }
+    .umbrella-node-idx { font-size: 0.62rem; color: var(--gmm-green); letter-spacing: 0.08em; display: block; margin-bottom: 0.18rem; }
+    .umbrella-node-name { font-size: 0.78rem; font-weight: 700; color: #FFF; display: block; }
+    .umbrella-node-meta { font-size: 0.66rem; color: #94A3B8; display: block; margin-top: 0.12rem; }
+
+    .hero-kpi-bar { border-top: 1px solid rgba(255, 255, 255, 0.09); background: rgba(255, 255, 255, 0.02); position: relative; z-index: 2; }
+    .hero-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; padding: 1.3rem 0; }
+    .kpi-item { border-left: 2px solid rgba(94, 193, 50, 0.45); padding-left: 0.9rem; }
+    .kpi-val { display: block; font-size: 1.22rem; font-weight: 700; color: #FFF; }
+    .kpi-sub { display: block; font-size: 0.7rem; color: #94A3B8; margin-top: 0.12rem; }
+
+    .pillar-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.35rem; }
+    .pillar-chip { background: var(--surface-50); border: 1px solid var(--line-200); border-radius: var(--radius-md); padding: 0.95rem 1.05rem; }
+    .pillar-chip strong { display: block; font-size: 0.84rem; color: var(--ink-900); margin-bottom: 0.25rem; }
+    .pillar-chip span { display: block; font-size: 0.75rem; color: var(--ink-600); }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .filter-pill {
+      font-size: 0.72rem; font-weight: 700; padding: 0.4rem 0.82rem; border-radius: 999px;
+      border: 1px solid var(--line-300); background: var(--surface-white); color: var(--ink-600);
+      transition: all 0.2s;
+    }
+    .filter-pill:hover { border-color: var(--gmm-blue); color: var(--ink-900); }
+    .filter-pill.active { background: var(--ink-900); color: #FFF; border-color: var(--ink-900); }
+
+    .venture-card { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .venture-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; }
+    .venture-card h3 { font-size: 0.98rem; margin-bottom: 0.35rem; }
+    .venture-card p { font-size: 0.8rem; color: var(--ink-600); line-height: 1.58; }
+    .venture-links { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.8rem; border-top: 1px solid var(--line-200); }
+    .venture-action {
+      font-size: 0.72rem; font-weight: 700; color: var(--gmm-blue-deep);
+      padding: 0.32rem 0.68rem; border-radius: var(--radius-sm);
+      background: rgba(73, 111, 190, 0.08); border: 1px solid rgba(73, 111, 190, 0.24);
+      transition: all 0.18s;
+    }
+    .venture-action:hover { background: var(--gmm-blue); color: #FFF; border-color: var(--gmm-blue); }
+    .venture-action.live { color: var(--gmm-green-deep); background: rgba(94, 193, 50, 0.1); border-color: rgba(94, 193, 50, 0.35); }
+    .venture-action.live:hover { background: var(--gmm-green-deep); color: #FFF; border-color: var(--gmm-green-deep); }
+
+    .trust-strip {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.9rem;
+      padding: 1.1rem 1.4rem; background: var(--surface-white); border: 1px solid var(--line-200);
+      border-radius: var(--radius-lg); margin-top: 1.8rem;
+    }
+    .trust-chip strong { display: block; font-size: 0.8rem; color: var(--ink-900); }
+    .trust-chip span { display: block; font-size: 0.66rem; color: var(--ink-500); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .gateway-card {
+      background: var(--surface-white); border: 1px solid var(--line-200); border-radius: var(--radius-lg);
+      padding: 1.45rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
+      transition: all 0.2s var(--ease);
+    }
+    .gateway-card:hover { border-color: var(--gmm-blue); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06); }
+    .gateway-card h3 { font-size: 1.02rem; margin-top: 0.35rem; }
+    .gateway-card p { font-size: 0.8rem; color: var(--ink-600); line-height: 1.56; }
+    .gateway-cta { font-size: 0.78rem; font-weight: 700; color: var(--gmm-blue-deep); }
+
+    @media (max-width: 1024px) { .hero-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .umbrella-branches, .pillar-strip, .hero-kpi-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body id="top">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K2KN9MNH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <!-- SHARED HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-bar">
+        <a href="/" class="nav-brand" aria-label="GMM Engineering Home">
+          <img src="/assets/logo-bare.png" alt="GMM Engineering">
+          <span class="nav-parent-tag">Parent Group</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/" class="active" aria-current="page">Overview</a>
+          <a href="/services/">Services</a>
+          <a href="/demo/">Demos</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="translate-wrap notranslate">
+            <button type="button" id="translate-toggle" class="btn-translate notranslate" aria-expanded="false" aria-controls="translate-popover" title="Language / IP Auto-Translate">
+              <span>&#127760;</span><span class="lang-code">EN</span><span>&#9662;</span>
+            </button>
+            <div id="translate-popover" class="translate-popover notranslate" role="region" aria-label="Language Selector"></div>
+          </div>
+          <a href="/demo/" class="btn-demo-nav"><span class="live-dot"></span><span>Live Demos</span></a>
+          <a href="/contact/" class="btn-primary">Contact</a>
+        </div>
+
+        <button type="button" id="mobile-toggle" class="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="/" class="active">Overview</a>
+      <a href="/services/">Services</a>
+      <a href="/demo/">Demos</a>
+      <a href="/contact/">Contact &amp; Billing</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- TIER 1: CALM, INSTANT-CLARITY ALPHABET HERO -->
+    <section class="hero-dark">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="split-major">
+            <div>
+              <div class="hero-kicker">
+                <span class="dot"></span>
+                <span>GMM Engineering // Parent Technology Group</span>
+              </div>
+              <h1>One Engineering Group. Focused Ventures.</h1>
+              <p class="hero-lead">
+                Like Alphabet, GMM Engineering acts as the core parent backbone—governing independent AI labs, scientific platforms, industrial automation programs, and university AI education under one disciplined roof.
+              </p>
+              <div class="hero-cta-row">
+                <a href="/services/" class="btn-accent">Explore Services &rarr;</a>
+                <a href="/demo/" class="btn-outline-light">Open Live Demos</a>
+              </div>
+            </div>
+
+            <!-- Compact Umbrella Map -->
+            <aside class="umbrella-card" aria-label="Group Structure">
+              <div class="umbrella-root">
+                <div class="umbrella-root-left">
+                  <img src="/assets/logo-bare.png" alt="GMM Engineering">
+                  <div>
+                    <span class="umbrella-root-title">GMM Engineering</span>
+                    <span class="umbrella-root-sub">Parent Governance &middot; R&amp;D &middot; PMO</span>
+                  </div>
+                </div>
+                <span class="badge badge-green" style="background:rgba(94,193,50,0.18);color:#86EFAC;border-color:rgba(94,193,50,0.45);">PARENT</span>
+              </div>
+
+              <div class="umbrella-branches">
+                <a href="/poweredby/yazem/" class="umbrella-node">
+                  <span class="umbrella-node-idx">01 // ACADEMY</span>
+                  <span class="umbrella-node-name">GMM &times; YAZEM (AI4LL)</span>
+                  <span class="umbrella-node-meta">Star-System AI Training</span>
+                </a>
+                <a href="/demo/#rsna" class="umbrella-node">
+                  <span class="umbrella-node-idx">02 // BIOMED AI</span>
+                  <span class="umbrella-node-name">Clinical Vision Lab</span>
+                  <span class="umbrella-node-meta">RSNA Knee MRI &middot; XAI</span>
+                </a>
+                <a href="/demo/#ape" class="umbrella-node">
+                  <span class="umbrella-node-idx">03 // PLATFORMS</span>
+                  <span class="umbrella-node-name">SciTech Systems</span>
+                  <span class="umbrella-node-meta">APE &middot; MedSciDiscovery</span>
+                </a>
+                <a href="/services/" class="umbrella-node">
+                  <span class="umbrella-node-idx">04 // INDUSTRY</span>
+                  <span class="umbrella-node-name">Automation &amp; PMO</span>
+                  <span class="umbrella-node-meta">TOGG &middot; NATO &middot; Energy</span>
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-kpi-bar">
+        <div class="container">
+          <div class="hero-kpi-grid">
+            <div class="kpi-item"><span class="kpi-val">14+ Years</span><span class="kpi-sub">Engineering &amp; R&amp;D Track</span></div>
+            <div class="kpi-item"><span class="kpi-val">104 Programs</span><span class="kpi-sub">Delivered &amp; Classified</span></div>
+            <div class="kpi-item"><span class="kpi-val">13 Live Systems</span><span class="kpi-sub">Portals, AI &amp; Field Ops</span></div>
+            <div class="kpi-item"><span class="kpi-val">NATO &amp; TOGG</span><span class="kpi-sub">Mission-Critical Standards</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US (SIMPLE & CLEAR) -->
+    <section class="section section-white">
+      <div class="container">
+        <span class="section-kicker">About Us</span>
+        <h2 class="section-title">Simple Structure. Proven Delivery.</h2>
+        <p class="section-summary">
+          Headquartered in Kocaeli, Turkey, GMM Engineering brings over a decade of defense, automotive, transit, and AI systems delivery into one parent structure. We keep operations clear so every venture—from clinical AI to university training—ships verifiable results.
+        </p>
+
+        <div class="pillar-strip">
+          <div class="pillar-chip">
+            <strong>01 &middot; Discipline</strong>
+            <span>Clear scope, stage gates, and verifiable outputs.</span>
+          </div>
+          <div class="pillar-chip">
+            <strong>02 &middot; Autonomy</strong>
+            <span>Focused ventures operating on shared cloud infrastructure.</span>
+          </div>
+          <div class="pillar-chip">
+            <strong>03 &middot; Proof First</strong>
+            <span>Working live demos and cited evidence—never hype.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VENTURES & INITIATIVES (ALPHABET DIRECTORY) -->
+    <section class="section section-slate">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Portfolio &amp; Ventures</span>
+            <h2 class="section-title" style="margin-bottom:0.25rem;">Active Divisions &amp; Live Systems.</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter Ventures">
+            <button type="button" class="filter-pill active" data-portfolio-filter="all">All</button>
+            <button type="button" class="filter-pill" data-portfolio-filter="academy">Academy</button>
+            <button type="button" class="filter-pill" data-portfolio-filter="ai">AI &amp; Biomed</button>
+            <button type="button" class="filter-pill" data-portfolio-filter="platforms">Platforms</button>
+            <button type="button" class="filter-pill" data-portfolio-filter="industry">Industry</button>
+          </div>
+        </div>
+
+        <div class="tri-grid">
+          <article class="card venture-card" data-portfolio-group="academy">
+            <div>
+              <div class="venture-top">
+                <span class="badge badge-blue">SUB&Uuml; YAZEM</span>
+                <span class="badge badge-green">NEW &middot; LIVE</span>
+              </div>
+              <h3>AI4LL Space Academy</h3>
+              <p>Interactive orbital AI curriculum (1 star, 9 modules, 81 lessons) built with SUB&Uuml; YAZEM and cited to primary lectures.</p>
+            </div>
+            <div class="venture-links">
+              <a href="/poweredby/yazem/" class="venture-action live">Launch Space Map &#8599;</a>
+              <a href="/demo/#yazem" class="venture-action">In Demos Hub &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card venture-card" data-portfolio-group="platforms">
+            <div>
+              <div class="venture-top">
+                <span class="badge badge-blue">SciTech</span>
+                <span class="badge badge-green">LIVE</span>
+              </div>
+              <h3>APE &mdash; Paper Extractor</h3>
+              <p>Automated scientific manuscript extraction and editorial workflow engine running in live production.</p>
+            </div>
+            <div class="venture-links">
+              <a href="https://apes.medscidiscovery.com/" target="_blank" rel="noopener noreferrer" class="venture-action live">Open Live App &#8599;</a>
+              <a href="/demo/#ape" class="venture-action">Flow Demo &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card venture-card" data-portfolio-group="ai">
+            <div>
+              <div class="venture-top">
+                <span class="badge badge-blue">Clinical AI</span>
+                <span class="badge badge-green">LIVE</span>
+              </div>
+              <h3>RSNA Knee MRI AI</h3>
+              <p>Leak-free 12-pathology knee MRI deep-learning pipeline with Grad-CAM explainability and browser DICOM analyzer.</p>
+            </div>
+            <div class="venture-links">
+              <a href="/poweredby/subu/" target="_blank" rel="noopener noreferrer" class="venture-action live">Live Portal &#8599;</a>
+              <a href="/demo/#rsna" class="venture-action">Inspect &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card venture-card" data-portfolio-group="platforms">
+            <div>
+              <div class="venture-top">
+                <span class="badge badge-blue">PoweredBy</span>
+                <span class="badge badge-green">LIVE</span>
+              </div>
+              <h3>MedSciDiscovery</h3>
+              <p>Open-access scientific publishing portal powered and maintained under GMM Engineering's cloud architecture.</p>
+            </div>
+            <div class="venture-links">
+              <a href="/poweredby/medscidiscovery/" target="_blank" rel="noopener noreferrer" class="venture-action live">Open Portal &#8599;</a>
+              <a href="/demo/#msd" class="venture-action">Module &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card venture-card" data-portfolio-group="ai">
+            <div>
+              <div class="venture-top">
+                <span class="badge badge-blue">Voice AI</span>
+                <span class="badge badge-green">LIVE</span>
+              </div>
+              <h3>B2B Voice Concierge</h3>
+              <p>Zero-cost browser voice agent that qualifies engineering requests and schedules meetings directly.</p>
+            </div>
+            <div class="venture-links">
+              <a href="/demo/#voice" class="venture-action live">Try Voice Agent &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card venture-card" data-portfolio-group="industry">
+            <div>
+              <div class="venture-top">
+                <span class="badge badge-blue">Industry &amp; PMO</span>
+                <span class="badge badge-dark">VERIFIED</span>
+              </div>
+              <h3>Automation &amp; Defense</h3>
+              <p>Proven systems delivery across TOGG EV manufacturing, NATO Kabul communications, and Metro Istanbul.</p>
+            </div>
+            <div class="venture-links">
+              <a href="/services/" class="venture-action">View Services &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="trust-strip" aria-label="Verified References">
+          <div class="trust-chip"><strong>NATO / OTAN</strong><span>Defense</span></div>
+          <div class="trust-chip"><strong>TOGG</strong><span>EV Mobility</span></div>
+          <div class="trust-chip"><strong>METRO ISTANBUL</strong><span>Transit</span></div>
+          <div class="trust-chip"><strong>ROBO</strong><span>Automation</span></div>
+          <div class="trust-chip"><strong>AYTEMIZ</strong><span>Energy</span></div>
+          <div class="trust-chip"><strong>SUB&Uuml; &middot; YAZEM</strong><span>AI Research</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEAN 3-STEP NEXT PATHWAYS -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="tri-grid">
+          <a href="/services/" class="gateway-card">
+            <div>
+              <span class="badge badge-blue">Tier 2 // Services</span>
+              <h3>Services &amp; Capabilities</h3>
+              <p>Core engineering practices, delivery gates, and verified enterprise references.</p>
+            </div>
+            <span class="gateway-cta">Open Services &rarr;</span>
+          </a>
+
+          <a href="/demo/" class="gateway-card">
+            <div>
+              <span class="badge badge-green">Tier 3 // Live Proof</span>
+              <h3>Interactive Demos Hub</h3>
+              <p>Explore APE, MedSciDiscovery, RSNA MRI AI, GMM &times; YAZEM AI4LL Map, and Voice AI.</p>
+            </div>
+            <span class="gateway-cta" style="color:var(--gmm-green-deep);">Launch Demos &rarr;</span>
+          </a>
+
+          <a href="/contact/" class="gateway-card">
+            <div>
+              <span class="badge badge-dark">Registry // Billing</span>
+              <h3>Contact, Tax &amp; Banking</h3>
+              <p>Direct contact, commercial Ziraat IBANs (TRY &amp; EUR), Tax Certificate, and HQ map.</p>
+            </div>
+            <span class="gateway-cta">Open Contact &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHARED FOOTER WITH BOTTOM-CENTER OFFLINE MODE SWITCH -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-wrap"><img src="/assets/logo-bare.png" alt="GMM Engineering"></div>
+          <p style="max-width: 36ch; font-size: 0.78rem; line-height: 1.68;">
+            Parent engineering group governing AI systems, scientific platforms, industrial automation, and technical education.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/demo/">Demos Hub</a></li>
+            <li><a href="/contact/">Contact &amp; Billing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Live Portals</h4>
+          <ul class="footer-links">
+            <li><a href="/poweredby/yazem/">GMM &times; YAZEM (AI4LL) Space &#8599;</a></li>
+            <li><a href="https://apes.medscidiscovery.com/" target="_blank" rel="noopener noreferrer">APE Production &#8599;</a></li>
+            <li><a href="/poweredby/medscidiscovery/" target="_blank" rel="noopener noreferrer">MedSciDiscovery &#8599;</a></li>
+            <li><a href="/poweredby/subu/" target="_blank" rel="noopener noreferrer">SUB&Uuml; RSNA AI &#8599;</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <ul class="footer-links">
+            <li>Derince, Kocaeli, Turkey</li>
+            <li>Tax ID: 4340895768</li>
+            <li><a href="mailto:ai@gmmengineering.com">ai@gmmengineering.com</a></li>
+            <li><a href="https://wa.me/905369281587" target="_blank" rel="noopener noreferrer">+90 536 928 15 87</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <button type="button" id="active-build-btn" class="build-trigger" aria-haspopup="dialog" aria-controls="build-z-layer">
+            <span class="dot"></span>
+            <span>1209 V22 Kepler</span>
+          </button>
+        </div>
+
+        <div class="footer-bottom-center">
+          <div id="offline-dock" class="offline-dock" title="Auto-pings main server every 3 minutes. Toggle right to run 100% from local cache.">
+            <span id="ping-dot" class="ping-dot checking"></span>
+            <span style="font-weight:700;">Offline Mode</span>
+            <button type="button" id="offline-switch" class="offline-switch" role="switch" aria-checked="false" aria-label="Toggle Local Offline Cache Mode">
+              <span class="knob"></span>
+            </button>
+            <span id="ping-status" class="offline-meta">Checking...</span>
+          </div>
+        </div>
+
+        <div class="footer-bottom-right">
+          <span>&copy; 2026 GMM Engineering. All rights not reserved.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ROLLING-10 BUILD INDEX MODAL -->
+  <div id="build-z-layer" class="z-layer-backdrop" role="dialog" aria-modal="true" aria-labelledby="z-layer-title">
+    <div class="z-layer-modal">
+      <div class="z-layer-head">
+        <h3 id="z-layer-title">Build Index &mdash; Rolling 10</h3>
+        <button type="button" id="z-layer-close" class="z-layer-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="z-version-list" class="z-version-list">
+        <p style="font-size:0.78rem;color:var(--ink-400);">Loading builds...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/gmm-shell.js"></script>
+</body>
+</html>
