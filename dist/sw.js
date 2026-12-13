@@ -1,12 +1,12 @@
 /* ==========================================================================
-   GMM Engineering — 1213 V24 Aurora
+   GMM Engineering — 1213 V25 Triad
    Service Worker: Online-First Always + Auto-Synced Offline Backup Cache
    - Never blocks live hosting updates when internet is available
    - When Offline Backup Mode is ON: runs online when reachable AND keeps
      a continuously synced local backup ready for instant offline fallback
    - Supports PURGE_AND_REFRESH for instant version-mismatch self-healing
    ========================================================================== */
-const CACHE_NAME = 'gmm-aurora-v24';
+const CACHE_NAME = 'gmm-triad-v25';
 const CORE_ASSETS = [
   '/',
   '/services/',

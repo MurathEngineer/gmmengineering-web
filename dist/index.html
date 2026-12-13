@@ -10,8 +10,8 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GMM Engineering | Parent Engineering Group — AI, Automation &amp; Ventures</title>
-  <meta name="description" content="GMM Engineering is a parent engineering group governing AI systems, scientific platforms, industrial automation, and technical education ventures.">
+  <title>GMM Engineering | SEA Architecture · IVcademy · Edge Automation</title>
+  <meta name="description" content="GMM Engineering — Enterprise Services AI Architecture (SEA), IVcademy end-to-end AI education & publishing systems, and harsh-environment edge automation simulations.">
   <meta name="theme-color" content="#0B1120">
   <link rel="icon" type="image/png" href="/assets/logo-bare.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,97 +19,426 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/gmm-shell.css">
   <style>
-    .umbrella-card {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: var(--radius-xl);
-      padding: 1.35rem;
-      backdrop-filter: blur(12px);
+    /* ===== V24 TRIAD — CALM 1·2·3 ARCHITECTURE (ABOUT · WHAT WE DO · CONTACT) ===== */
+    .triad-hero {
+      padding: clamp(3.2rem, 6vw, 5rem) 0 clamp(2.4rem, 4.5vw, 3.6rem);
     }
-    .umbrella-root {
+    .triad-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.75fr);
+      gap: 2.2rem;
+      align-items: center;
+    }
+    .triad-hero h1 {
+      font-size: clamp(1.95rem, 3.6vw, 3.1rem);
+      line-height: 1.15;
+      color: #FFF;
+      margin: 0.7rem 0 1rem;
+      letter-spacing: -0.02em;
+    }
+    .triad-hero h1 .hl-green { color: var(--gmm-green); }
+    .triad-hero h1 .hl-blue { color: #7AA7FF; }
+    .triad-lead {
+      font-size: 0.94rem;
+      color: #CBD5E1;
+      max-width: 56ch;
+      line-height: 1.72;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Calm 3-Step Index Rail inside Hero (Zero Clutter) */
+    .triad-index {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .triad-jump {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      background: linear-gradient(135deg, rgba(73, 111, 190, 0.22), rgba(94, 193, 50, 0.14));
-      border: 1px solid rgba(94, 193, 50, 0.42);
+      gap: 0.85rem;
+      padding: 0.85rem 1.05rem;
       border-radius: var(--radius-md);
-      padding: 0.78rem 0.95rem;
-      margin-bottom: 0.8rem;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #F8FAFC;
+      transition: all 0.2s var(--ease);
     }
-    .umbrella-root-left { display: flex; align-items: center; gap: 0.65rem; }
-    .umbrella-root-left img { height: 28px; background: #FFF; padding: 3px 6px; border-radius: 6px; }
-    .umbrella-root-title { font-size: 0.82rem; font-weight: 700; color: #FFF; display: block; }
-    .umbrella-root-sub { font-size: 0.66rem; color: #CBD5E1; display: block; }
-    .umbrella-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
-    .umbrella-node {
+    .triad-jump:hover {
+      border-color: var(--gmm-green);
+      background: rgba(30, 41, 59, 0.88);
+      transform: translateX(4px);
+    }
+    .triad-jump-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gmm-green);
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+    .triad-jump-body { flex: 1; }
+    .triad-jump-body strong { display: block; font-size: 0.85rem; color: #FFF; }
+    .triad-jump-body span { display: block; font-size: 0.7rem; color: #94A3B8; margin-top: 0.1rem; }
+    .triad-jump-arr { color: #7AA7FF; font-weight: 700; }
+
+    /* ===== SECTION 2: WHAT WE DO — 3 ILLUSTRATED TRACKS ===== */
+    .track-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    .track-card {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.38fr);
+      gap: 2rem;
+      align-items: center;
+      background: var(--surface-white);
+      border: 1px solid var(--line-200);
+      border-radius: var(--radius-xl);
+      padding: clamp(1.35rem, 2.5vw, 2rem);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+    .track-card:hover {
+      border-color: rgba(73, 111, 190, 0.45);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    .track-visual {
+      background: radial-gradient(circle at 25% 20%, #152542 0%, #0B1120 75%);
+      border: 1px solid rgba(73, 111, 190, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+    }
+    .track-visual svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
       display: block;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .track-head {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.55rem;
+    }
+    .track-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      background: var(--ink-950);
+      color: var(--gmm-green);
+      letter-spacing: 0.08em;
+    }
+    .track-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gmm-blue-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .track-content h2 {
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      color: var(--ink-950);
+      margin-bottom: 0.45rem;
+      line-height: 1.25;
+    }
+    .track-desc {
+      font-size: 0.85rem;
+      color: var(--ink-600);
+      line-height: 1.68;
+      margin-bottom: 1.1rem;
+      max-width: 62ch;
+    }
+
+    /* 3 Compact Proof / Project Rows inside each Track */
+    .proof-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 1.15rem;
+    }
+    .proof-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-50);
+      border: 1px solid var(--line-200);
+      border-left: 3px solid var(--gmm-blue);
+    }
+    .proof-row.green-accent { border-left-color: var(--gmm-green); }
+    .proof-row strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-900);
+      line-height: 1.38;
+    }
+    .proof-row span {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--ink-500);
+      margin-top: 0.14rem;
+    }
+    .proof-tag {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(73, 111, 190, 0.1);
+      color: var(--gmm-blue-deep);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .proof-tag.live {
+      background: rgba(94, 193, 50, 0.14);
+      color: var(--gmm-green-deep);
+    }
+
+    .track-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.52rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(73, 111, 190, 0.3);
+      background: rgba(73, 111, 190, 0.08);
+      color: var(--gmm-blue-deep);
+      transition: all 0.18s var(--ease);
+    }
+    .action-btn:hover {
+      background: var(--gmm-blue);
+      color: #FFF;
+      border-color: var(--gmm-blue);
+      transform: translateY(-1px);
+    }
+    .action-btn.live {
+      background: var(--ink-950);
+      color: var(--gmm-green);
+      border-color: rgba(94, 193, 50, 0.55);
+    }
+    .action-btn.live:hover {
+      background: var(--gmm-green-deep);
+      color: #FFF;
+      border-color: var(--gmm-green-deep);
+    }
+
+    /* NDA & Live Countdown Box (Track 03) */
+    .nda-panel {
+      background: #0B1120;
+      color: #E2E8F0;
+      border: 1px solid rgba(73, 111, 190, 0.4);
+      border-left: 4px solid var(--gmm-green);
       border-radius: var(--radius-md);
-      padding: 0.75rem 0.82rem;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+    }
+    .nda-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .nda-badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(94, 193, 50, 0.16);
+      color: #86EFAC;
+      border: 1px solid rgba(94, 193, 50, 0.4);
+    }
+    .nda-timestamp {
+      font-size: 0.72rem;
+      color: #93C5FD;
+      font-weight: 700;
+    }
+    .nda-panel p {
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      margin-bottom: 0.65rem;
+      line-height: 1.55;
+    }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .cd-cell {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 8px;
+      padding: 0.45rem 0.4rem;
+      text-align: center;
+    }
+    .cd-val {
+      display: block;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #FFF;
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-lbl {
+      display: block;
+      font-size: 0.6rem;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* SVG Subtle Animations */
+    @keyframes seaPulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -36; }
+    }
+    .anim-pulse { animation: seaPulse 2.8s ease-in-out infinite; }
+    .anim-flow { stroke-dasharray: 6 6; animation: dashFlow 2.6s linear infinite; }
+    .anim-orbit { transform-origin: 170px 145px; animation: slowSpin 38s linear infinite; }
+    .anim-orbit-rev { transform-origin: 170px 145px; animation: slowSpin 52s linear infinite reverse; }
+
+    /* ===== SLOW REFERENCE LOGO MARQUEE (DIRECTLY ABOVE CONTACT) ===== */
+    .refs-band {
+      background: var(--surface-white);
+      border-top: 1px solid var(--line-200);
+      border-bottom: 1px solid var(--line-200);
+      padding: 2.1rem 0 2.35rem;
+      overflow: hidden;
+    }
+    .refs-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .refs-head h3 {
+      font-size: 0.92rem;
+      color: var(--ink-900);
+      margin-top: 0.2rem;
+    }
+    .refs-sub {
+      font-size: 0.73rem;
+      color: var(--ink-500);
+    }
+    .marquee-viewport {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+    }
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      width: max-content;
+      animation: refMarquee 56s linear infinite;
+    }
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes refMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ref-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      height: 62px;
+      padding: 0.55rem 1.1rem;
+      background: #FFF;
+      border: 1px solid var(--line-200);
+      border-radius: var(--radius-md);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      flex-shrink: 0;
       transition: all 0.2s var(--ease);
     }
-    .umbrella-node:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(94, 193, 50, 0.55); transform: translateY(-2px); }
-    .umbrella-node-idx { font-size: 0.62rem; color: var(--gmm-green); letter-spacing: 0.08em; display: block; margin-bottom: 0.18rem; }
-    .umbrella-node-name { font-size: 0.78rem; font-weight: 700; color: #FFF; display: block; }
-    .umbrella-node-meta { font-size: 0.66rem; color: #94A3B8; display: block; margin-top: 0.12rem; }
-
-    .hero-kpi-bar { border-top: 1px solid rgba(255, 255, 255, 0.09); background: rgba(255, 255, 255, 0.02); position: relative; z-index: 2; }
-    .hero-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; padding: 1.3rem 0; }
-    .kpi-item { border-left: 2px solid rgba(94, 193, 50, 0.45); padding-left: 0.9rem; }
-    .kpi-val { display: block; font-size: 1.22rem; font-weight: 700; color: #FFF; }
-    .kpi-sub { display: block; font-size: 0.7rem; color: #94A3B8; margin-top: 0.12rem; }
-
-    .pillar-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.35rem; }
-    .pillar-chip { background: var(--surface-50); border: 1px solid var(--line-200); border-radius: var(--radius-md); padding: 0.95rem 1.05rem; }
-    .pillar-chip strong { display: block; font-size: 0.84rem; color: var(--ink-900); margin-bottom: 0.25rem; }
-    .pillar-chip span { display: block; font-size: 0.75rem; color: var(--ink-600); }
-
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .filter-pill {
-      font-size: 0.72rem; font-weight: 700; padding: 0.4rem 0.82rem; border-radius: 999px;
-      border: 1px solid var(--line-300); background: var(--surface-white); color: var(--ink-600);
-      transition: all 0.2s;
+    .ref-card:hover {
+      border-color: var(--gmm-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
     }
-    .filter-pill:hover { border-color: var(--gmm-blue); color: var(--ink-900); }
-    .filter-pill.active { background: var(--ink-900); color: #FFF; border-color: var(--ink-900); }
-
-    .venture-card { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
-    .venture-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; }
-    .venture-card h3 { font-size: 0.98rem; margin-bottom: 0.35rem; }
-    .venture-card p { font-size: 0.8rem; color: var(--ink-600); line-height: 1.58; }
-    .venture-links { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.8rem; border-top: 1px solid var(--line-200); }
-    .venture-action {
-      font-size: 0.72rem; font-weight: 700; color: var(--gmm-blue-deep);
-      padding: 0.32rem 0.68rem; border-radius: var(--radius-sm);
-      background: rgba(73, 111, 190, 0.08); border: 1px solid rgba(73, 111, 190, 0.24);
-      transition: all 0.18s;
+    .ref-card img {
+      max-height: 38px;
+      max-width: 118px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: grayscale(18%);
+      transition: filter 0.2s ease;
     }
-    .venture-action:hover { background: var(--gmm-blue); color: #FFF; border-color: var(--gmm-blue); }
-    .venture-action.live { color: var(--gmm-green-deep); background: rgba(94, 193, 50, 0.1); border-color: rgba(94, 193, 50, 0.35); }
-    .venture-action.live:hover { background: var(--gmm-green-deep); color: #FFF; border-color: var(--gmm-green-deep); }
-
-    .trust-strip {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.9rem;
-      padding: 1.1rem 1.4rem; background: var(--surface-white); border: 1px solid var(--line-200);
-      border-radius: var(--radius-lg); margin-top: 1.8rem;
+    .ref-card:hover img { filter: grayscale(0%); }
+    .ref-text-badge {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      padding: 0 0.2rem;
     }
-    .trust-chip strong { display: block; font-size: 0.8rem; color: var(--ink-900); }
-    .trust-chip span { display: block; font-size: 0.66rem; color: var(--ink-500); text-transform: uppercase; letter-spacing: 0.08em; }
-
-    .gateway-card {
-      background: var(--surface-white); border: 1px solid var(--line-200); border-radius: var(--radius-lg);
-      padding: 1.45rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
-      transition: all 0.2s var(--ease);
+    .ref-text-badge strong {
+      font-size: 0.78rem;
+      color: var(--ink-900);
+      letter-spacing: 0.02em;
     }
-    .gateway-card:hover { border-color: var(--gmm-blue); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06); }
-    .gateway-card h3 { font-size: 1.02rem; margin-top: 0.35rem; }
-    .gateway-card p { font-size: 0.8rem; color: var(--ink-600); line-height: 1.56; }
-    .gateway-cta { font-size: 0.78rem; font-weight: 700; color: var(--gmm-blue-deep); }
+    .ref-text-badge span {
+      font-size: 0.62rem;
+      color: var(--ink-500);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
 
-    @media (max-width: 1024px) { .hero-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 680px) { .umbrella-branches, .pillar-strip, .hero-kpi-grid { grid-template-columns: 1fr; } }
+    /* Social-Ready Footer Slot */
+    .social-slot {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+    .social-chip {
+      font-size: 0.66rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      color: #94A3B8;
+    }
+
+    @media (max-width: 960px) {
+      .triad-hero-grid, .track-card { grid-template-columns: 1fr; }
+      .track-visual { min-height: 230px; }
+    }
+    @media (max-width: 560px) {
+      .proof-row { flex-direction: column; }
+      .countdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body id="top">
@@ -125,10 +454,10 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary Navigation">
-          <a href="/" class="active" aria-current="page">Overview</a>
-          <a href="/services/">Services</a>
+          <a href="#about" class="active" aria-current="page">About</a>
+          <a href="#what-we-do">What We Do</a>
           <a href="/demo/">Demos</a>
-          <a href="/contact/">Contact</a>
+          <a href="#contact">Contact</a>
         </nav>
 
         <div class="nav-actions">
@@ -149,7 +478,8 @@
     </div>
 
     <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
-      <a href="/" class="active">Overview</a>
+      <a href="#about" class="active">About</a>
+      <a href="#what-we-do">What We Do</a>
       <a href="/services/">Services</a>
       <a href="/demo/">Demos</a>
       <a href="/contact/">Contact &amp; Billing</a>
@@ -157,295 +487,445 @@
   </header>
 
   <main>
-    <!-- TIER 1: CALM, INSTANT-CLARITY ALPHABET HERO -->
-    <section class="hero-dark">
+    <!-- ================================================================
+         01 // ABOUT — CALM, INSTANT-CLARITY OPENING (RULE OF 3)
+         ================================================================ -->
+    <section id="about" class="hero-dark triad-hero">
       <div class="container">
-        <div class="hero-inner">
-          <div class="split-major">
-            <div>
-              <div class="hero-kicker">
-                <span class="dot"></span>
-                <span>GMM Engineering // Parent Technology Group</span>
-              </div>
-              <h1>One Engineering Group. Focused Ventures.</h1>
-              <p class="hero-lead">
-                Like Alphabet, GMM Engineering acts as the core parent backbone—governing independent AI labs, scientific platforms, industrial automation programs, and university AI education under one disciplined roof.
-              </p>
-              <div class="hero-cta-row">
-                <a href="/services/" class="btn-accent">Explore Services &rarr;</a>
-                <a href="/demo/" class="btn-outline-light">Open Live Demos</a>
-              </div>
+        <div class="triad-hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span class="dot"></span>
+              <span>01 // ABOUT &middot; GMM ENGINEERING</span>
             </div>
-
-            <!-- Compact Umbrella Map -->
-            <aside class="umbrella-card" aria-label="Group Structure">
-              <div class="umbrella-root">
-                <div class="umbrella-root-left">
-                  <img src="/assets/logo-bare.png" alt="GMM Engineering">
-                  <div>
-                    <span class="umbrella-root-title">GMM Engineering</span>
-                    <span class="umbrella-root-sub">Parent Governance &middot; R&amp;D &middot; PMO</span>
-                  </div>
-                </div>
-                <span class="badge badge-green" style="background:rgba(94,193,50,0.18);color:#86EFAC;border-color:rgba(94,193,50,0.45);">PARENT</span>
-              </div>
-
-              <div class="umbrella-branches">
-                <a href="/poweredby/yazem/" class="umbrella-node">
-                  <span class="umbrella-node-idx">01 // ACADEMY</span>
-                  <span class="umbrella-node-name">GMM &times; YAZEM (AI4LL)</span>
-                  <span class="umbrella-node-meta">Star-System AI Training</span>
-                </a>
-                <a href="/demo/#rsna" class="umbrella-node">
-                  <span class="umbrella-node-idx">02 // BIOMED AI</span>
-                  <span class="umbrella-node-name">Clinical Vision Lab</span>
-                  <span class="umbrella-node-meta">RSNA Knee MRI &middot; XAI</span>
-                </a>
-                <a href="/demo/#ape" class="umbrella-node">
-                  <span class="umbrella-node-idx">03 // PLATFORMS</span>
-                  <span class="umbrella-node-name">SciTech Systems</span>
-                  <span class="umbrella-node-meta">APE &middot; MedSciDiscovery</span>
-                </a>
-                <a href="/services/" class="umbrella-node">
-                  <span class="umbrella-node-idx">04 // INDUSTRY</span>
-                  <span class="umbrella-node-name">Automation &amp; PMO</span>
-                  <span class="umbrella-node-meta">TOGG &middot; NATO &middot; Energy</span>
-                </a>
-              </div>
-            </aside>
+            <h1>
+              <span class="hl-green">Engineering</span> Intelligence.<br>
+              <span class="hl-blue">Three</span> Focused Tracks.
+            </h1>
+            <p class="triad-lead">
+              GMM Engineering is a Kocaeli-based parent engineering group unifying 14+ years of defense, biomedical, and industrial R&amp;D into three focused disciplines: Enterprise AI Architecture, End-to-End AI Education, and Harsh-Environment Edge Automation.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#what-we-do" class="btn-accent">Explore What We Do &darr;</a>
+              <a href="/demo/" class="btn-outline-light">Live Demos Hub</a>
+              <a href="/services/" class="btn-outline-light">Services &amp; Scope</a>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="hero-kpi-bar">
-        <div class="container">
-          <div class="hero-kpi-grid">
-            <div class="kpi-item"><span class="kpi-val">14+ Years</span><span class="kpi-sub">Engineering &amp; R&amp;D Track</span></div>
-            <div class="kpi-item"><span class="kpi-val">104 Programs</span><span class="kpi-sub">Delivered &amp; Classified</span></div>
-            <div class="kpi-item"><span class="kpi-val">13 Live Systems</span><span class="kpi-sub">Portals, AI &amp; Field Ops</span></div>
-            <div class="kpi-item"><span class="kpi-val">NATO &amp; TOGG</span><span class="kpi-sub">Mission-Critical Standards</span></div>
-          </div>
+          <aside class="triad-index" aria-label="Three Core Tracks">
+            <a href="#track-sea" class="triad-jump">
+              <span class="triad-jump-num">01</span>
+              <div class="triad-jump-body">
+                <strong>SEA Architecture</strong>
+                <span>E, S &middot; EIV &mdash; Enterprise Services AI</span>
+              </div>
+              <span class="triad-jump-arr">&rarr;</span>
+            </a>
+            <a href="#track-ivcademy" class="triad-jump">
+              <span class="triad-jump-num">02</span>
+              <div class="triad-jump-body">
+                <strong>IVcademy</strong>
+                <span>AI Delivery &middot; OJS Publishing &middot; Rust Sec</span>
+              </div>
+              <span class="triad-jump-arr">&rarr;</span>
+            </a>
+            <a href="#track-edge" class="triad-jump">
+              <span class="triad-jump-num">03</span>
+              <div class="triad-jump-body">
+                <strong>Edge Harsh-Env Automation</strong>
+                <span>Avionics &middot; Nanites &middot; Deep Space</span>
+              </div>
+              <span class="triad-jump-arr">&rarr;</span>
+            </a>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT US (SIMPLE & CLEAR) -->
-    <section class="section section-white">
+    <!-- ================================================================
+         02 // WHAT WE DO — 3 ILLUSTRATED DISCIPLINES WITH DIRECT DEMOS
+         ================================================================ -->
+    <section id="what-we-do" class="section section-slate">
       <div class="container">
-        <span class="section-kicker">About Us</span>
-        <h2 class="section-title">Simple Structure. Proven Delivery.</h2>
-        <p class="section-summary">
-          Headquartered in Kocaeli, Turkey, GMM Engineering brings over a decade of defense, automotive, transit, and AI systems delivery into one parent structure. We keep operations clear so every venture—from clinical AI to university training—ships verifiable results.
+        <span class="section-kicker">02 // What We Do</span>
+        <h2 class="section-title">Three Disciplines. Verifiable Proof.</h2>
+        <p class="section-summary" style="margin-bottom: 2rem;">
+          Every track pairs rigorous systems engineering with live, testable proof—without unnecessary complexity.
         </p>
 
-        <div class="pillar-strip">
-          <div class="pillar-chip">
-            <strong>01 &middot; Discipline</strong>
-            <span>Clear scope, stage gates, and verifiable outputs.</span>
-          </div>
-          <div class="pillar-chip">
-            <strong>02 &middot; Autonomy</strong>
-            <span>Focused ventures operating on shared cloud infrastructure.</span>
-          </div>
-          <div class="pillar-chip">
-            <strong>03 &middot; Proof First</strong>
-            <span>Working live demos and cited evidence—never hype.</span>
-          </div>
+        <div class="track-stack">
+
+          <!-- TRACK 1: SEA (E, S TOP · EIV BOTTOM) -->
+          <article id="track-sea" class="track-card">
+            <div class="track-visual" aria-label="SEA Architecture Dynamic Illustration">
+              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SEA: E and S above EIV architectural emblem">
+                <defs>
+                  <linearGradient id="gmmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#5EC132"/>
+                    <stop offset="100%" stop-color="#496FBE"/>
+                  </linearGradient>
+                  <linearGradient id="blueGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#496FBE" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#5EC132" stop-opacity="0.12"/>
+                  </linearGradient>
+                </defs>
+                <!-- Subtle Modular Grid echoing GMM Logo -->
+                <g stroke="rgba(148,163,184,0.12)" stroke-width="1">
+                  <line x1="40" y1="30" x2="40" y2="260"/><line x1="170" y1="20" x2="170" y2="270"/><line x1="300" y1="30" x2="300" y2="260"/>
+                  <line x1="20" y1="85" x2="320" y2="85"/><line x1="20" y1="150" x2="320" y2="150"/><line x1="20" y1="215" x2="320" y2="215"/>
+                </g>
+
+                <!-- Dynamic Signal Flows: Top (E, S) -> Central SEA Nexus -> Bottom (E, I, V) -->
+                <path d="M 105 92 L 105 130 L 170 148" fill="none" stroke="#5EC132" stroke-width="2.2" class="anim-flow"/>
+                <path d="M 235 92 L 235 130 L 170 148" fill="none" stroke="#496FBE" stroke-width="2.2" class="anim-flow"/>
+                <path d="M 170 162 L 78 198" fill="none" stroke="#5EC132" stroke-width="2" class="anim-flow"/>
+                <path d="M 170 162 L 170 198" fill="none" stroke="url(#gmmGrad)" stroke-width="2.4" class="anim-flow"/>
+                <path d="M 170 162 L 262 198" fill="none" stroke="#496FBE" stroke-width="2" class="anim-flow"/>
+
+                <!-- TOP PAIR: E & S -->
+                <g>
+                  <rect x="65" y="34" width="80" height="58" rx="12" fill="rgba(94,193,50,0.14)" stroke="#5EC132" stroke-width="2"/>
+                  <text x="105" y="68" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700">E</text>
+                  <text x="105" y="83" text-anchor="middle" fill="#86EFAC" font-size="8.5" font-weight="700" letter-spacing="1.2">ENTERPRISE</text>
+
+                  <rect x="195" y="34" width="80" height="58" rx="12" fill="rgba(73,111,190,0.22)" stroke="#7AA7FF" stroke-width="2"/>
+                  <text x="235" y="68" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700">S</text>
+                  <text x="235" y="83" text-anchor="middle" fill="#BFDBFE" font-size="8.5" font-weight="700" letter-spacing="1.2">SERVICES</text>
+                </g>
+
+                <!-- CENTER NEXUS: SEA AI CORE -->
+                <g>
+                  <rect x="122" y="128" width="96" height="36" rx="18" fill="#0F172A" stroke="url(#gmmGrad)" stroke-width="2.2"/>
+                  <circle cx="140" cy="146" r="4" fill="#5EC132" class="anim-pulse"/>
+                  <text x="176" y="150" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700" letter-spacing="1.4">SEA · AI</text>
+                </g>
+
+                <!-- BOTTOM TRIAD: E · I · V -->
+                <g>
+                  <rect x="38" y="198" width="80" height="56" rx="11" fill="url(#blueGlow)" stroke="#5EC132" stroke-width="1.8"/>
+                  <text x="78" y="231" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700">E</text>
+                  <text x="78" y="245" text-anchor="middle" fill="#86EFAC" font-size="7.5" letter-spacing="0.8">ENGINEERING</text>
+
+                  <rect x="130" y="198" width="80" height="56" rx="11" fill="url(#blueGlow)" stroke="url(#gmmGrad)" stroke-width="2"/>
+                  <text x="170" y="231" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700">I</text>
+                  <text x="170" y="245" text-anchor="middle" fill="#E2E8F0" font-size="7.5" letter-spacing="0.8">INTELLIGENCE</text>
+
+                  <rect x="222" y="198" width="80" height="56" rx="11" fill="url(#blueGlow)" stroke="#7AA7FF" stroke-width="1.8"/>
+                  <text x="262" y="231" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700">V</text>
+                  <text x="262" y="245" text-anchor="middle" fill="#BFDBFE" font-size="7.5" letter-spacing="0.8">VERIFICATION</text>
+                </g>
+
+                <text x="170" y="276" text-anchor="middle" fill="#94A3B8" font-size="8.5" letter-spacing="1.4">E, S / EIV · ARCHITECTURE</text>
+              </svg>
+            </div>
+
+            <div class="track-content">
+              <div class="track-head">
+                <span class="track-num">01 // SEA</span>
+                <span class="track-kicker">E, S &middot; EIV Core Architecture</span>
+              </div>
+              <h2>Enterprise Services AI Architecture for Engineering Systems</h2>
+              <p class="track-desc">
+                We architect verified AI, biomedical imaging, RF, and mission-critical embedded systems where engineering reliability is non-negotiable.
+              </p>
+
+              <div class="proof-list">
+                <div class="proof-row green-accent">
+                  <div>
+                    <strong>NATO Afghanistan &mdash; Military Communication Systems Integration</strong>
+                    <span>Mission-critical field communications integration &amp; coordination &middot; PoweredBy OnAir Media</span>
+                  </div>
+                  <span class="proof-tag">DEFENSE</span>
+                </div>
+                <div class="proof-row">
+                  <div>
+                    <strong>KOSGEB R&amp;D &mdash; Embedded Signal Processing &amp; VNS Modulation (TI MSP430)</strong>
+                    <span>Signal simulation &amp; embedded modulation &middot; CBU Medical Faculty Advisory &times; Lycia Clinics UK R&amp;D</span>
+                  </div>
+                  <span class="proof-tag">EMBEDDED R&amp;D</span>
+                </div>
+                <div class="proof-row">
+                  <div>
+                    <strong>T&Uuml;B&#304;TAK R&amp;D &mdash; Capsule Endoscopy RF Optimization</strong>
+                    <span>Biomedical RF telemetry &amp; hardware signal optimization &middot; PoweredBy Aort Medical</span>
+                  </div>
+                  <span class="proof-tag">BIOMED RF</span>
+                </div>
+              </div>
+
+              <div class="track-actions">
+                <a href="/poweredby/subu/" target="_blank" rel="noopener noreferrer" class="action-btn live">Live Demo: MR4I Expert (Knee MRI AI) &#8599;</a>
+                <a href="/demo/#rsna" class="action-btn">RSNA Architecture &rarr;</a>
+                <a href="/services/" class="action-btn">Engineering Services &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- TRACK 2: IVcademy -->
+          <article id="track-ivcademy" class="track-card">
+            <div class="track-visual" aria-label="IVcademy Dynamic Illustration">
+              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IVcademy AI education, OJS publishing and Rust security orbit">
+                <defs>
+                  <linearGradient id="ivGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#496FBE"/>
+                    <stop offset="100%" stop-color="#5EC132"/>
+                  </linearGradient>
+                </defs>
+                <!-- Rotating Orbital Knowledge Rings -->
+                <g class="anim-orbit">
+                  <circle cx="170" cy="145" r="98" fill="none" stroke="rgba(73,111,190,0.35)" stroke-width="1.4" stroke-dasharray="6 6"/>
+                  <circle cx="268" cy="145" r="6" fill="#5EC132"/>
+                  <circle cx="72" cy="145" r="5" fill="#7AA7FF"/>
+                </g>
+                <g class="anim-orbit-rev">
+                  <circle cx="170" cy="145" r="64" fill="none" stroke="rgba(94,193,50,0.45)" stroke-width="1.4" stroke-dasharray="4 5"/>
+                  <circle cx="170" cy="81" r="5" fill="#5EC132"/>
+                  <circle cx="170" cy="209" r="4.5" fill="#7AA7FF"/>
+                </g>
+
+                <!-- Center IV Core -->
+                <circle cx="170" cy="145" r="38" fill="#0F172A" stroke="url(#ivGrad)" stroke-width="2.6"/>
+                <text x="170" y="151" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="700">IV</text>
+                <text x="170" y="166" text-anchor="middle" fill="#86EFAC" font-size="7.5" letter-spacing="1.3">CADEMY</text>
+
+                <!-- 3 Live Track Nodes -->
+                <g>
+                  <rect x="18" y="24" width="114" height="30" rx="8" fill="rgba(15,23,42,0.9)" stroke="#5EC132" stroke-width="1.5"/>
+                  <text x="75" y="43" text-anchor="middle" fill="#86EFAC" font-size="9.5" font-weight="700">01 · AI4LL YAZEM</text>
+
+                  <rect x="208" y="24" width="114" height="30" rx="8" fill="rgba(15,23,42,0.9)" stroke="#7AA7FF" stroke-width="1.5"/>
+                  <text x="265" y="43" text-anchor="middle" fill="#BFDBFE" font-size="9.5" font-weight="700">02 · OJS &amp; APE</text>
+
+                  <rect x="86" y="238" width="168" height="32" rx="8" fill="rgba(15,23,42,0.92)" stroke="url(#ivGrad)" stroke-width="1.6"/>
+                  <text x="170" y="258" text-anchor="middle" fill="#E2E8F0" font-size="9.2" font-weight="700">NEXT · RUST CYBER SECURITY</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="track-content">
+              <div class="track-head">
+                <span class="track-num">02 // IVcademy</span>
+                <span class="track-kicker">End-to-End AI Delivery &amp; Scientific Publishing</span>
+              </div>
+              <h2>IVcademy &mdash; Applied AI Training, OJS Systems &amp; Rust Security</h2>
+              <p class="track-desc">
+                Practical end-to-end AI engineering curricula, Open Journal Systems (OJS) editorial automation, full-text scientific publishing analytics, and our upcoming track in <strong>Rust for Cyber Security</strong>.
+              </p>
+
+              <div class="proof-list">
+                <div class="proof-row green-accent">
+                  <div>
+                    <strong>01 &middot; GMM &times; SUB&Uuml; YAZEM &mdash; AI4LL Space Academy</strong>
+                    <span>Interactive orbital curriculum (1 Star, 9 Planets, 81 Lessons) cited directly to academic lectures</span>
+                  </div>
+                  <span class="proof-tag live">LIVE ACADEMY</span>
+                </div>
+                <div class="proof-row">
+                  <div>
+                    <strong>02 &middot; MedSciDiscovery &amp; APE Full-Text Publishing Engine</strong>
+                    <span>Automated manuscript extraction, OJS editorial workflows, and scientific publishing analysis</span>
+                  </div>
+                  <span class="proof-tag live">PRODUCTION</span>
+                </div>
+                <div class="proof-row">
+                  <div>
+                    <strong>03 &middot; Real-Time Voice AI Concierge &amp; Support</strong>
+                    <span>Browser-native B2B voice guidance for instant technical qualification and scheduling</span>
+                  </div>
+                  <span class="proof-tag live">LIVE VOICE</span>
+                </div>
+              </div>
+
+              <div class="track-actions">
+                <a href="/poweredby/yazem/" class="action-btn live">Launch AI4LL Space Map &#8599;</a>
+                <a href="https://apes.medscidiscovery.com/" target="_blank" rel="noopener noreferrer" class="action-btn">Open APE Extractor &#8599;</a>
+                <a href="/demo/#voice" class="action-btn">Try Voice Support &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- TRACK 3: HARSH-ENVIRONMENT EDGE AUTOMATION -->
+          <article id="track-edge" class="track-card">
+            <div class="track-visual" aria-label="Edge Harsh-Environment Simulation Illustration">
+              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Harsh environment edge automation: avionics, nanites, deep space satellite">
+                <defs>
+                  <linearGradient id="edgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#496FBE"/>
+                    <stop offset="100%" stop-color="#5EC132"/>
+                  </linearGradient>
+                </defs>
+                <!-- Deep Space Horizon Arc -->
+                <path d="M 24 226 Q 170 162 316 226" fill="none" stroke="url(#edgeGrad)" stroke-width="2" opacity="0.75"/>
+                <path d="M 44 242 Q 170 190 296 242" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1" stroke-dasharray="4 4"/>
+
+                <!-- Satellite Orbital Telemetry Ellipse -->
+                <ellipse cx="170" cy="128" rx="118" ry="44" transform="rotate(-14 170 128)" fill="none" stroke="rgba(122,167,255,0.45)" stroke-width="1.4" stroke-dasharray="5 5"/>
+                <ellipse cx="170" cy="128" rx="72" ry="28" transform="rotate(16 170 128)" fill="none" stroke="rgba(94,193,50,0.45)" stroke-width="1.4"/>
+
+                <!-- Satellite / Edge Core Geometric Icon -->
+                <g transform="translate(170,128)">
+                  <!-- Solar wings -->
+                  <rect x="-64" y="-12" width="40" height="24" rx="4" fill="rgba(73,111,190,0.28)" stroke="#7AA7FF" stroke-width="1.6"/>
+                  <line x1="-44" y1="-12" x2="-44" y2="12" stroke="#7AA7FF" stroke-width="1"/>
+                  <rect x="24" y="-12" width="40" height="24" rx="4" fill="rgba(73,111,190,0.28)" stroke="#7AA7FF" stroke-width="1.6"/>
+                  <line x1="44" y1="-12" x2="44" y2="12" stroke="#7AA7FF" stroke-width="1"/>
+                  <!-- Bus body -->
+                  <rect x="-18" y="-20" width="36" height="40" rx="7" fill="#0F172A" stroke="#5EC132" stroke-width="2"/>
+                  <circle cx="0" cy="0" r="6" fill="#5EC132" class="anim-pulse"/>
+                </g>
+
+                <!-- Telemetry Labels -->
+                <text x="34" y="42" fill="#7AA7FF" font-size="9" font-weight="700" letter-spacing="1">AVIONICS</text>
+                <text x="248" y="42" fill="#86EFAC" font-size="9" font-weight="700" letter-spacing="1">NANITES</text>
+                <text x="170" y="266" text-anchor="middle" fill="#94A3B8" font-size="8.5" letter-spacing="1.2">DEEP SPACE · EDGE TELEMETRY LOCK</text>
+              </svg>
+            </div>
+
+            <div class="track-content">
+              <div class="track-head">
+                <span class="track-num">03 // EDGE</span>
+                <span class="track-kicker">Semi &amp; Full Automation Simulations</span>
+              </div>
+              <h2>Harsh-Environment Edge Automation &amp; Simulations</h2>
+              <p class="track-desc">
+                Deterministic semi- and full-automation system simulations designed to operate autonomously at the edge under extreme constraints: <strong>Avionics, Nanites, Deep Space, and Satellite Maintenance</strong>.
+              </p>
+
+              <div class="nda-panel">
+                <div class="nda-head">
+                  <span class="nda-badge">NDA RESTRICTED &middot; SCHEDULED RELEASE</span>
+                  <span class="nda-timestamp">21.01.2027 &middot; 03:44:17,005946 UTC+3</span>
+                </div>
+                <p>
+                  Due to strict NDA restrictions, client references cannot be shared publicly. Selected edge-simulation demos are scheduled to open for technical review on the release window above.
+                </p>
+                <div class="countdown-grid" aria-label="Review Release Countdown">
+                  <div class="cd-cell"><span class="cd-val" id="cd-d">--</span><span class="cd-lbl">Days</span></div>
+                  <div class="cd-cell"><span class="cd-val" id="cd-h">--</span><span class="cd-lbl">Hours</span></div>
+                  <div class="cd-cell"><span class="cd-val" id="cd-m">--</span><span class="cd-lbl">Minutes</span></div>
+                  <div class="cd-cell"><span class="cd-val" id="cd-s">--</span><span class="cd-lbl">Seconds</span></div>
+                </div>
+              </div>
+
+              <div class="track-actions">
+                <a href="/contact/" class="action-btn">Request NDA Briefing &rarr;</a>
+                <a href="/demo/" class="action-btn">Explore Public Demos Hub &rarr;</a>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <!-- VENTURES & INITIATIVES (ALPHABET DIRECTORY) -->
-    <section class="section section-slate">
+    <!-- ================================================================
+         SLOW REFERENCE MARQUEE (CV & SGK VERIFIED ORGANIZATIONS)
+         ================================================================ -->
+    <section class="refs-band" aria-label="Verified Engineering References">
       <div class="container">
-        <div class="section-head">
+        <div class="refs-head">
           <div>
-            <span class="section-kicker">Portfolio &amp; Ventures</span>
-            <h2 class="section-title" style="margin-bottom:0.25rem;">Active Divisions &amp; Live Systems.</h2>
+            <span class="section-kicker" style="margin-bottom:0;">Verified Track Record</span>
+            <h3>Organizations, Programs &amp; Engineering Provenance</h3>
           </div>
-          <div class="filter-bar" role="tablist" aria-label="Filter Ventures">
-            <button type="button" class="filter-pill active" data-portfolio-filter="all">All</button>
-            <button type="button" class="filter-pill" data-portfolio-filter="academy">Academy</button>
-            <button type="button" class="filter-pill" data-portfolio-filter="ai">AI &amp; Biomed</button>
-            <button type="button" class="filter-pill" data-portfolio-filter="platforms">Platforms</button>
-            <button type="button" class="filter-pill" data-portfolio-filter="industry">Industry</button>
-          </div>
-        </div>
-
-        <div class="tri-grid">
-          <article class="card venture-card" data-portfolio-group="academy">
-            <div>
-              <div class="venture-top">
-                <span class="badge badge-blue">SUB&Uuml; YAZEM</span>
-                <span class="badge badge-green">NEW &middot; LIVE</span>
-              </div>
-              <h3>AI4LL Space Academy</h3>
-              <p>Interactive orbital AI curriculum (1 star, 9 modules, 81 lessons) built with SUB&Uuml; YAZEM and cited to primary lectures.</p>
-            </div>
-            <div class="venture-links">
-              <a href="/poweredby/yazem/" class="venture-action live">Launch Space Map &#8599;</a>
-              <a href="/demo/#yazem" class="venture-action">In Demos Hub &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card venture-card" data-portfolio-group="platforms">
-            <div>
-              <div class="venture-top">
-                <span class="badge badge-blue">SciTech</span>
-                <span class="badge badge-green">LIVE</span>
-              </div>
-              <h3>APE &mdash; Paper Extractor</h3>
-              <p>Automated scientific manuscript extraction and editorial workflow engine running in live production.</p>
-            </div>
-            <div class="venture-links">
-              <a href="https://apes.medscidiscovery.com/" target="_blank" rel="noopener noreferrer" class="venture-action live">Open Live App &#8599;</a>
-              <a href="/demo/#ape" class="venture-action">Flow Demo &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card venture-card" data-portfolio-group="ai">
-            <div>
-              <div class="venture-top">
-                <span class="badge badge-blue">SUB&Uuml; BMM 517</span>
-                <span class="badge badge-green">NEW &middot; JUBILEE</span>
-              </div>
-              <h3>MR4I Expert &mdash; RSNA Knee MRI</h3>
-              <p>Flagship 12-pathology knee MRI imaging center (V61.5 &rarr; V62.0 33-CV 5-Hub Ring, 0.7337 Gold-AUC), 2&times; Grad-CAM lens, DICOM lab &amp; A4 report.</p>
-            </div>
-            <div class="venture-links">
-              <a href="/poweredby/subu/" class="venture-action live">Launch MR4I Jubilee &#8599;</a>
-              <a href="/demo/#rsna" class="venture-action">In Demos Hub &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card venture-card" data-portfolio-group="platforms">
-            <div>
-              <div class="venture-top">
-                <span class="badge badge-blue">PoweredBy</span>
-                <span class="badge badge-green">LIVE</span>
-              </div>
-              <h3>MedSciDiscovery</h3>
-              <p>Open-access scientific publishing portal powered and maintained under GMM Engineering's cloud architecture.</p>
-            </div>
-            <div class="venture-links">
-              <a href="/poweredby/medscidiscovery/" target="_blank" rel="noopener noreferrer" class="venture-action live">Open Portal &#8599;</a>
-              <a href="/demo/#msd" class="venture-action">Module &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card venture-card" data-portfolio-group="ai">
-            <div>
-              <div class="venture-top">
-                <span class="badge badge-blue">Voice AI</span>
-                <span class="badge badge-green">LIVE</span>
-              </div>
-              <h3>B2B Voice Concierge</h3>
-              <p>Zero-cost browser voice agent that qualifies engineering requests and schedules meetings directly.</p>
-            </div>
-            <div class="venture-links">
-              <a href="/demo/#voice" class="venture-action live">Try Voice Agent &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card venture-card" data-portfolio-group="industry">
-            <div>
-              <div class="venture-top">
-                <span class="badge badge-blue">Industry &amp; PMO</span>
-                <span class="badge badge-dark">VERIFIED</span>
-              </div>
-              <h3>Automation &amp; Defense</h3>
-              <p>Proven systems delivery across TOGG EV manufacturing, NATO Kabul communications, and Metro Istanbul.</p>
-            </div>
-            <div class="venture-links">
-              <a href="/services/" class="venture-action">View Services &rarr;</a>
-            </div>
-          </article>
-        </div>
-
-        <div class="trust-strip" aria-label="Verified References">
-          <div class="trust-chip"><strong>NATO / OTAN</strong><span>Defense</span></div>
-          <div class="trust-chip"><strong>TOGG</strong><span>EV Mobility</span></div>
-          <div class="trust-chip"><strong>METRO ISTANBUL</strong><span>Transit</span></div>
-          <div class="trust-chip"><strong>ROBO</strong><span>Automation</span></div>
-          <div class="trust-chip"><strong>AYTEMIZ</strong><span>Energy</span></div>
-          <div class="trust-chip"><strong>SUB&Uuml; &middot; YAZEM</strong><span>AI Research</span></div>
+          <span class="refs-sub">Hover to pause &middot; CV &amp; verified career references</span>
         </div>
       </div>
-    </section>
 
-    <!-- CLEAN 3-STEP NEXT PATHWAYS -->
-    <section class="section section-white">
-      <div class="container">
-        <div class="tri-grid">
-          <a href="/services/" class="gateway-card">
-            <div>
-              <span class="badge badge-blue">Tier 2 // Services</span>
-              <h3>Services &amp; Capabilities</h3>
-              <p>Core engineering practices, delivery gates, and verified enterprise references.</p>
-            </div>
-            <span class="gateway-cta">Open Services &rarr;</span>
-          </a>
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <!-- SET A -->
+          <div class="ref-card" title="NATO / OTAN — Kabul Communications"><img src="https://lh3.googleusercontent.com/d/1xSDYJgzmcFv5p07flsOR6vwdh_974SPe" alt="NATO OTAN" loading="eager"></div>
+          <div class="ref-card" title="TOGG — EV Manufacturing Automation"><img src="https://lh3.googleusercontent.com/d/1HJRBCdS33xCDGS33SyXkAf-4qJue3Mbp" alt="TOGG" loading="eager"></div>
+          <div class="ref-card" title="Metro Istanbul — Chief Engineer"><img src="https://lh3.googleusercontent.com/d/1ZVyWzYq46ieeQQCUCNVQg9t8__frQtuW" alt="Metro Istanbul" loading="eager"></div>
+          <div class="ref-card" title="ROBO Automation & Engineering"><img src="https://lh3.googleusercontent.com/d/1zjQf8uH34YAZIYPBRtcP2RzamtciQR78" alt="ROBO Automation" loading="eager"></div>
+          <div class="ref-card" title="Power Elektronik"><img src="https://lh3.googleusercontent.com/d/1zrHp8EgtgQDWnUPKYbnFRpLlPfYUMdV3" alt="Power Elektronik" loading="eager"></div>
+          <div class="ref-card" title="Aytemiz Makelsan UPS"><img src="https://lh3.googleusercontent.com/d/1v0JLP8kKVOQA9OlidpkutKrceCuUMyXk" alt="Aytemiz Makelsan" loading="eager"></div>
+          <div class="ref-card" title="SUBU YAZEM — AI Research & Academy"><img src="https://lh3.googleusercontent.com/d/1R338qkpal2ZJxHL68F4mBdxwRCxznzlK" alt="SUBU YAZEM" loading="eager"></div>
+          <div class="ref-card" title="Lycia Clinics UK R&D"><img src="https://lh3.googleusercontent.com/d/1631JUeVoAuJw3grdv_XS91P37Xz4tUq2" alt="Lycia Clinics" loading="eager"></div>
+          <div class="ref-card" title="Manisa Celal Bayar University"><img src="https://lh3.googleusercontent.com/d/1dKA6UQV7P4GildesIPibNWM0zEy9feqG" alt="Celal Bayar University" loading="eager"></div>
+          <div class="ref-card" title="Maxion Wheels (Jantas)"><img src="https://lh3.googleusercontent.com/d/10bhel6-dBHKUqdzzzz-HP3B7iI0Cljcj" alt="Maxion Wheels" loading="eager"></div>
+          <div class="ref-card" title="Teleset Group"><img src="https://lh3.googleusercontent.com/d/1J4k_TSDZ7e7CJHxzMCFmtT_KqsMUuqLG" alt="Teleset Group" loading="eager"></div>
+          <div class="ref-card" title="Gama Yapi"><img src="https://lh3.googleusercontent.com/d/1qV9zPCFskFPEmGEy6bp86h8maUTDanRT" alt="Gama Yapi" loading="eager"></div>
+          <div class="ref-card"><div class="ref-text-badge"><strong>AORT MEDICAL</strong><span>T&Uuml;B&#304;TAK RF R&amp;D</span></div></div>
+          <div class="ref-card"><div class="ref-text-badge"><strong>ONAIR MEDIA</strong><span>NATO Comms</span></div></div>
+          <div class="ref-card"><div class="ref-text-badge"><strong>D&#304;CLE ELEKTR&#304;K</strong><span>Grid Automation</span></div></div>
+          <div class="ref-card"><div class="ref-text-badge"><strong>MEDSCIDISCOVERY</strong><span>OJS &amp; APE</span></div></div>
+          <div class="ref-card"><div class="ref-text-badge"><strong>SAREM</strong><span>Electromechanics</span></div></div>
+          <div class="ref-card"><div class="ref-text-badge"><strong>MTT ENGINEERING</strong><span>Systems Admin</span></div></div>
+          <div class="ref-card"><div class="ref-text-badge"><strong>EL&#304;KS&#304;VA</strong><span>Chief Engineer</span></div></div>
 
-          <a href="/demo/" class="gateway-card">
-            <div>
-              <span class="badge badge-green">Tier 3 // Live Proof</span>
-              <h3>Interactive Demos Hub</h3>
-              <p>Explore APE, MedSciDiscovery, RSNA MRI AI, GMM &times; YAZEM AI4LL Map, and Voice AI.</p>
-            </div>
-            <span class="gateway-cta" style="color:var(--gmm-green-deep);">Launch Demos &rarr;</span>
-          </a>
-
-          <a href="/contact/" class="gateway-card">
-            <div>
-              <span class="badge badge-dark">Registry // Billing</span>
-              <h3>Contact, Tax &amp; Banking</h3>
-              <p>Direct contact, commercial Ziraat IBANs (TRY &amp; EUR), Tax Certificate, and HQ map.</p>
-            </div>
-            <span class="gateway-cta">Open Contact &rarr;</span>
-          </a>
+          <!-- SET B (Seamless Infinite Loop Clone) -->
+          <div class="ref-card" aria-hidden="true"><img src="https://lh3.googleusercontent.com/d/1xSDYJgzmcFv5p07flsOR6vwdh_974SPe" alt="" loading="eager"></div>
+          <div class="ref-card" aria-hidden="true"><img src="https://lh3.googleusercontent.com/d/1HJRBCdS33xCDGS33SyXkAf-4qJue3Mbp" alt="" loading="eager"></div>
+          <div class="ref-card" aria-hidden="true"><img src="https://lh3.googleusercontent.com/d/1ZVyWzYq46ieeQQCUCNVQg9t8__frQtuW" alt="" loading="eager"></div>
+          <div class="ref-card" aria-hidden="true"><img src="https://lh3.googleusercontent.com/d/1zjQf8uH34YAZIYPBRtcP2RzamtciQR78" alt="" loading="eager"></div>
+          <div class="ref-card" aria-hidden="true"><img src="https://lh3.googleusercontent.com/d/1zrHp8EgtgQDWnUPKYbnFRpLlPfYUMdV3" alt="" loading="eager"></div>
+          <div class="ref-card" aria-hidden="true"><img src="https://lh3.googleusercontent.com/d/1v0JLP8kKVOQA9OlidpkutKrceCuUMyXk" alt="" loading="eager"></div>
+          <div class="ref-card" aria-hidden="true"><img src="https://lh3.googleusercontent.com/d/1R338qkpal2ZJxHL68F4mBdxwRCxznzlK" alt="" loading="eager"></div>
+          <div class="ref-card" aria-hidden="true"><img src="https://lh3.googleusercontent.com/d/1631JUeVoAuJw3grdv_XS91P37Xz4tUq2" alt="" loading="eager"></div>
+          <div class="ref-card" aria-hidden="true"><img src="https://lh3.googleusercontent.com/d/1dKA6UQV7P4GildesIPibNWM0zEy9feqG" alt="" loading="eager"></div>
+          <div class="ref-card" aria-hidden="true"><img src="https://lh3.googleusercontent.com/d/10bhel6-dBHKUqdzzzz-HP3B7iI0Cljcj" alt="" loading="eager"></div>
+          <div class="ref-card" aria-hidden="true"><img src="https://lh3.googleusercontent.com/d/1J4k_TSDZ7e7CJHxzMCFmtT_KqsMUuqLG" alt="" loading="eager"></div>
+          <div class="ref-card" aria-hidden="true"><img src="https://lh3.googleusercontent.com/d/1qV9zPCFskFPEmGEy6bp86h8maUTDanRT" alt="" loading="eager"></div>
+          <div class="ref-card" aria-hidden="true"><div class="ref-text-badge"><strong>AORT MEDICAL</strong><span>T&Uuml;B&#304;TAK RF R&amp;D</span></div></div>
+          <div class="ref-card" aria-hidden="true"><div class="ref-text-badge"><strong>ONAIR MEDIA</strong><span>NATO Comms</span></div></div>
+          <div class="ref-card" aria-hidden="true"><div class="ref-text-badge"><strong>D&#304;CLE ELEKTR&#304;K</strong><span>Grid Automation</span></div></div>
+          <div class="ref-card" aria-hidden="true"><div class="ref-text-badge"><strong>MEDSCIDISCOVERY</strong><span>OJS &amp; APE</span></div></div>
+          <div class="ref-card" aria-hidden="true"><div class="ref-text-badge"><strong>SAREM</strong><span>Electromechanics</span></div></div>
+          <div class="ref-card" aria-hidden="true"><div class="ref-text-badge"><strong>MTT ENGINEERING</strong><span>Systems Admin</span></div></div>
+          <div class="ref-card" aria-hidden="true"><div class="ref-text-badge"><strong>EL&#304;KS&#304;VA</strong><span>Chief Engineer</span></div></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- SHARED FOOTER WITH BOTTOM-CENTER OFFLINE MODE SWITCH -->
-  <footer class="site-footer">
+  <!-- ================================================================
+       03 // CONTACT — SHARED FOOTER (PRESERVING OFFLINE SWITCH & BADGES)
+       ================================================================ -->
+  <footer id="contact" class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <div class="footer-logo-wrap"><img src="/assets/logo-bare.png" alt="GMM Engineering"></div>
           <p style="max-width: 36ch; font-size: 0.78rem; line-height: 1.68;">
-            Parent engineering group governing AI systems, scientific platforms, industrial automation, and technical education.
+            03 // Contact &mdash; GMM Engineering. Enterprise AI architecture, IVcademy education, and edge automation systems.
           </p>
+          <div class="social-slot" aria-label="Social Channels">
+            <span class="social-chip">LinkedIn &middot; Soon</span>
+            <span class="social-chip">Instagram &middot; Soon</span>
+            <span class="social-chip">GitHub</span>
+          </div>
         </div>
 
         <div class="footer-col">
-          <h4>Pages</h4>
+          <h4>Navigation</h4>
           <ul class="footer-links">
-            <li><a href="/">Overview</a></li>
-            <li><a href="/services/">Services</a></li>
+            <li><a href="#about">01 &middot; About</a></li>
+            <li><a href="#what-we-do">02 &middot; What We Do</a></li>
+            <li><a href="/services/">Services &amp; Scope</a></li>
             <li><a href="/demo/">Demos Hub</a></li>
-            <li><a href="/contact/">Contact &amp; Billing</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Live Portals</h4>
+          <h4>Live Systems</h4>
           <ul class="footer-links">
-            <li><a href="/poweredby/yazem/">GMM &times; YAZEM (AI4LL) Space &#8599;</a></li>
-            <li><a href="https://apes.medscidiscovery.com/" target="_blank" rel="noopener noreferrer">APE Production &#8599;</a></li>
-            <li><a href="/poweredby/medscidiscovery/" target="_blank" rel="noopener noreferrer">MedSciDiscovery &#8599;</a></li>
-            <li><a href="/poweredby/subu/" target="_blank" rel="noopener noreferrer">SUB&Uuml; RSNA AI &#8599;</a></li>
+            <li><a href="/poweredby/subu/" target="_blank" rel="noopener noreferrer">MR4I Expert (Knee MRI AI) &#8599;</a></li>
+            <li><a href="/poweredby/yazem/">IVcademy &middot; YAZEM AI4LL &#8599;</a></li>
+            <li><a href="https://apes.medscidiscovery.com/" target="_blank" rel="noopener noreferrer">APE Paper Extractor &#8599;</a></li>
+            <li><a href="/demo/#voice">Voice AI Concierge &#8599;</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Headquarters</h4>
+          <h4>Contact &amp; Registry</h4>
           <ul class="footer-links">
             <li>Derince, Kocaeli, Turkey</li>
             <li>Tax ID: 4340895768</li>
             <li><a href="mailto:ai@gmmengineering.com">ai@gmmengineering.com</a></li>
             <li><a href="https://wa.me/905369281587" target="_blank" rel="noopener noreferrer">+90 536 928 15 87</a></li>
+            <li><a href="/contact/" style="color:var(--gmm-green);font-weight:700;">IBANs (TRY/EUR) &amp; Tax Registry &rarr;</a></li>
           </ul>
         </div>
       </div>
@@ -454,7 +934,7 @@
         <div class="footer-bottom-left">
           <button type="button" id="active-build-btn" class="build-trigger" aria-haspopup="dialog" aria-controls="build-z-layer">
             <span class="dot"></span>
-            <span>1213 V24 Aurora</span>
+            <span>1213 V25 Triad</span>
           </button>
         </div>
 
@@ -490,5 +970,29 @@
   </div>
 
   <script src="/assets/gmm-shell.js"></script>
+  <script>
+    // Live Review Countdown to 21.01.2027 03:44:17,005946 UTC+3
+    (function () {
+      const targetMs = new Date('2027-01-21T03:44:17.006+03:00').getTime();
+      const elD = document.getElementById('cd-d');
+      const elH = document.getElementById('cd-h');
+      const elM = document.getElementById('cd-m');
+      const elS = document.getElementById('cd-s');
+      if (!elD) return;
+      function tick() {
+        const diff = Math.max(0, targetMs - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        elD.textContent = String(d).padStart(2, '0');
+        elH.textContent = String(h).padStart(2, '0');
+        elM.textContent = String(m).padStart(2, '0');
+        elS.textContent = String(s).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
 </body>
 </html>

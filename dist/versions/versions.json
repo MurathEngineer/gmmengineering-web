@@ -1,8 +1,16 @@
 {
-  "latest": "1213 V24 Aurora",
+  "latest": "1213 V25 Triad",
   "max_retained": 10,
-  "updated_utc": "2026-12-13T06:00:00Z",
+  "updated_utc": "2026-12-13T07:15:00Z",
   "versions": [
+    {
+      "folder": "1213 V25 Triad",
+      "version": "V25",
+      "codename": "Triad",
+      "date": "2026-12-13",
+      "url": "/versions/1213%20V25%20Triad/",
+      "summary": "De-cluttered Rule-of-3 landing architecture (About -> What We Do -> Contact): dynamic GMM-palette SVG illustrations for (1) SEA (E,S/EIV) with MR4I demo + NATO/KOSGEB/TUBITAK top-3 programs, (2) IVcademy (YAZEM AI4LL, APE/OJS, Voice AI, Rust Security), (3) Edge Harsh-Env Simulations with NDA release countdown (21.01.2027 03:44:17,005946 UTC+3), plus slow infinite CV/SGK reference logo marquee hosted on Drive CDN."
+    },
     {
       "folder": "1213 V24 Aurora",
       "version": "V24",
@@ -79,15 +87,6 @@
       "codename": "Vector",
       "url": "/versions/1209%20V16%20Vector/",
       "summary": "Replaced raw Google Translate widget with custom zero-glitch dark/light language menu + Cloudflare /cdn-cgi/trace IP-based auto-translation (keeping source 100% English), and added Middle-Mouse Click Cartesian (0,0) Center-Lock + calm moon inspection speed on the YAZEM x AI4LL Space Explorer.",
-      "updated": "2026-12-09"
-    },
-    {
-      "folder": "1209 V15 Orbit",
-      "mmdd": "1209",
-      "version": "V15",
-      "codename": "Orbit",
-      "url": "/versions/1209%20V15%20Orbit/",
-      "summary": "Pure-English 3-tier simplification + Google Translate helper, 50MB FTP quota discipline (media hosted on Google Drive, root security hardening), 3-min server auto-ping + bottom-center Offline Cache Mode switch (sw.js), and new SUBU YAZEM x AI4LL interactive orbital space-physics curriculum (/poweredby/yazem/ + #yazem in Demos Hub) with 1 Star, 9 Planets, 81 Moons, Myth Meteors, and verified Assoc. Prof. Dr. Ali Furkan Kamanli citations.",
       "updated": "2026-12-09"
     }
   ],
