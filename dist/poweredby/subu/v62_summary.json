@@ -1,0 +1,491 @@
+{
+  "version": "V62.0",
+  "timestamp": "2026-12-08T10:40:56",
+  "gold58_fold_sha256": "b271fbd766b2e87e10517c5b352ec63735c213e3fe62c7053fcf8b7eea2e6b3f",
+  "strictly_nested_zero_leak": true,
+  "n_cv_units": 33,
+  "n_regional_hubs": 5,
+  "hub_corr_5x5": [
+    [
+      1.0,
+      0.2378,
+      -0.0389,
+      0.2137,
+      0.4663
+    ],
+    [
+      0.2378,
+      1.0,
+      0.4775,
+      0.4329,
+      0.018
+    ],
+    [
+      -0.0389,
+      0.4775,
+      1.0,
+      0.5108,
+      -0.1181
+    ],
+    [
+      0.2137,
+      0.4329,
+      0.5108,
+      1.0,
+      0.2049
+    ],
+    [
+      0.4663,
+      0.018,
+      -0.1181,
+      0.2049,
+      1.0
+    ]
+  ],
+  "top5_hub_champions": [
+    {
+      "hub_id": "H1",
+      "hub_name": "Bag Kompleksi",
+      "classes": [
+        "ACL",
+        "MCL"
+      ],
+      "champion_cv": "CV-24",
+      "champion_name": "EffNetB0-ROI [Full-3Plane]",
+      "champion_hub_auc": 0.737,
+      "runner_up_cv": "CV-18",
+      "runner_up_name": "Swin-T [Coronal]",
+      "runner_up_hub_auc": 0.7263,
+      "prev_hub": "H5",
+      "next_hub": "H2"
+    },
+    {
+      "hub_id": "H2",
+      "hub_name": "Meniskus Yapilari",
+      "classes": [
+        "Medial Meniscus",
+        "Lateral Meniscus"
+      ],
+      "champion_cv": "CV-16",
+      "champion_name": "EffNetV2-S [Full-3Plane]",
+      "champion_hub_auc": 0.727,
+      "runner_up_cv": "CV-12",
+      "runner_up_name": "EffNet-B0 [Full-3Plane]",
+      "runner_up_hub_auc": 0.7249,
+      "prev_hub": "H1",
+      "next_hub": "H3"
+    },
+    {
+      "hub_id": "H3",
+      "hub_name": "Kikirdak & OA",
+      "classes": [
+        "Medial OA",
+        "Lateral OA",
+        "PF OA"
+      ],
+      "champion_cv": "CV-04",
+      "champion_name": "ConvNeXt-T [Full-3Plane]",
+      "champion_hub_auc": 0.7376,
+      "runner_up_cv": "CV-31",
+      "runner_up_name": "DualFusion [ConvNeXt+DenseNet SagCor]",
+      "runner_up_hub_auc": 0.735,
+      "prev_hub": "H2",
+      "next_hub": "H4"
+    },
+    {
+      "hub_id": "H4",
+      "hub_name": "Sivi & Sinovyum",
+      "classes": [
+        "Effusion",
+        "Synovitis",
+        "Baker's"
+      ],
+      "champion_cv": "CV-21",
+      "champion_name": "EffNetB0-ROI [Sagittal]",
+      "champion_hub_auc": 0.7917,
+      "runner_up_cv": "CV-08",
+      "runner_up_name": "DenseNet-121 [Full-3Plane]",
+      "runner_up_hub_auc": 0.7762,
+      "prev_hub": "H3",
+      "next_hub": "H5"
+    },
+    {
+      "hub_id": "H5",
+      "hub_name": "Kemik & Travma",
+      "classes": [
+        "Contusion",
+        "Fracture"
+      ],
+      "champion_cv": "CV-18",
+      "champion_name": "Swin-T [Coronal]",
+      "champion_hub_auc": 0.7734,
+      "runner_up_cv": "CV-32",
+      "runner_up_name": "HybridCNN+ViT [EffNet+Swin Full]",
+      "runner_up_hub_auc": 0.7589,
+      "prev_hub": "H4",
+      "next_hub": "H1"
+    }
+  ],
+  "closed_loop_ledger": [
+    {
+      "loop": "Loop 0",
+      "name": "V61.5 Kilitli Referans (4 Omurga Esit Harman)",
+      "gold_auc": 0.7231,
+      "delta_auc": 0.0,
+      "log_loss": 0.5467,
+      "decision": "REFERANS"
+    },
+    {
+      "loop": "Kontrol",
+      "name": "33 CV Duz Esit Ortalama (Hiyerarsi Yok)",
+      "gold_auc": 0.7378,
+      "delta_auc": 0.0147,
+      "log_loss": 0.5481,
+      "decision": "KABUL (+Kazanc)"
+    },
+    {
+      "loop": "Loop 1a",
+      "name": "33 CV Icerisinden Sert #1 Secimi (Asiri Uydurma Testi)",
+      "gold_auc": 0.6769,
+      "delta_auc": -0.0462,
+      "log_loss": 0.5784,
+      "decision": "RED (Varyans)"
+    },
+    {
+      "loop": "Loop 1b",
+      "name": "Patoloji Bazli Sert 7'li Zincir (26 Model Dislandi)",
+      "gold_auc": 0.7181,
+      "delta_auc": -0.005,
+      "log_loss": 0.5503,
+      "decision": "RED (Varyans)"
+    },
+    {
+      "loop": "Loop 2a",
+      "name": "5 Bolge Merkezi (Sert Top-10 Kesmeli)",
+      "gold_auc": 0.7148,
+      "delta_auc": -0.0083,
+      "log_loss": 0.553,
+      "decision": "RED (Varyans)"
+    },
+    {
+      "loop": "Loop 2b",
+      "name": "5 Bolge + Cift Yonlu Komsu Korelasyonu H(i-1)<->H(i)<->H(i+1)",
+      "gold_auc": 0.7183,
+      "delta_auc": -0.0048,
+      "log_loss": 0.5533,
+      "decision": "RED (Varyans)"
+    },
+    {
+      "loop": "Loop 3",
+      "name": "Ilk 5 Merkezden 28 CV'ye Feraset Aktarimi (Sert Kesmeli)",
+      "gold_auc": 0.7237,
+      "delta_auc": 0.0006,
+      "log_loss": 0.5512,
+      "decision": "KALIBRE / DENGE"
+    },
+    {
+      "loop": "Loop 4",
+      "name": "KAPALI DONGU FINAL: Yumusak 33-Zincir + 5 Bolge + Komsu + Feraset",
+      "gold_auc": 0.7337,
+      "delta_auc": 0.0106,
+      "log_loss": 0.5496,
+      "decision": "KABUL (+Kazanc)"
+    }
+  ],
+  "feraset_rescue": {
+    "swin_t": {
+      "before_auc": 0.6662,
+      "after_feraset_auc": 0.6973,
+      "delta": 0.0311
+    },
+    "roi_crop": {
+      "before_auc": 0.7001,
+      "after_feraset_auc": 0.7199,
+      "delta": 0.0198
+    }
+  },
+  "best_demo_name": "Loop 4 (V62.0 Yumusak 33-Zincir + 5 Bolge + Komsu + Feraset)",
+  "best_demo_metrics": {
+    "gold_auc": 0.7337,
+    "macro_f1": 0.2674,
+    "macro_recall": 0.1985,
+    "log_loss": 0.5496,
+    "per_class_auc": {
+      "ACL": 0.6985,
+      "MCL": 0.6939,
+      "Medial Meniscus": 0.7764,
+      "Lateral Meniscus": 0.6348,
+      "Medial OA": 0.8326,
+      "Lateral OA": 0.7485,
+      "PF OA": 0.6615,
+      "Effusion": 0.8497,
+      "Synovitis": 0.5687,
+      "Baker's": 0.8605,
+      "Contusion": 0.7625,
+      "Fracture": 0.7167
+    },
+    "per_hub_auc": {
+      "H1": 0.6962,
+      "H2": 0.7056,
+      "H3": 0.7475,
+      "H4": 0.7596,
+      "H5": 0.7396
+    }
+  },
+  "class_deltas_vs_v615": {
+    "ACL": {
+      "v61_5": 0.7243,
+      "v62_demo": 0.6985,
+      "delta": -0.0258
+    },
+    "MCL": {
+      "v61_5": 0.5782,
+      "v62_demo": 0.6939,
+      "delta": 0.1157
+    },
+    "Medial Meniscus": {
+      "v61_5": 0.7861,
+      "v62_demo": 0.7764,
+      "delta": -0.0097
+    },
+    "Lateral Meniscus": {
+      "v61_5": 0.6199,
+      "v62_demo": 0.6348,
+      "delta": 0.0149
+    },
+    "Medial OA": {
+      "v61_5": 0.8093,
+      "v62_demo": 0.8326,
+      "delta": 0.0233
+    },
+    "Lateral OA": {
+      "v61_5": 0.7118,
+      "v62_demo": 0.7485,
+      "delta": 0.0367
+    },
+    "PF OA": {
+      "v61_5": 0.6615,
+      "v62_demo": 0.6615,
+      "delta": 0.0
+    },
+    "Effusion": {
+      "v61_5": 0.8534,
+      "v62_demo": 0.8497,
+      "delta": -0.0037
+    },
+    "Synovitis": {
+      "v61_5": 0.5675,
+      "v62_demo": 0.5687,
+      "delta": 0.0012
+    },
+    "Baker's": {
+      "v61_5": 0.8514,
+      "v62_demo": 0.8605,
+      "delta": 0.0091
+    },
+    "Contusion": {
+      "v61_5": 0.7665,
+      "v62_demo": 0.7625,
+      "delta": -0.004
+    },
+    "Fracture": {
+      "v61_5": 0.7472,
+      "v62_demo": 0.7167,
+      "delta": -0.0305
+    }
+  },
+  "top12_cvs": [
+    {
+      "cv_id": "CV-32",
+      "name": "HybridCNN+ViT [EffNet+Swin Full]",
+      "family": "Hybrid-ViT",
+      "view": "CNN+ViT",
+      "prev_status": "YENI (V62)",
+      "gold_auc": 0.716,
+      "log_loss": 0.6416,
+      "per_hub_auc": {
+        "H1": 0.5928,
+        "H2": 0.7181,
+        "H3": 0.7326,
+        "H4": 0.7518,
+        "H5": 0.7589
+      }
+    },
+    {
+      "cv_id": "CV-12",
+      "name": "EffNet-B0 [Full-3Plane]",
+      "family": "EffNet-B0",
+      "view": "Full-3Plane",
+      "prev_status": "KABUL (V61.5)",
+      "gold_auc": 0.7158,
+      "log_loss": 0.6666,
+      "per_hub_auc": {
+        "H1": 0.6866,
+        "H2": 0.7249,
+        "H3": 0.7086,
+        "H4": 0.7389,
+        "H5": 0.7118
+      }
+    },
+    {
+      "cv_id": "CV-04",
+      "name": "ConvNeXt-T [Full-3Plane]",
+      "family": "ConvNeXt-T",
+      "view": "Full-3Plane",
+      "prev_status": "KABUL (V61.5)",
+      "gold_auc": 0.7046,
+      "log_loss": 0.6809,
+      "per_hub_auc": {
+        "H1": 0.6576,
+        "H2": 0.6742,
+        "H3": 0.7376,
+        "H4": 0.7101,
+        "H5": 0.7241
+      }
+    },
+    {
+      "cv_id": "CV-25",
+      "name": "ConvNeXt-T [HighReg-PCA64]",
+      "family": "ConvNeXt-T",
+      "view": "HighReg-64",
+      "prev_status": "KABUL (V61.5)",
+      "gold_auc": 0.7011,
+      "log_loss": 0.6732,
+      "per_hub_auc": {
+        "H1": 0.6714,
+        "H2": 0.687,
+        "H3": 0.6894,
+        "H4": 0.742,
+        "H5": 0.7011
+      }
+    },
+    {
+      "cv_id": "CV-24",
+      "name": "EffNetB0-ROI [Full-3Plane]",
+      "family": "EffNetB0-ROI",
+      "view": "Full-3Plane",
+      "prev_status": "DISLANDI (V61.2/3)",
+      "gold_auc": 0.7001,
+      "log_loss": 0.695,
+      "per_hub_auc": {
+        "H1": 0.737,
+        "H2": 0.6318,
+        "H3": 0.6733,
+        "H4": 0.7739,
+        "H5": 0.661
+      }
+    },
+    {
+      "cv_id": "CV-08",
+      "name": "DenseNet-121 [Full-3Plane]",
+      "family": "DenseNet-121",
+      "view": "Full-3Plane",
+      "prev_status": "KABUL (V61.5)",
+      "gold_auc": 0.6998,
+      "log_loss": 0.7129,
+      "per_hub_auc": {
+        "H1": 0.6585,
+        "H2": 0.6646,
+        "H3": 0.703,
+        "H4": 0.7762,
+        "H5": 0.6569
+      }
+    },
+    {
+      "cv_id": "CV-31",
+      "name": "DualFusion [ConvNeXt+DenseNet SagCor]",
+      "family": "Hybrid-CNN",
+      "view": "Dual-SagCor",
+      "prev_status": "YENI (V62)",
+      "gold_auc": 0.6984,
+      "log_loss": 0.6931,
+      "per_hub_auc": {
+        "H1": 0.6658,
+        "H2": 0.6885,
+        "H3": 0.735,
+        "H4": 0.6898,
+        "H5": 0.6987
+      }
+    },
+    {
+      "cv_id": "CV-27",
+      "name": "EffNet-B0 [HighReg-PCA64]",
+      "family": "EffNet-B0",
+      "view": "HighReg-64",
+      "prev_status": "KABUL (V61.5)",
+      "gold_auc": 0.6806,
+      "log_loss": 0.6819,
+      "per_hub_auc": {
+        "H1": 0.6053,
+        "H2": 0.6789,
+        "H3": 0.6674,
+        "H4": 0.7081,
+        "H5": 0.7364
+      }
+    },
+    {
+      "cv_id": "CV-22",
+      "name": "EffNetB0-ROI [Coronal]",
+      "family": "EffNetB0-ROI",
+      "view": "Coronal",
+      "prev_status": "DISLANDI (V61.2/3)",
+      "gold_auc": 0.6758,
+      "log_loss": 0.7127,
+      "per_hub_auc": {
+        "H1": 0.6818,
+        "H2": 0.6867,
+        "H3": 0.7087,
+        "H4": 0.6831,
+        "H5": 0.5988
+      }
+    },
+    {
+      "cv_id": "CV-06",
+      "name": "DenseNet-121 [Coronal]",
+      "family": "DenseNet-121",
+      "view": "Coronal",
+      "prev_status": "KABUL (V61.5)",
+      "gold_auc": 0.6681,
+      "log_loss": 0.7577,
+      "per_hub_auc": {
+        "H1": 0.7132,
+        "H2": 0.6875,
+        "H3": 0.6965,
+        "H4": 0.558,
+        "H5": 0.7263
+      }
+    },
+    {
+      "cv_id": "CV-20",
+      "name": "Swin-T [Full-3Plane]",
+      "family": "Swin-T",
+      "view": "Full-3Plane",
+      "prev_status": "DISLANDI (V61.2/3)",
+      "gold_auc": 0.6662,
+      "log_loss": 0.6948,
+      "per_hub_auc": {
+        "H1": 0.4946,
+        "H2": 0.6901,
+        "H3": 0.6977,
+        "H4": 0.7082,
+        "H5": 0.7035
+      }
+    },
+    {
+      "cv_id": "CV-30",
+      "name": "EffNetB0-ROI [HighReg-PCA64]",
+      "family": "EffNetB0-ROI",
+      "view": "HighReg-64",
+      "prev_status": "DISLANDI (V61.2/3)",
+      "gold_auc": 0.6647,
+      "log_loss": 0.702,
+      "per_hub_auc": {
+        "H1": 0.7036,
+        "H2": 0.6374,
+        "H3": 0.5878,
+        "H4": 0.7056,
+        "H5": 0.707
+      }
+    }
+  ]
+}

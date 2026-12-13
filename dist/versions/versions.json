@@ -1,8 +1,16 @@
 {
-  "latest": "1209 V23 Helios",
+  "latest": "1213 V24 Aurora",
   "max_retained": 10,
-  "updated_utc": "2026-12-10T08:38:00Z",
+  "updated_utc": "2026-12-13T06:00:00Z",
   "versions": [
+    {
+      "folder": "1213 V24 Aurora",
+      "version": "V24",
+      "codename": "Aurora",
+      "date": "2026-12-13",
+      "url": "/versions/1213%20V24%20Aurora/",
+      "summary": "Launched the flagship MR4I Expert x SUBU BMM 517 RSNA Knee MRI Jubilee standalone page (/poweredby/subu/) featuring 4 interactive workspaces: Clinical Imaging Center (in-browser DICOM parser, W/L windowing, 2x anatomical focus lens, live ConvNeXt Grad-CAM, fixed 12-gon spoke diagram, K1-K4 HITL triage, single-page white A4 PDF report), V62.0 33-CV x 5-Hub Closed-Loop interactive ring (0.7337 Gold-AUC, Feraset rescue for Swin-T +0.0311 & ROI +0.0198, MCL +0.1157), 6-language Negation-Guarded Report Agent, and BMM 517 Academic Proof Vault; upgraded /demo/#rsna and SW offline cache."
+    },
     {
       "folder": "1209 V23 Helios",
       "version": "V23",
@@ -81,16 +89,7 @@
       "url": "/versions/1209%20V15%20Orbit/",
       "summary": "Pure-English 3-tier simplification + Google Translate helper, 50MB FTP quota discipline (media hosted on Google Drive, root security hardening), 3-min server auto-ping + bottom-center Offline Cache Mode switch (sw.js), and new SUBU YAZEM x AI4LL interactive orbital space-physics curriculum (/poweredby/yazem/ + #yazem in Demos Hub) with 1 Star, 9 Planets, 81 Moons, Myth Meteors, and verified Assoc. Prof. Dr. Ali Furkan Kamanli citations.",
       "updated": "2026-12-09"
-    },
-    {
-      "folder": "1209 V14 Atlas",
-      "mmdd": "1209",
-      "version": "V14",
-      "codename": "Atlas",
-      "url": "/versions/1209%20V14%20Atlas/",
-      "summary": "Restructured site into Alphabet-style 4-page parent umbrella architecture: concise Overview (/), dedicated Services (/services/), integrated Modular Demos Hub (/demo/), and Contact & Corporate Registry (/contact/) featuring Ziraat Bankasi TRY & EUR commercial IBANs, Cari billing info, KVKK-safe GIB Vergi Levhasi PDF/verification, and Kocaeli HQ map.",
-      "updated": "2026-12-09"
     }
   ],
-  "updated": "2026-12-10"
+  "updated": "2026-12-13"
 }

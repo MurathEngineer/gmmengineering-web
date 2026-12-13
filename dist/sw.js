@@ -1,17 +1,22 @@
 /* ==========================================================================
-   GMM Engineering — 1209 V23 Helios
+   GMM Engineering — 1213 V24 Aurora
    Service Worker: Online-First Always + Auto-Synced Offline Backup Cache
    - Never blocks live hosting updates when internet is available
    - When Offline Backup Mode is ON: runs online when reachable AND keeps
      a continuously synced local backup ready for instant offline fallback
    - Supports PURGE_AND_REFRESH for instant version-mismatch self-healing
    ========================================================================== */
-const CACHE_NAME = 'gmm-helios-v23';
+const CACHE_NAME = 'gmm-aurora-v24';
 const CORE_ASSETS = [
   '/',
   '/services/',
   '/demo/',
   '/contact/',
+  '/poweredby/subu/',
+  '/poweredby/subu/sample_mri_raw.jpg',
+  '/poweredby/subu/sample_mri_gradcam.jpg',
+  '/poweredby/subu/v62_summary.json',
+  '/poweredby/subu/manifest.json',
   '/poweredby/yazem/',
   '/poweredby/yazem/ai4ll-curriculum.js',
   '/poweredby/yazem/assist.html',
