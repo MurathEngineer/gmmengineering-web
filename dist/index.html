@@ -306,9 +306,9 @@
       letter-spacing: 0.08em;
     }
 
-    /* SVG Subtle Animations */
+    /* SVG Subtle Animations — Calibrated, Settled Mechanics */
     @keyframes seaPulse {
-      0%, 100% { opacity: 0.35; }
+      0%, 100% { opacity: 0.42; }
       50% { opacity: 1; }
     }
     @keyframes slowSpin {
@@ -318,10 +318,107 @@
     @keyframes dashFlow {
       to { stroke-dashoffset: -36; }
     }
-    .anim-pulse { animation: seaPulse 2.8s ease-in-out infinite; }
-    .anim-flow { stroke-dasharray: 6 6; animation: dashFlow 2.6s linear infinite; }
-    .anim-orbit { transform-origin: 170px 145px; animation: slowSpin 38s linear infinite; }
-    .anim-orbit-rev { transform-origin: 170px 145px; animation: slowSpin 52s linear infinite reverse; }
+    @keyframes orbitalLibration {
+      0%, 100% { transform: translate(170px, 126px) translateY(0px) rotate(-1.6deg); }
+      50% { transform: translate(170px, 126px) translateY(-6px) rotate(1.6deg); }
+    }
+    @keyframes naniteHoverA {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(3px, -4px); }
+    }
+    @keyframes naniteHoverB {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-3px, 4px); }
+    }
+    @keyframes quantumDrift {
+      0%, 100% { transform: translateX(0px); opacity: 0.35; }
+      50% { transform: translateX(8px); opacity: 0.7; }
+    }
+    .anim-pulse { animation: seaPulse 3.4s ease-in-out infinite; }
+    .anim-flow { stroke-dasharray: 5 6; animation: dashFlow 3.2s linear infinite; }
+    .anim-orbit { transform-origin: 170px 145px; animation: slowSpin 46s linear infinite; }
+    .anim-orbit-rev { transform-origin: 170px 145px; animation: slowSpin 64s linear infinite reverse; }
+    .anim-gear-cw { transform-box: fill-box; transform-origin: center; animation: slowSpin 34s linear infinite; }
+    .anim-gear-ccw { transform-box: fill-box; transform-origin: center; animation: slowSpin 24s linear infinite reverse; }
+    .anim-libration { animation: orbitalLibration 9.5s ease-in-out infinite; }
+    .anim-nanite-a { animation: naniteHoverA 5.8s ease-in-out infinite; }
+    .anim-nanite-b { animation: naniteHoverB 6.6s ease-in-out infinite; }
+    .anim-quantum { animation: quantumDrift 7s ease-in-out infinite; }
+
+    /* Domain-Specific Ambient Backdrop per Discipline */
+    .track-card { position: relative; overflow: hidden; }
+    .track-ambient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .track-card > .track-visual,
+    .track-card > .track-content { position: relative; z-index: 1; }
+    .track-esa {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7FAFF 68%, #F2F9F0 100%);
+    }
+    .track-ivcademy {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F4FBF2 62%, #F3F7FF 100%);
+    }
+    .track-edge {
+      background: linear-gradient(135deg, #0A101F 0%, #0E1729 55%, #09131F 100%);
+      border-color: rgba(200, 170, 110, 0.34);
+      color: #E2E8F0;
+    }
+    .track-edge h2 { color: #F8FAFC; }
+    .track-edge .track-desc { color: #CBD5E1; }
+    .track-edge .track-kicker { color: #C8AA6E; }
+    .track-edge .track-num {
+      background: rgba(200, 170, 110, 0.14);
+      color: #E6CF9B;
+      border: 1px solid rgba(200, 170, 110, 0.38);
+    }
+    .track-edge .nda-panel {
+      background: rgba(7, 12, 24, 0.84);
+      border: 1px solid rgba(200, 170, 110, 0.32);
+      border-left: 3px solid #C8AA6E;
+    }
+    .track-edge .nda-badge {
+      background: rgba(200, 170, 110, 0.14);
+      color: #F0DFB3;
+      border-color: rgba(200, 170, 110, 0.42);
+    }
+    .track-edge .action-btn {
+      background: rgba(200, 170, 110, 0.1);
+      color: #F0DFB3;
+      border-color: rgba(200, 170, 110, 0.35);
+    }
+    .track-edge .action-btn:hover {
+      background: #C8AA6E;
+      color: #09111E;
+      border-color: #C8AA6E;
+    }
+    .triad-glyph {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #86EFAC;
+      background: rgba(94, 193, 50, 0.12);
+      border: 1px solid rgba(94, 193, 50, 0.3);
+      flex-shrink: 0;
+    }
+    .triad-glyph.blue {
+      color: #93C5FD;
+      background: rgba(73, 111, 190, 0.16);
+      border-color: rgba(122, 167, 255, 0.32);
+    }
+    .triad-glyph.gold {
+      color: #F0DFB3;
+      background: rgba(200, 170, 110, 0.14);
+      border-color: rgba(200, 170, 110, 0.38);
+    }
 
     /* ===== SLOW REFERENCE LOGO MARQUEE (DIRECTLY ABOVE CONTACT) ===== */
     .refs-band {
@@ -490,7 +587,7 @@
 
   <main>
     <!-- ================================================================
-         01 // ABOUT — CALM, INSTANT-CLARITY OPENING (RULE OF 3)
+         ABOUT — MISSION-CRITICAL OPENING
          ================================================================ -->
     <section id="about" class="hero-dark triad-hero">
       <div class="container">
@@ -498,44 +595,44 @@
           <div>
             <div class="hero-kicker">
               <span class="dot"></span>
-              <span>01 // ABOUT &middot; GMM ENGINEERING</span>
+              <span>GMM ENGINEERING &middot; MISSION-CRITICAL SYSTEMS</span>
             </div>
             <h1>
-              <span class="hl-green">Engineering</span> Intelligence.<br>
-              <span class="hl-blue">Three</span> Focused Tracks.
+              <span class="hl-green">Mission-Critical</span> Engineering.<br>
+              <span class="hl-blue">Architected</span> for Reality.
             </h1>
             <p class="triad-lead">
-              GMM Engineering is a Kocaeli-based parent engineering group unifying 14+ years of defense, biomedical, and industrial R&amp;D into three focused disciplines: Enterprise AI Architecture, End-to-End AI Education, and Harsh-Environment Edge Automation.
+              GMM Engineering is a Kocaeli-based parent engineering group uniting 14+ years of defense, biomedical, and industrial R&amp;D&mdash;grounded in mission-critical discipline across System Architecture, Applied AI Academy, and Harsh-Environment Orbital Edge.
             </p>
             <div class="hero-cta-row">
-              <a href="#what-we-do" class="btn-accent">Explore What We Do &darr;</a>
+              <a href="#what-we-do" class="btn-accent">Explore Our Craft &darr;</a>
               <a href="/demo/" class="btn-outline-light">Live Demos Hub</a>
               <a href="/services/" class="btn-outline-light">Services &amp; Scope</a>
             </div>
           </div>
 
-          <aside class="triad-index" aria-label="Three Core Tracks">
+          <aside class="triad-index" aria-label="Core Disciplines">
             <a href="#track-sea" class="triad-jump">
-              <span class="triad-jump-num">01</span>
+              <span class="triad-glyph">4</span>
               <div class="triad-jump-body">
-                <strong>SEA Architecture</strong>
-                <span>E, S &middot; EIV &mdash; Enterprise Services AI</span>
+                <strong>ES4E &middot; ESA</strong>
+                <span>Enterprise Services for Engineering System Architect</span>
               </div>
               <span class="triad-jump-arr">&rarr;</span>
             </a>
             <a href="#track-ivcademy" class="triad-jump">
-              <span class="triad-jump-num">02</span>
+              <span class="triad-glyph blue">IV</span>
               <div class="triad-jump-body">
                 <strong>IVcademy</strong>
-                <span>AI Delivery &middot; OJS Publishing &middot; Rust Sec</span>
+                <span>Applied AI Delivery &middot; OJS Publishing &middot; Rust Sec</span>
               </div>
               <span class="triad-jump-arr">&rarr;</span>
             </a>
             <a href="#track-edge" class="triad-jump">
-              <span class="triad-jump-num">03</span>
+              <span class="triad-glyph gold">&#9678;</span>
               <div class="triad-jump-body">
-                <strong>Edge Harsh-Env Automation</strong>
-                <span>Avionics &middot; Nanites &middot; Deep Space</span>
+                <strong>Orbital &amp; Edge Automation</strong>
+                <span>Avionics &middot; Nanites &middot; Satellite Maintenance</span>
               </div>
               <span class="triad-jump-arr">&rarr;</span>
             </a>
@@ -545,99 +642,122 @@
     </section>
 
     <!-- ================================================================
-         02 // WHAT WE DO — 3 ILLUSTRATED DISCIPLINES WITH DIRECT DEMOS
+         WHAT WE DO — MISSION-CRITICAL DISCIPLINES WITH DOMAIN TEXTURES
          ================================================================ -->
     <section id="what-we-do" class="section section-slate">
       <div class="container">
-        <span class="section-kicker">02 // What We Do</span>
-        <h2 class="section-title">Three Disciplines. Verifiable Proof.</h2>
+        <span class="section-kicker">What We Do</span>
+        <h2 class="section-title">Mission-Critical Foundations. Verifiable Proof.</h2>
         <p class="section-summary" style="margin-bottom: 2rem;">
-          Every track pairs rigorous systems engineering with live, testable proof—without unnecessary complexity.
+          Every system we build starts from physical constraints, deterministic verification, and real field provenance.
         </p>
 
         <div class="track-stack">
 
-          <!-- TRACK 1: SEA (E, S TOP · EIV BOTTOM) -->
-          <article id="track-sea" class="track-card">
-            <div class="track-visual" aria-label="SEA Architecture Dynamic Illustration">
-              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SEA: E and S above EIV architectural emblem">
+          <!-- ESA / ES4E: ENTERPRISE SERVICES FOR ENGINEERING SYSTEM ARCHITECT -->
+          <article id="track-sea" class="track-card track-esa">
+            <!-- Subtle Architect Gear & Quantum Lattice Ambient Backdrop -->
+            <div class="track-ambient" aria-hidden="true">
+              <svg width="100%" height="100%" viewBox="0 0 960 420" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <g opacity="0.12" stroke="#496FBE" fill="none">
+                  <g transform="translate(856,88)">
+                    <g class="anim-gear-cw">
+                      <circle r="62" stroke-width="1.4" stroke-dasharray="10 7"/>
+                      <circle r="46" stroke-width="1"/>
+                      <circle r="16" stroke-width="1.2"/>
+                      <line x1="-62" y1="0" x2="62" y2="0" stroke-width="0.9"/>
+                      <line x1="0" y1="-62" x2="0" y2="62" stroke-width="0.9"/>
+                    </g>
+                  </g>
+                  <g transform="translate(762,150)">
+                    <g class="anim-gear-ccw">
+                      <circle r="42" stroke="#5EC132" stroke-width="1.4" stroke-dasharray="8 6"/>
+                      <circle r="28" stroke="#5EC132" stroke-width="1"/>
+                      <circle r="10" stroke="#5EC132" stroke-width="1.2"/>
+                    </g>
+                  </g>
+                  <path class="anim-quantum" d="M 380 370 Q 480 326 580 370 T 780 370 T 960 350" stroke="#5EC132" stroke-width="1.3"/>
+                  <path class="anim-quantum" d="M 410 392 Q 510 352 610 392 T 810 392 T 960 374" stroke="#496FBE" stroke-width="1.1"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="track-visual" aria-label="ESA — Enterprise Services for Engineering System Architect">
+              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ESA emblem with synchronized engineering gears and ES4E breakdown">
                 <defs>
-                  <linearGradient id="gmmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <linearGradient id="esaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#5EC132"/>
-                    <stop offset="100%" stop-color="#496FBE"/>
+                    <stop offset="100%" stop-color="#7AA7FF"/>
                   </linearGradient>
-                  <linearGradient id="blueGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#496FBE" stop-opacity="0.35"/>
-                    <stop offset="100%" stop-color="#5EC132" stop-opacity="0.12"/>
-                  </linearGradient>
+                  <radialGradient id="esaAura" cx="50%" cy="42%" r="54%">
+                    <stop offset="0%" stop-color="#496FBE" stop-opacity="0.28"/>
+                    <stop offset="60%" stop-color="#5EC132" stop-opacity="0.08"/>
+                    <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
+                  </radialGradient>
                 </defs>
-                <!-- Subtle Modular Grid echoing GMM Logo -->
-                <g stroke="rgba(148,163,184,0.12)" stroke-width="1">
-                  <line x1="40" y1="30" x2="40" y2="260"/><line x1="170" y1="20" x2="170" y2="270"/><line x1="300" y1="30" x2="300" y2="260"/>
-                  <line x1="20" y1="85" x2="320" y2="85"/><line x1="20" y1="150" x2="320" y2="150"/><line x1="20" y1="215" x2="320" y2="215"/>
+                <rect width="340" height="290" fill="url(#esaAura)"/>
+
+                <!-- Synchronized Meshing Engineering Gears (Why / How / Synchrony) -->
+                <g opacity="0.34" fill="none">
+                  <g transform="translate(76,96)">
+                    <g class="anim-gear-cw">
+                      <circle r="48" stroke="#5EC132" stroke-width="1.8" stroke-dasharray="7 5"/>
+                      <circle r="36" stroke="#5EC132" stroke-width="1.1"/>
+                      <circle r="12" stroke="#86EFAC" stroke-width="1.4"/>
+                      <line x1="-36" y1="0" x2="36" y2="0" stroke="#5EC132" stroke-width="0.9"/>
+                      <line x1="0" y1="-36" x2="0" y2="36" stroke="#5EC132" stroke-width="0.9"/>
+                    </g>
+                  </g>
+                  <g transform="translate(264,96)">
+                    <g class="anim-gear-ccw">
+                      <circle r="42" stroke="#7AA7FF" stroke-width="1.8" stroke-dasharray="7 5"/>
+                      <circle r="30" stroke="#7AA7FF" stroke-width="1.1"/>
+                      <circle r="10" stroke="#BFDBFE" stroke-width="1.4"/>
+                      <line x1="-30" y1="0" x2="30" y2="0" stroke="#7AA7FF" stroke-width="0.9"/>
+                      <line x1="0" y1="-30" x2="0" y2="30" stroke="#7AA7FF" stroke-width="0.9"/>
+                    </g>
+                  </g>
                 </g>
 
-                <!-- Dynamic Signal Flows: Top (E, S) -> Central SEA Nexus -> Bottom (E, I, V) -->
-                <path d="M 105 92 L 105 130 L 170 148" fill="none" stroke="#5EC132" stroke-width="2.2" class="anim-flow"/>
-                <path d="M 235 92 L 235 130 L 170 148" fill="none" stroke="#496FBE" stroke-width="2.2" class="anim-flow"/>
-                <path d="M 170 162 L 78 198" fill="none" stroke="#5EC132" stroke-width="2" class="anim-flow"/>
-                <path d="M 170 162 L 170 198" fill="none" stroke="url(#gmmGrad)" stroke-width="2.4" class="anim-flow"/>
-                <path d="M 170 162 L 262 198" fill="none" stroke="#496FBE" stroke-width="2" class="anim-flow"/>
+                <!-- Solid-State / Quantum Phase Wave -->
+                <path class="anim-quantum" d="M 22 152 Q 86 122 170 152 T 318 152" fill="none" stroke="url(#esaGrad)" stroke-width="1.4" opacity="0.55"/>
 
-                <!-- TOP PAIR: E & S -->
+                <!-- Central ESA Seal + Dual-Meaning 4/ع/A Emblem -->
                 <g>
-                  <rect x="65" y="34" width="80" height="58" rx="12" fill="rgba(94,193,50,0.14)" stroke="#5EC132" stroke-width="2"/>
-                  <text x="105" y="68" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700">E</text>
-                  <text x="105" y="83" text-anchor="middle" fill="#86EFAC" font-size="8.5" font-weight="700" letter-spacing="1.2">ENTERPRISE</text>
-
-                  <rect x="195" y="34" width="80" height="58" rx="12" fill="rgba(73,111,190,0.22)" stroke="#7AA7FF" stroke-width="2"/>
-                  <text x="235" y="68" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700">S</text>
-                  <text x="235" y="83" text-anchor="middle" fill="#BFDBFE" font-size="8.5" font-weight="700" letter-spacing="1.2">SERVICES</text>
+                  <rect x="66" y="54" width="208" height="82" rx="16" fill="rgba(11,17,32,0.9)" stroke="url(#esaGrad)" stroke-width="2.2"/>
+                  <text x="170" y="104" text-anchor="middle" fill="#FFFFFF" font-size="42" font-weight="800" letter-spacing="6">ESA</text>
+                  <text x="170" y="125" text-anchor="middle" fill="#86EFAC" font-size="8.5" font-weight="700" letter-spacing="1.8">ES4E &middot; 4 = FOR / &#1593; / A</text>
                 </g>
 
-                <!-- CENTER NEXUS: SEA AI CORE -->
-                <g>
-                  <rect x="122" y="128" width="96" height="36" rx="18" fill="#0F172A" stroke="url(#gmmGrad)" stroke-width="2.2"/>
-                  <circle cx="140" cy="146" r="4" fill="#5EC132" class="anim-pulse"/>
-                  <text x="176" y="150" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700" letter-spacing="1.4">SEA · AI</text>
+                <!-- Clean Line-by-Line Meaning Below ESA -->
+                <g text-anchor="middle" font-weight="700">
+                  <line x1="68" y1="168" x2="272" y2="168" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                  <text x="170" y="192" fill="#E2E8F0" font-size="11" letter-spacing="2.2">ENTERPRISE SERVICES</text>
+                  <text x="170" y="213" fill="#5EC132" font-size="10.5" letter-spacing="2.8">FOR &middot; 4 &middot; &#1593;</text>
+                  <text x="170" y="234" fill="#93C5FD" font-size="11" letter-spacing="1.8">ENGINEERING SYSTEM</text>
+                  <text x="170" y="254" fill="#FFFFFF" font-size="12" letter-spacing="3.4">ARCHITECT</text>
                 </g>
-
-                <!-- BOTTOM TRIAD: E · I · V -->
-                <g>
-                  <rect x="38" y="198" width="80" height="56" rx="11" fill="url(#blueGlow)" stroke="#5EC132" stroke-width="1.8"/>
-                  <text x="78" y="231" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700">E</text>
-                  <text x="78" y="245" text-anchor="middle" fill="#86EFAC" font-size="7.5" letter-spacing="0.8">ENGINEERING</text>
-
-                  <rect x="130" y="198" width="80" height="56" rx="11" fill="url(#blueGlow)" stroke="url(#gmmGrad)" stroke-width="2"/>
-                  <text x="170" y="231" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700">I</text>
-                  <text x="170" y="245" text-anchor="middle" fill="#E2E8F0" font-size="7.5" letter-spacing="0.8">INTELLIGENCE</text>
-
-                  <rect x="222" y="198" width="80" height="56" rx="11" fill="url(#blueGlow)" stroke="#7AA7FF" stroke-width="1.8"/>
-                  <text x="262" y="231" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700">V</text>
-                  <text x="262" y="245" text-anchor="middle" fill="#BFDBFE" font-size="7.5" letter-spacing="0.8">VERIFICATION</text>
-                </g>
-
-                <text x="170" y="276" text-anchor="middle" fill="#94A3B8" font-size="8.5" letter-spacing="1.4">E, S / EIV · ARCHITECTURE</text>
               </svg>
             </div>
 
             <div class="track-content">
               <div class="track-head">
-                <span class="track-num">01 // SEA</span>
-                <span class="track-kicker">E, S &middot; EIV Core Architecture</span>
+                <span class="track-num">ES4E &middot; ESA</span>
+                <span class="track-kicker">Mission-Critical System Architecture</span>
               </div>
-              <h2>Enterprise Services AI Architecture for Engineering Systems</h2>
+              <h2>Enterprise Services for Engineering System Architect</h2>
               <p class="track-desc">
-                We architect verified AI, biomedical imaging, RF, and mission-critical embedded systems where engineering reliability is non-negotiable.
+                The highest tier of systems engineering: architecting why, how, and under what physical laws mission-critical AI, biomedical imaging, RF telemetry, and embedded systems hold together without failure.
               </p>
 
+              <!-- Reverse Chronological Field Provenance (Most Recent -> Earlier) -->
               <div class="proof-list">
                 <div class="proof-row green-accent">
                   <div>
-                    <strong>NATO Afghanistan &mdash; Military Communication Systems Integration</strong>
-                    <span>Mission-critical field communications integration &amp; coordination &middot; PoweredBy OnAir Media</span>
+                    <strong>T&Uuml;B&#304;TAK R&amp;D &mdash; Capsule Endoscopy RF Optimization</strong>
+                    <span>Biomedical RF telemetry &amp; hardware signal optimization &middot; PoweredBy Aort Medical</span>
                   </div>
-                  <span class="proof-tag">DEFENSE</span>
+                  <span class="proof-tag">BIOMED RF</span>
                 </div>
                 <div class="proof-row">
                   <div>
@@ -648,10 +768,10 @@
                 </div>
                 <div class="proof-row">
                   <div>
-                    <strong>T&Uuml;B&#304;TAK R&amp;D &mdash; Capsule Endoscopy RF Optimization</strong>
-                    <span>Biomedical RF telemetry &amp; hardware signal optimization &middot; PoweredBy Aort Medical</span>
+                    <strong>NATO Afghanistan &mdash; Military Communication Systems Integration</strong>
+                    <span>Mission-critical field communications integration &amp; coordination &middot; PoweredBy OnAir Media</span>
                   </div>
-                  <span class="proof-tag">BIOMED RF</span>
+                  <span class="proof-tag">DEFENSE</span>
                 </div>
               </div>
 
@@ -663,8 +783,24 @@
             </div>
           </article>
 
-          <!-- TRACK 2: IVcademy -->
-          <article id="track-ivcademy" class="track-card">
+          <!-- IVcademy: APPLIED AI ACADEMY & SCIENTIFIC PUBLISHING -->
+          <article id="track-ivcademy" class="track-card track-ivcademy">
+            <!-- Subtle Knowledge Constellation Ambient Backdrop -->
+            <div class="track-ambient" aria-hidden="true">
+              <svg width="100%" height="100%" viewBox="0 0 960 420" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <g opacity="0.11" stroke="#5EC132" fill="none">
+                  <circle cx="840" cy="110" r="92" stroke-dasharray="5 6" stroke-width="1.2"/>
+                  <circle cx="840" cy="110" r="54" stroke="#496FBE" stroke-dasharray="3 5" stroke-width="1"/>
+                  <circle cx="758" cy="160" r="3.5" fill="#5EC132"/>
+                  <circle cx="894" cy="64" r="3.5" fill="#496FBE"/>
+                  <circle cx="888" cy="182" r="3" fill="#5EC132"/>
+                  <line x1="758" y1="160" x2="840" y2="110" stroke-width="0.9"/>
+                  <line x1="840" y1="110" x2="894" y2="64" stroke="#496FBE" stroke-width="0.9"/>
+                  <line x1="840" y1="110" x2="888" y2="182" stroke-width="0.9"/>
+                </g>
+              </svg>
+            </div>
+
             <div class="track-visual" aria-label="IVcademy Dynamic Illustration">
               <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IVcademy AI education, OJS publishing and Rust security orbit">
                 <defs>
@@ -673,16 +809,16 @@
                     <stop offset="100%" stop-color="#5EC132"/>
                   </linearGradient>
                 </defs>
-                <!-- Rotating Orbital Knowledge Rings -->
+                <!-- Settled Orbital Knowledge Rings -->
                 <g class="anim-orbit">
                   <circle cx="170" cy="145" r="98" fill="none" stroke="rgba(73,111,190,0.35)" stroke-width="1.4" stroke-dasharray="6 6"/>
-                  <circle cx="268" cy="145" r="6" fill="#5EC132"/>
-                  <circle cx="72" cy="145" r="5" fill="#7AA7FF"/>
+                  <circle cx="268" cy="145" r="5.5" fill="#5EC132"/>
+                  <circle cx="72" cy="145" r="4.5" fill="#7AA7FF"/>
                 </g>
                 <g class="anim-orbit-rev">
                   <circle cx="170" cy="145" r="64" fill="none" stroke="rgba(94,193,50,0.45)" stroke-width="1.4" stroke-dasharray="4 5"/>
-                  <circle cx="170" cy="81" r="5" fill="#5EC132"/>
-                  <circle cx="170" cy="209" r="4.5" fill="#7AA7FF"/>
+                  <circle cx="170" cy="81" r="4.5" fill="#5EC132"/>
+                  <circle cx="170" cy="209" r="4" fill="#7AA7FF"/>
                 </g>
 
                 <!-- Center IV Core -->
@@ -690,23 +826,23 @@
                 <text x="170" y="151" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="700">IV</text>
                 <text x="170" y="166" text-anchor="middle" fill="#86EFAC" font-size="7.5" letter-spacing="1.3">CADEMY</text>
 
-                <!-- 3 Live Track Nodes -->
+                <!-- Knowledge Track Nodes (No Artificial Numbers) -->
                 <g>
-                  <rect x="18" y="24" width="114" height="30" rx="8" fill="rgba(15,23,42,0.9)" stroke="#5EC132" stroke-width="1.5"/>
-                  <text x="75" y="43" text-anchor="middle" fill="#86EFAC" font-size="9.5" font-weight="700">01 · AI4LL YAZEM</text>
+                  <rect x="20" y="24" width="110" height="30" rx="8" fill="rgba(15,23,42,0.9)" stroke="#5EC132" stroke-width="1.5"/>
+                  <text x="75" y="43" text-anchor="middle" fill="#86EFAC" font-size="9.5" font-weight="700">AI4LL YAZEM</text>
 
-                  <rect x="208" y="24" width="114" height="30" rx="8" fill="rgba(15,23,42,0.9)" stroke="#7AA7FF" stroke-width="1.5"/>
-                  <text x="265" y="43" text-anchor="middle" fill="#BFDBFE" font-size="9.5" font-weight="700">02 · OJS &amp; APE</text>
+                  <rect x="210" y="24" width="110" height="30" rx="8" fill="rgba(15,23,42,0.9)" stroke="#7AA7FF" stroke-width="1.5"/>
+                  <text x="265" y="43" text-anchor="middle" fill="#BFDBFE" font-size="9.5" font-weight="700">OJS &amp; APE</text>
 
-                  <rect x="86" y="238" width="168" height="32" rx="8" fill="rgba(15,23,42,0.92)" stroke="url(#ivGrad)" stroke-width="1.6"/>
-                  <text x="170" y="258" text-anchor="middle" fill="#E2E8F0" font-size="9.2" font-weight="700">NEXT · RUST CYBER SECURITY</text>
+                  <rect x="82" y="238" width="176" height="32" rx="8" fill="rgba(15,23,42,0.92)" stroke="url(#ivGrad)" stroke-width="1.6"/>
+                  <text x="170" y="258" text-anchor="middle" fill="#E2E8F0" font-size="9.2" font-weight="700">NEXT &middot; RUST CYBER SECURITY</text>
                 </g>
               </svg>
             </div>
 
             <div class="track-content">
               <div class="track-head">
-                <span class="track-num">02 // IVcademy</span>
+                <span class="track-num">IVcademy</span>
                 <span class="track-kicker">End-to-End AI Delivery &amp; Scientific Publishing</span>
               </div>
               <h2>IVcademy &mdash; Applied AI Training, OJS Systems &amp; Rust Security</h2>
@@ -714,24 +850,25 @@
                 Practical end-to-end AI engineering curricula, Open Journal Systems (OJS) editorial automation, full-text scientific publishing analytics, and our upcoming track in <strong>Rust for Cyber Security</strong>.
               </p>
 
+              <!-- Reverse Chronological (Active -> Production) -->
               <div class="proof-list">
                 <div class="proof-row green-accent">
                   <div>
-                    <strong>01 &middot; GMM &times; SUB&Uuml; YAZEM &mdash; AI4LL Space Academy</strong>
+                    <strong>GMM &times; SUB&Uuml; YAZEM &mdash; AI4LL Space Academy</strong>
                     <span>Interactive orbital curriculum (1 Star, 9 Planets, 81 Lessons) cited directly to academic lectures</span>
                   </div>
                   <span class="proof-tag live">LIVE ACADEMY</span>
                 </div>
                 <div class="proof-row">
                   <div>
-                    <strong>02 &middot; MedSciDiscovery &amp; APE Full-Text Publishing Engine</strong>
+                    <strong>MedSciDiscovery &amp; APE Full-Text Publishing Engine</strong>
                     <span>Automated manuscript extraction, OJS editorial workflows, and scientific publishing analysis</span>
                   </div>
                   <span class="proof-tag live">PRODUCTION</span>
                 </div>
                 <div class="proof-row">
                   <div>
-                    <strong>03 &middot; Real-Time Voice AI Concierge &amp; Support</strong>
+                    <strong>Real-Time Voice AI Concierge &amp; Support</strong>
                     <span>Browser-native B2B voice guidance for instant technical qualification and scheduling</span>
                   </div>
                   <span class="proof-tag live">LIVE VOICE</span>
@@ -746,51 +883,122 @@
             </div>
           </article>
 
-          <!-- TRACK 3: HARSH-ENVIRONMENT EDGE AUTOMATION -->
-          <article id="track-edge" class="track-card">
-            <div class="track-visual" aria-label="Edge Harsh-Environment Simulation Illustration">
-              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Harsh environment edge automation: avionics, nanites, deep space satellite">
+          <!-- HARSH-ENVIRONMENT EDGE & SATELLITE MAINTENANCE (HEXTECH-COSMIC ORBITAL HARMONY) -->
+          <article id="track-edge" class="track-card track-edge">
+            <!-- Subtle Hextech-Cosmic Orbital Arc Backdrop -->
+            <div class="track-ambient" aria-hidden="true">
+              <svg width="100%" height="100%" viewBox="0 0 960 420" preserveAspectRatio="xMaxYMax slice" xmlns="http://www.w3.org/2000/svg">
+                <g opacity="0.18" fill="none">
+                  <path d="M 320 420 Q 640 240 960 360" stroke="#C8AA6E" stroke-width="1.2"/>
+                  <path d="M 380 420 Q 670 280 960 390" stroke="#496FBE" stroke-width="1" stroke-dasharray="4 6"/>
+                  <circle cx="870" cy="84" r="74" stroke="#C8AA6E" stroke-width="0.9" stroke-dasharray="2 8"/>
+                  <circle cx="870" cy="84" r="46" stroke="#5EC132" stroke-width="0.8"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="track-visual" style="background: radial-gradient(circle at 50% 44%, #101D34 0%, #070C17 72%, #050811 100%);" aria-label="Orbital Satellite Maintenance and Harsh-Environment Edge Simulation">
+              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mystic Hextech-inspired orbital satellite maintenance and deep-space edge simulation">
                 <defs>
-                  <linearGradient id="edgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#496FBE"/>
-                    <stop offset="100%" stop-color="#5EC132"/>
+                  <linearGradient id="hexGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F0DFB3"/>
+                    <stop offset="50%" stop-color="#C8AA6E"/>
+                    <stop offset="100%" stop-color="#7A6235"/>
                   </linearGradient>
+                  <linearGradient id="horizonGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#496FBE" stop-opacity="0.15"/>
+                    <stop offset="50%" stop-color="#5EC132" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#C8AA6E" stop-opacity="0.35"/>
+                  </linearGradient>
+                  <radialGradient id="planetRim" cx="50%" cy="100%" r="72%">
+                    <stop offset="0%" stop-color="#1E3A5F" stop-opacity="0.55"/>
+                    <stop offset="58%" stop-color="#0B1628" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#050811" stop-opacity="0"/>
+                  </radialGradient>
                 </defs>
-                <!-- Deep Space Horizon Arc -->
-                <path d="M 24 226 Q 170 162 316 226" fill="none" stroke="url(#edgeGrad)" stroke-width="2" opacity="0.75"/>
-                <path d="M 44 242 Q 170 190 296 242" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1" stroke-dasharray="4 4"/>
 
-                <!-- Satellite Orbital Telemetry Ellipse -->
-                <ellipse cx="170" cy="128" rx="118" ry="44" transform="rotate(-14 170 128)" fill="none" stroke="rgba(122,167,255,0.45)" stroke-width="1.4" stroke-dasharray="5 5"/>
-                <ellipse cx="170" cy="128" rx="72" ry="28" transform="rotate(16 170 128)" fill="none" stroke="rgba(94,193,50,0.45)" stroke-width="1.4"/>
-
-                <!-- Satellite / Edge Core Geometric Icon -->
-                <g transform="translate(170,128)">
-                  <!-- Solar wings -->
-                  <rect x="-64" y="-12" width="40" height="24" rx="4" fill="rgba(73,111,190,0.28)" stroke="#7AA7FF" stroke-width="1.6"/>
-                  <line x1="-44" y1="-12" x2="-44" y2="12" stroke="#7AA7FF" stroke-width="1"/>
-                  <rect x="24" y="-12" width="40" height="24" rx="4" fill="rgba(73,111,190,0.28)" stroke="#7AA7FF" stroke-width="1.6"/>
-                  <line x1="44" y1="-12" x2="44" y2="12" stroke="#7AA7FF" stroke-width="1"/>
-                  <!-- Bus body -->
-                  <rect x="-18" y="-20" width="36" height="40" rx="7" fill="#0F172A" stroke="#5EC132" stroke-width="2"/>
-                  <circle cx="0" cy="0" r="6" fill="#5EC132" class="anim-pulse"/>
+                <!-- Deep-Space Starfield Dust -->
+                <g fill="#E2E8F0">
+                  <circle cx="38" cy="54" r="1" opacity="0.55"/>
+                  <circle cx="84" cy="30" r="1.2" opacity="0.45"/>
+                  <circle cx="292" cy="48" r="1.1" opacity="0.6"/>
+                  <circle cx="252" cy="24" r="0.9" opacity="0.4"/>
+                  <circle cx="52" cy="176" r="1" opacity="0.35"/>
+                  <circle cx="304" cy="164" r="1.2" opacity="0.5"/>
+                  <circle cx="136" cy="44" r="0.9" opacity="0.45"/>
+                  <circle cx="218" cy="198" r="1" opacity="0.4"/>
                 </g>
 
-                <!-- Telemetry Labels -->
-                <text x="34" y="42" fill="#7AA7FF" font-size="9" font-weight="700" letter-spacing="1">AVIONICS</text>
-                <text x="248" y="42" fill="#86EFAC" font-size="9" font-weight="700" letter-spacing="1">NANITES</text>
-                <text x="170" y="266" text-anchor="middle" fill="#94A3B8" font-size="8.5" letter-spacing="1.2">DEEP SPACE · EDGE TELEMETRY LOCK</text>
+                <!-- Planetary Limb & Atmospheric Horizon (True Orbital Feel) -->
+                <ellipse cx="170" cy="322" rx="220" ry="118" fill="url(#planetRim)"/>
+                <path d="M 14 232 Q 170 176 326 232" fill="none" stroke="url(#horizonGlow)" stroke-width="2.2"/>
+                <path d="M 36 244 Q 170 196 304 244" fill="none" stroke="rgba(200,170,110,0.28)" stroke-width="1" stroke-dasharray="3 6"/>
+
+                <!-- Hextech Astrolabe & Settled Orbital Compass Rings -->
+                <g fill="none">
+                  <circle cx="170" cy="126" r="88" stroke="rgba(200,170,110,0.22)" stroke-width="1" stroke-dasharray="2 6"/>
+                  <ellipse cx="170" cy="126" rx="122" ry="42" transform="rotate(-13 170 126)" stroke="url(#hexGold)" stroke-width="1.1" opacity="0.62"/>
+                  <ellipse cx="170" cy="126" rx="76" ry="26" transform="rotate(15 170 126)" stroke="rgba(94,193,50,0.48)" stroke-width="1.1" stroke-dasharray="5 5"/>
+                  <!-- Fine Brass Cardinal Ticks -->
+                  <line x1="170" y1="30" x2="170" y2="42" stroke="#C8AA6E" stroke-width="1.2" opacity="0.6"/>
+                  <line x1="170" y1="210" x2="170" y2="220" stroke="#C8AA6E" stroke-width="1.2" opacity="0.6"/>
+                  <line x1="74" y1="126" x2="86" y2="126" stroke="#C8AA6E" stroke-width="1.2" opacity="0.5"/>
+                  <line x1="254" y1="126" x2="266" y2="126" stroke="#C8AA6E" stroke-width="1.2" opacity="0.5"/>
+                </g>
+
+                <!-- Gently Librating Orbital Service Satellite (Weightless Settled Oscillation) -->
+                <g class="anim-libration">
+                  <!-- Left & Right Solar Arrays with Gold-Sapphire Bus Lines -->
+                  <rect x="-72" y="-13" width="44" height="26" rx="3" fill="rgba(73,111,190,0.26)" stroke="url(#hexGold)" stroke-width="1.3"/>
+                  <line x1="-57" y1="-13" x2="-57" y2="13" stroke="rgba(122,167,255,0.65)" stroke-width="0.9"/>
+                  <line x1="-43" y1="-13" x2="-43" y2="13" stroke="rgba(122,167,255,0.65)" stroke-width="0.9"/>
+                  <line x1="-72" y1="0" x2="-28" y2="0" stroke="rgba(200,170,110,0.55)" stroke-width="0.9"/>
+
+                  <rect x="28" y="-13" width="44" height="26" rx="3" fill="rgba(73,111,190,0.26)" stroke="url(#hexGold)" stroke-width="1.3"/>
+                  <line x1="43" y1="-13" x2="43" y2="13" stroke="rgba(122,167,255,0.65)" stroke-width="0.9"/>
+                  <line x1="57" y1="-13" x2="57" y2="13" stroke="rgba(122,167,255,0.65)" stroke-width="0.9"/>
+                  <line x1="28" y1="0" x2="72" y2="0" stroke="rgba(200,170,110,0.55)" stroke-width="0.9"/>
+
+                  <!-- Wing Trusses -->
+                  <line x1="-28" y1="0" x2="-20" y2="0" stroke="#C8AA6E" stroke-width="2"/>
+                  <line x1="20" y1="0" x2="28" y2="0" stroke="#C8AA6E" stroke-width="2"/>
+
+                  <!-- Octagonal Hextech-Style Satellite Bus -->
+                  <polygon points="-14,-22 14,-22 21,-14 21,14 14,22 -14,22 -21,14 -21,-14" fill="#0B1324" stroke="url(#hexGold)" stroke-width="1.8"/>
+                  <polygon points="-9,-14 9,-14 13,-9 13,9 9,14 -9,14 -13,9 -13,-9" fill="rgba(94,193,50,0.12)" stroke="#5EC132" stroke-width="1.1"/>
+                  <circle cx="0" cy="0" r="5" fill="#5EC132" class="anim-pulse"/>
+                  <!-- Downward Telemetry Dish -->
+                  <path d="M -8 24 Q 0 32 8 24" fill="none" stroke="#C8AA6E" stroke-width="1.3"/>
+                  <line x1="0" y1="22" x2="0" y2="28" stroke="#C8AA6E" stroke-width="1.2"/>
+                </g>
+
+                <!-- 2 Autonomous Maintenance Nanites in Station-Keeping -->
+                <g class="anim-nanite-a">
+                  <line x1="114" y1="86" x2="148" y2="108" stroke="rgba(94,193,50,0.45)" stroke-width="0.9" stroke-dasharray="2 3"/>
+                  <circle cx="112" cy="84" r="3.6" fill="#0B1324" stroke="#5EC132" stroke-width="1.4"/>
+                  <circle cx="112" cy="84" r="1.4" fill="#86EFAC"/>
+                </g>
+                <g class="anim-nanite-b">
+                  <line x1="234" y1="166" x2="194" y2="142" stroke="rgba(200,170,110,0.5)" stroke-width="0.9" stroke-dasharray="2 3"/>
+                  <circle cx="236" cy="168" r="3.6" fill="#0B1324" stroke="#C8AA6E" stroke-width="1.4"/>
+                  <circle cx="236" cy="168" r="1.4" fill="#F0DFB3"/>
+                </g>
+
+                <!-- Domain Telemetry Markers -->
+                <text x="26" y="34" fill="#93C5FD" font-size="8.5" font-weight="700" letter-spacing="1.4">AVIONICS</text>
+                <text x="256" y="34" fill="#C8AA6E" font-size="8.5" font-weight="700" letter-spacing="1.4">NANITES</text>
+                <text x="170" y="268" text-anchor="middle" fill="#C8AA6E" font-size="8.5" font-weight="700" letter-spacing="1.8" opacity="0.88">ORBITAL MAINTENANCE &middot; DEEP SPACE EDGE</text>
               </svg>
             </div>
 
             <div class="track-content">
               <div class="track-head">
-                <span class="track-num">03 // EDGE</span>
+                <span class="track-num">ORBITAL &amp; EDGE</span>
                 <span class="track-kicker">Semi &amp; Full Automation Simulations</span>
               </div>
-              <h2>Harsh-Environment Edge Automation &amp; Simulations</h2>
+              <h2>Harsh-Environment Edge Automation &amp; Satellite Maintenance</h2>
               <p class="track-desc">
-                Deterministic semi- and full-automation system simulations designed to operate autonomously at the edge under extreme constraints: <strong>Avionics, Nanites, Deep Space, and Satellite Maintenance</strong>.
+                Deterministic semi- and full-automation system simulations engineered for autonomous operation at the edge under extreme constraints: <strong>Avionics, Nanites, Deep Space, and Satellite Maintenance</strong>.
               </p>
 
               <div class="nda-panel">
@@ -799,7 +1007,7 @@
                   <span class="nda-timestamp">21.01.2027 &middot; 03:44:17,005946 UTC+3</span>
                 </div>
                 <p>
-                  Due to strict NDA restrictions, client references cannot be shared publicly. Selected edge-simulation demos are scheduled to open for technical review on the release window above.
+                  Due to strict NDA restrictions, client references cannot be shared publicly. Selected orbital &amp; edge-simulation demos are scheduled to open for technical review on the release window above.
                 </p>
                 <div class="countdown-grid" aria-label="Review Release Countdown">
                   <div class="cd-cell"><span class="cd-val" id="cd-d">--</span><span class="cd-lbl">Days</span></div>
