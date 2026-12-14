@@ -6,7 +6,7 @@
      a continuously synced local backup ready for instant offline fallback
    - Supports PURGE_AND_REFRESH for instant version-mismatch self-healing
    ========================================================================== */
-const CACHE_NAME = 'gmm-flux-v26-ai4ll';
+const CACHE_NAME = 'gmm-flux-v26-esa';
 const CORE_ASSETS = [
   '/',
   '/services/',
