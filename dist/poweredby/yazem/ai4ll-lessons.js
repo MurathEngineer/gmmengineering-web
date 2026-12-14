@@ -1015,6 +1015,37 @@
     }
   };
 
+  // University Classroom "Try With AI" Student Practice Prompts
+  // Teaches learners HOW to prompt, test, and verify AI rather than passively reading.
+  const CURATED_PROMPTS = {
+    'M10.S30': 'Act as a university tutor. Compare writing traditional if/else rules vs. training a Machine Learning model to detect ripe tomatoes in photos. Give 1 concrete failure case for each, then ask me 1 quick check question.',
+    'M10.S40': 'Explain AI > Machine Learning > Deep Learning > Generative AI using a hospital example in 4 short bullet points. Then quiz me with 2 real-world tools and ask me which layer each belongs to.',
+    'M10.S50': 'Why did neural networks stall in the 1980s and explode after 2012? Compare Data, GPU Compute, and Transformer Architecture in a 3-row table with 1 real milestone year per row.',
+    'M10.S60': 'Show me step-by-step how an LLM predicts the next token for "The trophy did not fit in the suitcase because it was too ___". Explain which word "it" attends to and list the top 3 next-token probabilities.',
+    'M10.S80': 'Give me 3 short factual statements about Sakarya University of Applied Sciences — hide 1 subtle hallucination inside them and let me guess which one is fabricated before you reveal it.',
+    'M20.S40': 'Explain why a 10-layer neural network without ReLU or Sigmoid collapses into a single straight line. Use a 2-line numerical example I can verify by hand.',
+    'M20.S50': 'Walk me through 1 single training step (Forward Pass -> Loss -> Backpropagation -> Weight Update) with just 1 input x=2, weight w=0.5, target y=4, and learning rate 0.1. Show every number.',
+    'M20.S60': 'Draw a small 6-node ASCII campus map and trace Breadth-First Search (BFS) vs. Depth-First Search (DFS) step-by-step from Entrance to Lab 110-A. Show the Queue vs. Stack at each step.',
+    'M20.S70': 'Using a 6-city road graph with distances and straight-line heuristics h(n), trace A* search using f(n) = g(n) + h(n) and show which branch gets pruned.',
+    'M30.S30': 'Help me build a PEAS table (Performance, Environment, Actuators, Sensors) for an autonomous greenhouse irrigation agent. Then point out 2 real-world sensor failures I must guard against.',
+    'M40.S40': 'Write a 6-line Python/NumPy snippet for Google Colab that creates a 0D scalar, 1D vector, 2D grayscale image matrix, and 3D RGB image tensor, and prints each `.shape`.',
+    'M40.S50': 'Give me a short Python example that accidentally causes Data Leakage by normalizing before splitting Train/Test — then show the corrected Zero-Leakage version and explain why.',
+    'M50.S60': 'Show a 5x5 pixel matrix with a sharp vertical edge and multiply it step-by-step with a 3x3 vertical edge kernel [[-1,0,1],[-1,0,1],[-1,0,1]]. Explain why the center lights up.',
+    'M60.S80': 'Give me a 10-line Python AI snippet with 2 intentional beginner bugs (a shape mismatch and a NameError). Do NOT show the fix yet — guide me to read the traceback bottom-up.',
+    'M70.S60': 'Simulate a 10-epoch training log where Train Loss keeps dropping from 0.9 to 0.05 while Validation Loss bottoms at epoch 5 and rises. Ask me which epoch to save and why.',
+    'M70.S80': 'Create a 2x2 Confusion Matrix for a factory defect detector (1000 parts, 20 real defects). Calculate Accuracy, Precision, Recall, and F1, and explain why 98% Accuracy can still be dangerous.',
+    'M80.S40': 'Convert this YOLO bounding box `0 0.50 0.40 0.20 0.30` on a 640x480 image into COCO pixel format `[x_min, y_min, width, height]` step-by-step so I can verify the math.',
+    'M90.S60': 'Explain U-Net Encoder, Bottleneck, Decoder, and Skip Connections using a medical MRI segmentation analogy. What happens to mask edges if we remove Skip Connections?',
+    'M90.S70': 'Suppose a tumor covers only 2% of an MRI slice. Show mathematically why a model predicting all-zeros gets 98% Pixel Accuracy but 0.00 IoU and 0.00 Dice Score.'
+  };
+
+  function buildStudentAIPrompt(p, m, extra) {
+    const key = `${p.id}.${m.code}`;
+    if (CURATED_PROMPTS[key]) return CURATED_PROMPTS[key];
+    const kws = (extra.keywords || []).slice(0, 3).join(', ');
+    return `Act as a university AI mentor for "${m.num} ${m.title}" (Module ${p.num}: ${p.short}). Explain ${kws} with 1 concrete real-world example from engineering or healthcare, give a 5-line Google Colab check if relevant, and ask me 1 verification question so I prove I understood it.`;
+  }
+
   // Merge per-lesson content directly onto window.AI4LL_DATA.planets[*].moons[*]
   if (window.AI4LL_DATA && Array.isArray(window.AI4LL_DATA.planets)) {
     window.AI4LL_DATA.planets.forEach((p) => {
@@ -1028,6 +1059,7 @@
           m.takeaway = extra.takeaway;
           m.cues = extra.cues;
           m.visual = extra.visual;
+          m.aiPrompt = buildStudentAIPrompt(p, m, extra);
         }
       });
     });

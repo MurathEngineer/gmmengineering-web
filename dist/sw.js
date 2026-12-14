@@ -6,7 +6,7 @@
      a continuously synced local backup ready for instant offline fallback
    - Supports PURGE_AND_REFRESH for instant version-mismatch self-healing
    ========================================================================== */
-const CACHE_NAME = 'gmm-flux-v26';
+const CACHE_NAME = 'gmm-flux-v26-ai4ll';
 const CORE_ASSETS = [
   '/',
   '/services/',
@@ -19,6 +19,8 @@ const CORE_ASSETS = [
   '/poweredby/subu/manifest.json',
   '/poweredby/yazem/',
   '/poweredby/yazem/ai4ll-curriculum.js',
+  '/poweredby/yazem/ai4ll-lessons.js',
+  '/poweredby/yazem/ai4ll-illustrations.js',
   '/poweredby/yazem/assist.html',
   '/assets/gmm-shell.css',
   '/assets/gmm-shell.js',
