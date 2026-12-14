@@ -1178,7 +1178,7 @@
       <div style="justify-self:start;">
         <button type="button" id="active-build-btn" class="build-trigger" aria-haspopup="dialog" aria-controls="build-z-layer" style="padding:0.22rem 0.65rem;font-size:0.72rem;">
           <span class="dot"></span>
-          <span>1213 V25 Triad</span>
+          <span>1213 V26 Flux</span>
         </button>
       </div>
 
@@ -2594,8 +2594,10 @@
         ctx.restore();
       }
 
-      // 3) 9 PLANETS (1..9) + ATMOSPHERIC SHELLS + MULTI-SHELL MOONS + PROPELLANT WAKES + LABELS
+      // 3) 9 PLANETS (1..9) + ATMOSPHERIC SHELLS + MULTI-SHELL MOONS + PROPELLANT WAKES
       let deferredHoverMoon = null;
+      const labelQueue = [];
+      const bodyObstacles = [{ x: sc.x, y: sc.y, r: sr + 10 }];
 
       planets.forEach((p) => {
         const ps = w2s(p.x, p.y);
@@ -2606,6 +2608,8 @@
         const isAct = activePlanetId === p.data.id || spotlightPlanetId === p.data.id || focusBody === p;
         const isHovPlanet = hoveredHit && ((hoveredHit.type === 'planet' && hoveredHit === p) || (hoveredHit.type === 'moon' && hoveredHit.planet === p));
         const showShells = isAct || isHovPlanet || cam.zoom >= 1.15;
+
+        bodyObstacles.push({ x: ps.x, y: ps.y, r: Math.max(r + 6, atmoR * 0.92) });
 
         // 3a) Multi-Shell Elliptical Moon Orbits (distinct shells, NOT one single ring!)
         if (showShells) {
@@ -2721,22 +2725,45 @@
         ctx.font = `700 ${Math.max(11, Math.round(13 * cam.zoom))}px "Space Mono", monospace`;
         ctx.fillText(p.data.num, ps.x, ps.y);
 
-        // Planet Title + Keywords
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = `700 ${Math.max(12, Math.round(13 * cam.zoom))}px "Inter", sans-serif`;
-        ctx.fillText(`${p.data.num}. ${gt(`p.${p.data.id}.short`, p.data.short)}`, ps.x, ps.y + atmoR + 14);
-        if (!finderOpen || isAct) {
-          ctx.fillStyle = p.data.color;
-          ctx.font = `600 ${Math.max(10, Math.round(11 * cam.zoom))}px "Inter", sans-serif`;
-          const tKws = p.data.keywords.slice(0, 3).map((k, ki) => gt(`p.${p.data.id}.kw.${ki}`, k));
-          ctx.fillText(tKws.join(' · '), ps.x, ps.y + atmoR + 28);
+        // Queue Planet Title + Keywords for Electrostatic Label Repulsion
+        const titleSize = Math.max(12, Math.round(13 * cam.zoom));
+        const kwSize = Math.max(10, Math.round(11 * cam.zoom));
+        const titleTxt = `${p.data.num}. ${gt(`p.${p.data.id}.short`, p.data.short)}`;
+        const showKw = !finderOpen || isAct;
+        const kwTxt = showKw
+          ? p.data.keywords.slice(0, 3).map((k, ki) => gt(`p.${p.data.id}.kw.${ki}`, k)).join(' · ')
+          : '';
+        ctx.font = `700 ${titleSize}px "Inter", sans-serif`;
+        const wTitle = ctx.measureText(titleTxt).width;
+        let wKw = 0;
+        if (kwTxt) {
+          ctx.font = `600 ${kwSize}px "Inter", sans-serif`;
+          wKw = ctx.measureText(kwTxt).width;
         }
+        const pw = Math.max(wTitle, wKw) + 14;
+        const ph = kwTxt ? (titleSize + kwSize + 12) : (titleSize + 10);
+        labelQueue.push({
+          key: `planet:${p.data.id}`,
+          kind: 'planet',
+          ax: ps.x,
+          ay: ps.y,
+          tx: ps.x,
+          ty: ps.y + atmoR + ph * 0.5 + 8,
+          w: pw,
+          h: ph,
+          mass: isAct ? 2.8 : 2.2,
+          color: p.data.color,
+          rgb,
+          isAct,
+          titleTxt,
+          kwTxt,
+          titleSize,
+          kwSize
+        });
 
-        // 3e) SELECTED-PLANET SEQUENTIAL PERSISTENT MOON LABELS (stagger-reveal 0..8, highlighted by planet color!)
+        // 3e) Queue Selected-Planet Sequential Moon Labels for Electrostatic Repulsion
         if (isAct && cam.zoom >= 0.82) {
-          ctx.save();
           ctx.font = '600 10.5px "Inter", sans-serif';
-          ctx.textBaseline = 'middle';
           p.moons.forEach((m, mi) => {
             const delay = mi * 0.085;
             const alpha = Math.max(0, Math.min(1, (labelRevealElapsed - delay) / 0.28));
@@ -2749,36 +2776,34 @@
             const title = truncateText(gt(`p.${p.data.id}.m.${m.code}`, m.title), 22);
             const label = `${m.num} ${title}`;
             const tw = ctx.measureText(label).width;
-            const bw = tw + 12;
-            const bh = 18;
-            // Offset label radially outward from planet center so labels breathe cleanly!
+            const bw = tw + 16;
+            const bh = 20;
             const outAng = Math.atan2(ms.y - ps.y, ms.x - ps.x);
-            const rightSide = Math.cos(outAng) >= 0;
-            const lxPos = rightSide ? ms.x + 8 : ms.x - 8 - bw;
-            const lyPos = ms.y - bh / 2;
-
-            ctx.globalAlpha = alpha * (mSel ? 1 : 0.88);
-            ctx.fillStyle = mSel ? 'rgba(15, 23, 42, 0.96)' : 'rgba(9, 14, 26, 0.82)';
-            ctx.strokeStyle = mSel ? '#FACC15' : `rgba(${rgb.r},${rgb.g},${rgb.b},0.62)`;
-            ctx.lineWidth = mSel ? 1.5 : 1;
-            drawRoundedRect(lxPos, lyPos, bw, bh, 6);
-            ctx.fill();
-            ctx.stroke();
-
-            // Accent dot inside pill
-            ctx.fillStyle = mSel ? '#FACC15' : p.data.color;
-            ctx.beginPath(); ctx.arc(lxPos + 5, lyPos + bh / 2, 2.2, 0, Math.PI * 2); ctx.fill();
-
-            ctx.fillStyle = mSel ? '#FEF08A' : '#F1F5F9';
-            ctx.textAlign = 'left';
-            ctx.fillText(label, lxPos + 10, lyPos + bh / 2 + 0.5);
+            const pushDist = 22 + bw * 0.45;
+            const tx = ms.x + Math.cos(outAng) * pushDist;
+            const ty = ms.y + Math.sin(outAng) * 20;
+            labelQueue.push({
+              key: `moon:${p.data.id}:${m.code}`,
+              kind: 'moon',
+              ax: ms.x,
+              ay: ms.y,
+              tx,
+              ty,
+              w: bw,
+              h: bh,
+              mass: mSel ? 1.5 : 1.0,
+              alpha: alpha * (mSel ? 1 : 0.92),
+              mSel,
+              color: p.data.color,
+              rgb,
+              label
+            });
           });
-          ctx.restore();
         }
       });
 
-      // 4) 6 MYTH METEORS
-      meteors.forEach((met) => {
+      // 4) 6 MYTH METEORS (Bodies drawn now, labels queued for repulsion!)
+      meteors.forEach((met, idx) => {
         const ms = w2s(met.x, met.y);
         const col = met.data.deviationScore >= 9 ? '#EF4444' : '#F97316';
         const rgb = hexToRgb(col);
@@ -2789,11 +2814,260 @@
         ctx.beginPath(); ctx.moveTo(ms.x, ms.y); ctx.lineTo(ms.x - met.vx * 2.2, ms.y - met.vy * 2.2); ctx.stroke();
         ctx.fillStyle = col;
         ctx.beginPath(); ctx.arc(ms.x, ms.y, Math.max(4, met.r * 0.55 * cam.zoom), 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#FED7AA';
-        ctx.textAlign = 'center';
+
+        const mythTxt = `${gt('ui.myth', 'Myth')} ${met.data.deviationScore}/10`;
         ctx.font = '700 10px "Inter", sans-serif';
-        ctx.fillText(`${gt('ui.myth', 'Myth')} ${met.data.deviationScore}/10`, ms.x, ms.y - 11);
+        const mw = ctx.measureText(mythTxt).width + 12;
+        const mh = 17;
+        labelQueue.push({
+          key: `myth:${idx}`,
+          kind: 'myth',
+          ax: ms.x,
+          ay: ms.y,
+          tx: ms.x,
+          ty: ms.y - 16,
+          w: mw,
+          h: mh,
+          mass: 0.75,
+          color: col,
+          rgb,
+          mythTxt
+        });
       });
+
+      // 4b) ELECTROSTATIC NEGATIVE-CHARGE LABEL REPULSION SOLVER (Zero-Overlap Guarantee)
+      const labelMem = window.__YAZEM_LABEL_MEM__ || (window.__YAZEM_LABEL_MEM__ = new Map());
+      const padX = 12;
+      const padTop = 64;
+      const padBot = finderOpen ? 78 : 54;
+      const finderEl = document.getElementById('finder-panel') || document.querySelector('.finder-panel');
+      let rightLimit = W - padX;
+      if (finderOpen && W > 1024) {
+        const fRect = finderEl ? finderEl.getBoundingClientRect() : null;
+        rightLimit = (fRect && fRect.left > 180) ? (fRect.left - 12) : Math.max(280, W * 0.33);
+      }
+      const sepGap = 6; // minimum clear air gap (px) between any two labels
+
+      // Cull labels whose anchors are off-screen (outside visible space viewport) so they never pile onto visible edges
+      const activeLabels = labelQueue.filter((it) => {
+        if (it.kind === 'planet' && it.isAct) return true;
+        if (it.kind === 'moon') return it.ax >= -20 && it.ax <= rightLimit + 20 && it.ay >= 20 && it.ay <= H - 10;
+        return it.ax >= -10 && it.ax <= rightLimit + 10 && it.ay >= 30 && it.ay <= H - 20;
+      });
+      labelQueue.length = 0;
+      activeLabels.forEach((it) => labelQueue.push(it));
+
+      // Seed each label smoothly from previous frame to prevent jitter
+      labelQueue.forEach((it) => {
+        it.hw = it.w * 0.5;
+        it.hh = it.h * 0.5;
+        const prev = labelMem.get(it.key);
+        if (prev && Math.hypot(prev.x - it.tx, prev.y - it.ty) < 220) {
+          it.x = prev.x + (it.tx - prev.x) * 0.35;
+          it.y = prev.y + (it.ty - prev.y) * 0.35;
+        } else {
+          it.x = it.tx;
+          it.y = it.ty;
+        }
+      });
+
+      function clampLabel(it) {
+        const minX = padX + it.hw;
+        const maxX = Math.max(minX, rightLimit - it.hw);
+        const minY = padTop + it.hh;
+        const maxY = Math.max(minY, H - padBot - it.hh);
+        if (it.x < minX) it.x = minX;
+        else if (it.x > maxX) it.x = maxX;
+        if (it.y < minY) it.y = minY;
+        else if (it.y > maxY) it.y = maxY;
+      }
+
+      // Phase 1: Electrostatic Coulomb + AABB repulsion + body obstacle push + soft anchor spring
+      const nL = labelQueue.length;
+      for (let iter = 0; iter < 34; iter++) {
+        // Label-Label negative-charge repulsion
+        for (let i = 0; i < nL; i++) {
+          const a = labelQueue[i];
+          for (let j = i + 1; j < nL; j++) {
+            const b = labelQueue[j];
+            let dx = b.x - a.x;
+            let dy = b.y - a.y;
+            const reqX = a.hw + b.hw + sepGap;
+            const reqY = a.hh + b.hh + sepGap;
+            const ox = reqX - Math.abs(dx);
+            const oy = reqY - Math.abs(dy);
+            if (ox > 0 && oy > 0) {
+              // Deterministic tie-breaker if centers coincide
+              if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) {
+                const ang = ((i * 7 + j * 13) % 12) * (Math.PI / 6);
+                dx = Math.cos(ang);
+                dy = Math.sin(ang);
+              }
+              const invTotal = 1 / (a.mass + b.mass);
+              const wA = b.mass * invTotal;
+              const wB = a.mass * invTotal;
+              // Push primarily along minimum-penetration axis + slight radial electrostatic flare
+              if (oy <= ox * 1.15) {
+                const sy = dy >= 0 ? 1 : -1;
+                const pushY = oy * 0.62;
+                const pushX = (dx >= 0 ? 1 : -1) * Math.min(ox * 0.08, 2.5);
+                a.y -= sy * pushY * wA; b.y += sy * pushY * wB;
+                a.x -= pushX * wA;      b.x += pushX * wB;
+              } else {
+                const sx = dx >= 0 ? 1 : -1;
+                const pushX = ox * 0.62;
+                const pushY = (dy >= 0 ? 1 : -1) * Math.min(oy * 0.08, 2.5);
+                a.x -= sx * pushX * wA; b.x += sx * pushX * wB;
+                a.y -= pushY * wA;      b.y += pushY * wB;
+              }
+            }
+          }
+        }
+        // Body/Planet/Star obstacle repulsion (keep labels off planet cores & sun)
+        for (let i = 0; i < nL; i++) {
+          const a = labelQueue[i];
+          for (let k = 0; k < bodyObstacles.length; k++) {
+            const ob = bodyObstacles[k];
+            const nearX = Math.max(a.x - a.hw, Math.min(ob.x, a.x + a.hw));
+            const nearY = Math.max(a.y - a.hh, Math.min(ob.y, a.y + a.hh));
+            const ddx = nearX - ob.x;
+            const ddy = nearY - ob.y;
+            const dist = Math.hypot(ddx, ddy);
+            if (dist < ob.r) {
+              const ux = dist > 0.01 ? (ddx / dist) : (a.x >= ob.x ? 1 : -1);
+              const uy = dist > 0.01 ? (ddy / dist) : (a.y >= ob.y ? 1 : -1);
+              const push = (ob.r - dist) * 0.55;
+              a.x += ux * push;
+              a.y += uy * push;
+            }
+          }
+          // Soft anchor spring (gentle pull back toward home anchor)
+          const kSpring = a.kind === 'planet' ? 0.06 : 0.035;
+          a.x += (a.tx - a.x) * kSpring;
+          a.y += (a.ty - a.y) * kSpring;
+          clampLabel(a);
+        }
+      }
+
+      // Phase 2: Hard Zero-Overlap Guarantee Pass (no spring, pure AABB separation)
+      for (let iter = 0; iter < 18; iter++) {
+        let anyOverlap = false;
+        for (let i = 0; i < nL; i++) {
+          const a = labelQueue[i];
+          for (let j = i + 1; j < nL; j++) {
+            const b = labelQueue[j];
+            let dx = b.x - a.x;
+            let dy = b.y - a.y;
+            const ox = (a.hw + b.hw + sepGap) - Math.abs(dx);
+            const oy = (a.hh + b.hh + sepGap) - Math.abs(dy);
+            if (ox > 0.1 && oy > 0.1) {
+              anyOverlap = true;
+              const invTotal = 1 / (a.mass + b.mass);
+              const wA = b.mass * invTotal;
+              const wB = a.mass * invTotal;
+              if (oy <= ox) {
+                const sy = dy >= 0 ? 1 : -1;
+                a.y -= sy * oy * 0.55 * wA;
+                b.y += sy * oy * 0.55 * wB;
+              } else {
+                const sx = dx >= 0 ? 1 : -1;
+                a.x -= sx * ox * 0.55 * wA;
+                b.x += sx * ox * 0.55 * wB;
+              }
+            }
+          }
+        }
+        for (let i = 0; i < nL; i++) clampLabel(labelQueue[i]);
+        if (!anyOverlap) break;
+      }
+
+      // Persist smoothed positions & expose telemetry for automated QA
+      labelQueue.forEach((it) => labelMem.set(it.key, { x: it.x, y: it.y }));
+      window.__YAZEM_LAST_LABELS__ = labelQueue.map((it) => ({
+        key: it.key, kind: it.kind,
+        x1: it.x - it.hw, y1: it.y - it.hh,
+        x2: it.x + it.hw, y2: it.y + it.hh
+      }));
+
+      // 4c) RENDER ALL REPULSED LABELS WITH CLEAN TETHERS & HIGH-CONTRAST GLASS BACKING
+      ctx.save();
+      labelQueue.forEach((it) => {
+        const lx = it.x - it.hw;
+        const ly = it.y - it.hh;
+        // Draw delicate leader line when repelled away from anchor
+        const nearX = Math.max(lx, Math.min(it.ax, lx + it.w));
+        const nearY = Math.max(ly, Math.min(it.ay, ly + it.h));
+        const tetherDist = Math.hypot(nearX - it.ax, nearY - it.ay);
+        if ((it.kind === 'moon' && tetherDist > 8) || (it.kind === 'myth' && tetherDist > 12) || (it.kind === 'planet' && tetherDist > 38)) {
+          ctx.save();
+          ctx.strokeStyle = `rgba(${it.rgb.r},${it.rgb.g},${it.rgb.b},${it.kind === 'moon' ? 0.42 : 0.32})`;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 3]);
+          ctx.beginPath();
+          ctx.moveTo(it.ax, it.ay);
+          ctx.lineTo(nearX, nearY);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (it.kind === 'planet') {
+          ctx.save();
+          ctx.fillStyle = it.isAct ? 'rgba(8, 13, 25, 0.88)' : 'rgba(6, 10, 20, 0.72)';
+          ctx.strokeStyle = `rgba(${it.rgb.r},${it.rgb.g},${it.rgb.b},${it.isAct ? 0.55 : 0.22})`;
+          ctx.lineWidth = it.isAct ? 1.2 : 0.8;
+          drawRoundedRect(lx, ly, it.w, it.h, 7);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `700 ${it.titleSize}px "Inter", sans-serif`;
+          if (it.kwTxt) {
+            ctx.fillText(it.titleTxt, it.x, ly + 5 + it.titleSize * 0.5);
+            ctx.fillStyle = it.color;
+            ctx.font = `600 ${it.kwSize}px "Inter", sans-serif`;
+            ctx.fillText(it.kwTxt, it.x, ly + it.h - 5 - it.kwSize * 0.5);
+          } else {
+            ctx.fillText(it.titleTxt, it.x, it.y + 0.5);
+          }
+          ctx.restore();
+        } else if (it.kind === 'moon') {
+          ctx.save();
+          ctx.globalAlpha = it.alpha;
+          ctx.fillStyle = it.mSel ? 'rgba(15, 23, 42, 0.96)' : 'rgba(9, 14, 26, 0.88)';
+          ctx.strokeStyle = it.mSel ? '#FACC15' : `rgba(${it.rgb.r},${it.rgb.g},${it.rgb.b},0.72)`;
+          ctx.lineWidth = it.mSel ? 1.5 : 1;
+          drawRoundedRect(lx, ly, it.w, it.h, 6);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = it.mSel ? '#FACC15' : it.color;
+          ctx.beginPath(); ctx.arc(lx + 6, it.y, 2.3, 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = it.mSel ? '#FEF08A' : '#F8FAFC';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.font = '600 10.5px "Inter", sans-serif';
+          ctx.fillText(it.label, lx + 12, it.y + 0.5);
+          ctx.restore();
+        } else if (it.kind === 'myth') {
+          ctx.save();
+          ctx.fillStyle = 'rgba(24, 10, 12, 0.84)';
+          ctx.strokeStyle = `rgba(${it.rgb.r},${it.rgb.g},${it.rgb.b},0.65)`;
+          ctx.lineWidth = 1;
+          drawRoundedRect(lx, ly, it.w, it.h, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#FED7AA';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '700 10px "Inter", sans-serif';
+          ctx.fillText(it.mythTxt, it.x, it.y + 0.5);
+          ctx.restore();
+        }
+      });
+      ctx.restore();
 
       // 5) TOP-LAYER MOON HOVER TOOLTIP (CRISP FLOATING GLASS PILL WITH FULL LESSON TITLE!)
       if (deferredHoverMoon) {

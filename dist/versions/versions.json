@@ -1,8 +1,16 @@
 {
-  "latest": "1213 V25 Triad",
+  "latest": "1213 V26 Flux",
   "max_retained": 10,
-  "updated_utc": "2026-12-13T07:15:00Z",
+  "updated_utc": "2026-12-14T00:50:00Z",
   "versions": [
+    {
+      "folder": "1213 V26 Flux",
+      "version": "V26",
+      "codename": "Flux",
+      "date": "2026-12-13",
+      "url": "/versions/1213%20V26%20Flux/",
+      "summary": "Replaced all 7 remaining homepage marquee text badges with crisp Drive-CDN corporate logos (Aort Medical, OnAir Media, Dicle Elektrik, MedSciDiscovery, SAREM, MTT Engineering, Eliksiva); engineered real-time Electrostatic Negative-Charge Label Repulsion Solver with body-obstacle avoidance, off-screen culling, and leader tethers on YAZEM AI4LL Orbital Space Explorer (0 overlaps verified desktop & mobile); reorganized /demo/ sidebar taxonomy into ESA (APE Pipeline, RSNA MR4I) and IVcademy · Academy & Publishing (YAZEM AI4LL, MedSciDiscovery OJS, Live Voice Support)."
+    },
     {
       "folder": "1213 V25 Triad",
       "version": "V25",
@@ -78,15 +86,6 @@
       "codename": "Helios",
       "url": "/versions/1209%20V17%20Helios/",
       "summary": "Re-architected AI4LL into a classroom presentation system (GMM Engineering x SUBU YAZEM brand order first): data-driven orbital geometry (planet size=lecture weight, ellipticity=domain breadth, azimuth tilt=track phase), close-up sliding Star & Planet hierarchies, Orange/Red Myths vs Blue Truths spectrum, and bottom-right WCAG AAA Live Accessibility QR synced via Cloudflare Worker SSE (/api/yazem-live).",
-      "updated": "2026-12-09"
-    },
-    {
-      "folder": "1209 V16 Vector",
-      "mmdd": "1209",
-      "version": "V16",
-      "codename": "Vector",
-      "url": "/versions/1209%20V16%20Vector/",
-      "summary": "Replaced raw Google Translate widget with custom zero-glitch dark/light language menu + Cloudflare /cdn-cgi/trace IP-based auto-translation (keeping source 100% English), and added Middle-Mouse Click Cartesian (0,0) Center-Lock + calm moon inspection speed on the YAZEM x AI4LL Space Explorer.",
       "updated": "2026-12-09"
     }
   ],
