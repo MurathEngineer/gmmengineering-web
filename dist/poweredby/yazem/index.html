@@ -874,6 +874,136 @@
       color: #E2E8F0;
     }
 
+    /* Lesson Concept Illustration Card + Projector Lightbox */
+    .visual-card {
+      margin: 0.8rem 0 0.95rem;
+      background: rgba(7, 13, 26, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+      padding: 0.6rem 0.65rem 0.55rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .visual-card:hover {
+      border-color: rgba(94, 193, 50, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .visual-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .visual-kicker {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93C5FD;
+    }
+    .visual-expand-btn {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+      padding: 0.16rem 0.55rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .visual-expand-btn:hover {
+      border-color: #5EC132;
+      color: #DCFCE7;
+      background: rgba(94, 193, 50, 0.18);
+    }
+    .visual-frame {
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      cursor: zoom-in;
+    }
+    .visual-caption {
+      margin-top: 0.42rem;
+      font-size: 0.78rem;
+      color: #94A3B8;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .lesson-step-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .step-btn {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 999px;
+      padding: 0.34rem 0.78rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      max-width: 48%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .step-btn:hover {
+      border-color: #5EC132;
+      color: #FFFFFF;
+      background: rgba(94, 193, 50, 0.15);
+    }
+    .visual-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(4, 8, 18, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .visual-lightbox-backdrop.open { display: flex; }
+    .visual-lightbox-box {
+      width: min(920px, 95vw);
+      background: #0B1220;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 16px;
+      padding: 1rem 1.15rem 1.15rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    .visual-lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .visual-lightbox-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .visual-lightbox-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #F8FAFC;
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .visual-lightbox-close:hover { border-color: #5EC132; color: #86EFAC; }
+
     /* Myths (Orange/Red Left) vs Truths (Blue Right) */
     .mt-stack { display: flex; flex-direction: column; gap: 0.65rem; }
     .mt-pair {
@@ -1228,7 +1358,21 @@
     </div>
   </div>
 
+  <!-- Concept Visual Projector Lightbox -->
+  <div id="visual-lightbox" class="visual-lightbox-backdrop" aria-hidden="true">
+    <div class="visual-lightbox-box">
+      <div class="visual-lightbox-top">
+        <div id="visual-lightbox-title" class="visual-lightbox-title">Concept Illustration</div>
+        <button type="button" id="visual-lightbox-close" class="visual-lightbox-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="visual-lightbox-body"></div>
+      <div id="visual-lightbox-cap" class="visual-caption" style="margin-top:0.65rem;font-size:0.9rem;"></div>
+    </div>
+  </div>
+
   <script src="/poweredby/yazem/ai4ll-curriculum.js"></script>
+  <script src="/poweredby/yazem/ai4ll-lessons.js"></script>
+  <script src="/poweredby/yazem/ai4ll-illustrations.js"></script>
   <script src="/assets/gmm-shell.js"></script>
   <script>
   (function () {
@@ -1349,7 +1493,14 @@
         registerGT(`p.${p.id}.geo`, p.geometryNote);
         (p.keywords || []).forEach((k, i) => registerGT(`p.${p.id}.kw.${i}`, k));
         (p.inScope || []).forEach((x, i) => registerGT(`p.${p.id}.in.${i}`, x));
-        (p.moons || []).forEach((m) => registerGT(`p.${p.id}.m.${m.code}`, m.title));
+        (p.moons || []).forEach((m) => {
+          registerGT(`p.${p.id}.m.${m.code}`, m.title);
+          if (m.summary) registerGT(`p.${p.id}.m.${m.code}.sum`, m.summary);
+          if (m.takeaway) registerGT(`p.${p.id}.m.${m.code}.tak`, m.takeaway);
+          if (m.visual && m.visual.caption) registerGT(`p.${p.id}.m.${m.code}.cap`, m.visual.caption);
+          (m.keywords || []).forEach((k, ki) => registerGT(`p.${p.id}.m.${m.code}.kw.${ki}`, k));
+          (m.cues || []).forEach((c, ci) => registerGT(`p.${p.id}.m.${m.code}.cue.${ci}`, c));
+        });
         (p.videos || []).forEach((v, i) => registerGT(`p.${p.id}.v.${i}`, v.title));
       });
 
@@ -1531,8 +1682,45 @@
 
     function buildPlanetDetailHTML(p) {
       const activeMoon = activeMoonCode ? p.moons.find((m) => m.code === activeMoonCode) : null;
+      const moonIdx = activeMoon ? p.moons.findIndex((m) => m.code === activeMoon.code) : -1;
+      const prevMoon = moonIdx > 0 ? p.moons[moonIdx - 1] : null;
+      const nextMoon = moonIdx >= 0 && moonIdx < p.moons.length - 1 ? p.moons[moonIdx + 1] : null;
       const relMeteors = DATA.meteors.filter((met) => (met.relatedPlanets || []).includes(p.id));
       const ref = DATA.meta.leadReference;
+
+      const kwList = activeMoon && Array.isArray(activeMoon.keywords) && activeMoon.keywords.length
+        ? activeMoon.keywords.map((k, ki) => gt(`p.${p.id}.m.${activeMoon.code}.kw.${ki}`, k))
+        : p.keywords.map((k, ki) => gt(`p.${p.id}.kw.${ki}`, k));
+
+      const summaryText = activeMoon && activeMoon.summary
+        ? gt(`p.${p.id}.m.${activeMoon.code}.sum`, activeMoon.summary)
+        : gt(`p.${p.id}.summary`, p.summary);
+
+      const takeawayText = activeMoon && activeMoon.takeaway
+        ? gt(`p.${p.id}.m.${activeMoon.code}.tak`, activeMoon.takeaway)
+        : gt(`p.${p.id}.outcome`, p.outcome);
+
+      const cueList = activeMoon && Array.isArray(activeMoon.cues) && activeMoon.cues.length
+        ? activeMoon.cues.map((c, ci) => gt(`p.${p.id}.m.${activeMoon.code}.cue.${ci}`, c))
+        : p.inScope.map((x, xi) => gt(`p.${p.id}.in.${xi}`, x));
+
+      const visualObj = activeMoon && activeMoon.visual
+        ? activeMoon.visual
+        : {
+            type: 'summary-pillars',
+            caption: `${p.num}. ${p.short} — Module Overview`,
+            data: {
+              pillars: (p.keywords || []).slice(0, 3),
+              next: `${p.moons.length} Structured Lessons (${p.num}.1 – ${p.num}.9)`
+            }
+          };
+      const visualSvg = typeof window.renderAI4LLVisual === 'function'
+        ? window.renderAI4LLVisual(visualObj, p.color)
+        : '';
+      const visualCaption = activeMoon && activeMoon.visual && activeMoon.visual.caption
+        ? gt(`p.${p.id}.m.${activeMoon.code}.cap`, activeMoon.visual.caption)
+        : visualObj.caption || '';
+
       return `
         <div class="finder-col col-detail">
           <div class="col-head">
@@ -1544,22 +1732,38 @@
           <div class="col-body">
             <div class="cue-card" style="border-top:3px solid ${p.color};">
               <h2 class="cue-h2">${activeMoon ? `${activeMoon.num} ${gt(`p.${p.id}.m.${activeMoon.code}`, activeMoon.title)}` : `${p.num}. ${gt(`p.${p.id}.title`, p.title)}`}</h2>
-              <div class="kw-wrap" style="margin-bottom:0.9rem;">
-                ${p.keywords.map((k, ki) => `<span class="kw-pill" style="border-color:${p.color};color:#FFFFFF;background:${p.color}22;">${gt(`p.${p.id}.kw.${ki}`, k)}</span>`).join('')}
+              <div class="kw-wrap" style="margin-bottom:0.85rem;">
+                ${kwList.map((k) => `<span class="kw-pill" style="border-color:${p.color};color:#FFFFFF;background:${p.color}22;">${k}</span>`).join('')}
               </div>
-              <p class="cue-p">${gt(`p.${p.id}.summary`, p.summary)}</p>
-              <div class="cue-outcome">${gt('ui.keyTakeaway', 'Key Takeaway:')} ${gt(`p.${p.id}.outcome`, p.outcome)}</div>
+
+              ${visualSvg ? `
+                <div class="visual-card">
+                  <div class="visual-head">
+                    <span class="visual-kicker" style="color:${p.color};">&#9670; CONCEPT VISUAL${activeMoon ? ` &middot; ${activeMoon.num}` : ` &middot; M${p.num}`}</span>
+                    <button type="button" class="visual-expand-btn" data-expand-visual="1" title="Expand for classroom projector">&#10530; Expand</button>
+                  </div>
+                  <div class="visual-frame" data-expand-visual="1">${visualSvg}</div>
+                  ${visualCaption ? `<div class="visual-caption">${visualCaption}</div>` : ''}
+                </div>` : ''}
+
+              <p class="cue-p">${summaryText}</p>
+              <div class="cue-outcome">${gt('ui.keyTakeaway', 'Key Takeaway:')} ${takeawayText}</div>
 
               <ul class="cue-list" style="margin-bottom:0.85rem;">
-                ${p.inScope.map((x, xi) => `<li><strong style="color:#5EC132;">+</strong> ${gt(`p.${p.id}.in.${xi}`, x)}</li>`).join('')}
+                ${cueList.map((x) => `<li><strong style="color:#5EC132;">+</strong> ${x}</li>`).join('')}
               </ul>
 
-              <div style="font-size:0.84rem;color:#93C5FD;background:rgba(59,130,246,0.1);padding:0.55rem 0.75rem;border-radius:8px;margin-bottom:0.9rem;">
-                <strong>${gt('ui.orbitalContext', 'Orbital Context:')}</strong> ${gt(`p.${p.id}.geo`, p.geometryNote)}
-              </div>
+              ${activeMoon ? `
+                <div class="lesson-step-bar">
+                  ${prevMoon ? `<button type="button" class="step-btn" data-step-moon="${prevMoon.code}">&larr; ${prevMoon.num} ${gt(`p.${p.id}.m.${prevMoon.code}`, prevMoon.title)}</button>` : '<span></span>'}
+                  ${nextMoon ? `<button type="button" class="step-btn" data-step-moon="${nextMoon.code}">${nextMoon.num} ${gt(`p.${p.id}.m.${nextMoon.code}`, nextMoon.title)} &rarr;</button>` : '<span></span>'}
+                </div>` : `
+                <div style="font-size:0.84rem;color:#93C5FD;background:rgba(59,130,246,0.1);padding:0.55rem 0.75rem;border-radius:8px;margin-bottom:0.9rem;">
+                  <strong>${gt('ui.orbitalContext', 'Orbital Context:')}</strong> ${gt(`p.${p.id}.geo`, p.geometryNote)}
+                </div>`}
 
               <!-- Discreet Academic Reference Footnotes (Compact, Non-Distracting!) -->
-              <div style="padding-top:0.75rem;border-top:1px solid rgba(148,163,184,0.18);">
+              <div style="margin-top:0.85rem;padding-top:0.75rem;border-top:1px solid rgba(148,163,184,0.18);">
                 <span style="font-size:0.78rem;color:#94A3B8;display:block;margin-bottom:0.35rem;">${gt('ui.footnotes', 'Footnotes')} &mdash; ${ref.name}:</span>
                 <div class="fn-bar">
                   ${p.videos.map((v, i) => `<a class="fn-chip" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" title="${gt(`p.${p.id}.v.${i}`, v.title)}">[${i + 1}] ${v.duration} &#8599;</a>`).join('')}
@@ -1588,6 +1792,49 @@
           </div>
         </div>`;
     }
+
+    // Delegated handlers for Visual Lightbox & Prev/Next Lesson Stepper
+    const visualLightbox = document.getElementById('visual-lightbox');
+    const visualLightboxTitle = document.getElementById('visual-lightbox-title');
+    const visualLightboxBody = document.getElementById('visual-lightbox-body');
+    const visualLightboxCap = document.getElementById('visual-lightbox-cap');
+    const closeVisualLightbox = () => {
+      if (!visualLightbox) return;
+      visualLightbox.classList.remove('open');
+      visualLightbox.setAttribute('aria-hidden', 'true');
+    };
+    const visualCloseBtn = document.getElementById('visual-lightbox-close');
+    if (visualCloseBtn) visualCloseBtn.addEventListener('click', closeVisualLightbox);
+    if (visualLightbox) {
+      visualLightbox.addEventListener('click', (e) => { if (e.target === visualLightbox) closeVisualLightbox(); });
+    }
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeVisualLightbox(); });
+
+    finderShell.addEventListener('click', (e) => {
+      const stepBtn = e.target.closest('[data-step-moon]');
+      if (stepBtn && activePlanetId) {
+        const nextCode = stepBtn.getAttribute('data-step-moon');
+        openFinder(activePlanetId, nextCode, false, 'col2');
+        const col2Btn = finderShell.querySelector(`.col-moons [data-pick-moon="${nextCode}"]`);
+        if (col2Btn) col2Btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        return;
+      }
+      const expEl = e.target.closest('[data-expand-visual]');
+      if (expEl && visualLightbox && activePlanetId) {
+        const p = getNode(activePlanetId);
+        const m = activeMoonCode ? p.moons.find((x) => x.code === activeMoonCode) : null;
+        const card = expEl.closest('.visual-card');
+        const frame = card ? card.querySelector('.visual-frame') : null;
+        const cap = card ? card.querySelector('.visual-caption') : null;
+        if (frame) {
+          visualLightboxTitle.textContent = m ? `${m.num} ${gt(`p.${p.id}.m.${m.code}`, m.title)}` : `${p.num}. ${gt(`p.${p.id}.title`, p.title)}`;
+          visualLightboxBody.innerHTML = frame.innerHTML;
+          visualLightboxCap.textContent = cap ? cap.textContent : '';
+          visualLightbox.classList.add('open');
+          visualLightbox.setAttribute('aria-hidden', 'false');
+        }
+      }
+    });
 
     function htmlToEl(html) {
       const tpl = document.createElement('template');

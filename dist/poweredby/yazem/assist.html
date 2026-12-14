@@ -208,6 +208,7 @@
   </main>
 
   <script src="/poweredby/yazem/ai4ll-curriculum.js"></script>
+  <script src="/poweredby/yazem/ai4ll-lessons.js"></script>
   <script src="/assets/gmm-shell.js"></script>
   <script>
   (function () {
@@ -255,7 +256,7 @@
       let msg = `Module ${node.num}: ${node.title}. Key concepts: ${(node.keywords || []).join(', ')}. ${node.summary}`;
       if (moonCode) {
         const m = node.moons.find((x) => x.code === moonCode);
-        if (m) msg = `Topic ${m.num}: ${m.title}. Module ${node.num}, ${node.title}.`;
+        if (m) msg = `Topic ${m.num}: ${m.title}. ${m.summary || node.summary} Key takeaway: ${m.takeaway || node.outcome}`;
       }
       return msg;
     }
@@ -265,10 +266,14 @@
       currentState = st;
       const activeMoon = st.moonCode ? node.moons.find((x) => x.code === st.moonCode) : null;
 
+      const kw = (activeMoon && activeMoon.keywords) ? activeMoon.keywords : (node.keywords || []);
+      const sum = (activeMoon && activeMoon.summary) ? activeMoon.summary : node.summary;
+      const out = (activeMoon && activeMoon.takeaway) ? activeMoon.takeaway : node.outcome;
+
       slideKicker.textContent = `${st.view.toUpperCase()} · ${node.phase} · #${node.num}` + (activeMoon ? ` · ACTIVE ${activeMoon.num}` : '');
       slideTitle.textContent = activeMoon ? `${activeMoon.num} — ${activeMoon.title}` : `${node.num}. ${node.title}`;
-      slideSummary.textContent = node.summary;
-      slideOutcome.textContent = 'Keywords: ' + (node.keywords || []).join(' · ') + ' — Outcome: ' + node.outcome;
+      slideSummary.textContent = sum;
+      slideOutcome.textContent = 'Keywords: ' + kw.join(' · ') + ' — Takeaway: ' + out;
       slideGeo.textContent = node.geometryNote || '';
 
       if (isLiveUpdate) {
