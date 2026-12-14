@@ -319,26 +319,34 @@
       to { stroke-dashoffset: -36; }
     }
     @keyframes satOrbitalCruise {
-      0%, 100% { transform: translate(166px, 94px) translate(-4px, 2px) rotate(-3.2deg); }
-      24% { transform: translate(166px, 94px) translate(0px, -2px) rotate(-0.4deg); }
-      52% { transform: translate(166px, 94px) translate(5px, -3px) rotate(2.4deg); }
-      76% { transform: translate(166px, 94px) translate(1px, 1px) rotate(0.2deg); }
+      0%, 100% { transform: translate(154px, 76px) translate(-3px, 1.5px) rotate(-2.4deg); }
+      26% { transform: translate(154px, 76px) translate(0px, -1.5px) rotate(-0.3deg); }
+      54% { transform: translate(154px, 76px) translate(4px, -2px) rotate(1.8deg); }
+      78% { transform: translate(154px, 76px) translate(1px, 1px) rotate(0.2deg); }
     }
     @keyframes ionPulseA {
-      0%, 14%, 30%, 100% { opacity: 0; transform: scaleX(0.4); }
-      19%, 24% { opacity: 0.95; transform: scaleX(1.08); }
+      0%, 16%, 32%, 100% { opacity: 0; transform: scaleX(0.4); }
+      21%, 26% { opacity: 0.92; transform: scaleX(1.05); }
     }
     @keyframes ionPulseB {
-      0%, 64%, 80%, 100% { opacity: 0; transform: scaleX(0.4); }
-      69%, 74% { opacity: 0.95; transform: scaleX(1.08); }
+      0%, 66%, 82%, 100% { opacity: 0; transform: scaleX(0.4); }
+      71%, 76% { opacity: 0.92; transform: scaleX(1.05); }
     }
-    @keyframes naniteHoverA {
+    @keyframes pairDriftA {
       0%, 100% { transform: translate(0px, 0px); }
-      50% { transform: translate(3px, -4px); }
+      50% { transform: translate(2.5px, -3.5px); }
     }
-    @keyframes naniteHoverB {
+    @keyframes pairDriftB {
       0%, 100% { transform: translate(0px, 0px); }
-      50% { transform: translate(-3px, 4px); }
+      50% { transform: translate(-2.5px, 3px); }
+    }
+    @keyframes aeroHover {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes faintBeam {
+      0%, 100% { opacity: 0.06; }
+      50% { opacity: 0.24; }
     }
     @keyframes quantumDrift {
       0%, 100% { transform: translateX(0px); opacity: 0.35; }
@@ -353,8 +361,10 @@
     .anim-libration { animation: satOrbitalCruise 11s ease-in-out infinite; }
     .anim-ion-a { transform-box: fill-box; transform-origin: right center; animation: ionPulseA 11s ease-in-out infinite; }
     .anim-ion-b { transform-box: fill-box; transform-origin: left center; animation: ionPulseB 11s ease-in-out infinite; }
-    .anim-nanite-a { animation: naniteHoverA 5.8s ease-in-out infinite; }
-    .anim-nanite-b { animation: naniteHoverB 6.6s ease-in-out infinite; }
+    .anim-nanite-a { animation: pairDriftA 6.2s ease-in-out infinite; }
+    .anim-nanite-b { animation: pairDriftB 7.0s ease-in-out infinite; }
+    .anim-aero { animation: aeroHover 6.8s ease-in-out infinite; }
+    .anim-beam { animation: faintBeam 7.5s ease-in-out infinite; }
     .anim-quantum { animation: quantumDrift 7s ease-in-out infinite; }
 
     /* Domain-Specific Ambient Backdrop per Discipline */
@@ -925,206 +935,209 @@
               </svg>
             </div>
 
-            <div class="track-visual" style="background: radial-gradient(circle at 82% 20%, #16233A 0%, #080E1B 58%, #04070F 100%);" aria-label="Orbital Satellite Maintenance with Earth Limb, Distant Sun, Ion Thrusters, Avionics, and Nanites">
-              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Orbital satellite cruising past Earth limb with solar arrays tracking the distant Sun and intermittent ion thruster attitude corrections, above Avionics airflow and Nanites swarm">
+            <div class="track-visual" style="background: radial-gradient(circle at 86% 14%, #1A2740 0%, #080F1E 54%, #040710 100%);" aria-label="Orbital Maintenance, Avionics and Nanites Unified Edge Simulation">
+              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unified edge automation scene from Earth horizon through avionics and nanite clusters to orbital satellite maintenance">
                 <defs>
                   <linearGradient id="hexGold" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#F0DFB3"/>
                     <stop offset="50%" stop-color="#C8AA6E"/>
                     <stop offset="100%" stop-color="#7A6235"/>
                   </linearGradient>
-                  <radialGradient id="earthBlue" cx="62%" cy="46%" r="58%">
+                  <radialGradient id="earthHorizonFill" cx="50%" cy="18%" r="65%">
                     <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.72"/>
-                    <stop offset="48%" stop-color="#1D4ED8" stop-opacity="0.78"/>
-                    <stop offset="82%" stop-color="#0B1E45" stop-opacity="0.92"/>
-                    <stop offset="100%" stop-color="#050B18" stop-opacity="1"/>
+                    <stop offset="38%" stop-color="#1D4ED8" stop-opacity="0.76"/>
+                    <stop offset="76%" stop-color="#0B1E45" stop-opacity="0.94"/>
+                    <stop offset="100%" stop-color="#040812" stop-opacity="1"/>
                   </radialGradient>
-                  <radialGradient id="earthAtmo" cx="50%" cy="50%" r="50%">
-                    <stop offset="82%" stop-color="#38BDF8" stop-opacity="0"/>
-                    <stop offset="94%" stop-color="#60A5FA" stop-opacity="0.45"/>
-                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-                  </radialGradient>
+                  <linearGradient id="earthRimStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.15"/>
+                    <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.2"/>
+                  </linearGradient>
                   <radialGradient id="distantSun" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stop-color="#FFFBEB" stop-opacity="1"/>
                     <stop offset="22%" stop-color="#FDE68A" stop-opacity="0.88"/>
-                    <stop offset="52%" stop-color="#C8AA6E" stop-opacity="0.28"/>
+                    <stop offset="52%" stop-color="#C8AA6E" stop-opacity="0.26"/>
                     <stop offset="100%" stop-color="#C8AA6E" stop-opacity="0"/>
                   </radialGradient>
                   <linearGradient id="ionPlumeL" x1="100%" y1="50%" x2="0%" y2="50%">
                     <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95"/>
-                    <stop offset="40%" stop-color="#38BDF8" stop-opacity="0.75"/>
+                    <stop offset="42%" stop-color="#38BDF8" stop-opacity="0.72"/>
                     <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
                   </linearGradient>
                   <linearGradient id="ionPlumeR" x1="0%" y1="50%" x2="100%" y2="50%">
                     <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95"/>
-                    <stop offset="40%" stop-color="#38BDF8" stop-opacity="0.75"/>
+                    <stop offset="42%" stop-color="#38BDF8" stop-opacity="0.72"/>
                     <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
                   </linearGradient>
-                  <linearGradient id="solarPanelSun" x1="0%" y1="0%" x2="100%" y2="20%">
+                  <linearGradient id="solarPanelSun" x1="0%" y1="0%" x2="100%" y2="18%">
                     <stop offset="0%" stop-color="#1E3A5F" stop-opacity="0.88"/>
                     <stop offset="72%" stop-color="#3B82F6" stop-opacity="0.52"/>
-                    <stop offset="100%" stop-color="#F0DFB3" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#F0DFB3" stop-opacity="0.48"/>
                   </linearGradient>
                   <linearGradient id="airflowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#496FBE" stop-opacity="0.15"/>
-                    <stop offset="55%" stop-color="#7AA7FF" stop-opacity="0.85"/>
-                    <stop offset="100%" stop-color="#5EC132" stop-opacity="0.3"/>
+                    <stop offset="0%" stop-color="#496FBE" stop-opacity="0.1"/>
+                    <stop offset="52%" stop-color="#7AA7FF" stop-opacity="0.82"/>
+                    <stop offset="100%" stop-color="#5EC132" stop-opacity="0.22"/>
                   </linearGradient>
-                  <clipPath id="orbitSceneClip">
-                    <rect x="0" y="0" width="340" height="150"/>
+                  <linearGradient id="subtleBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="sceneFrameClip">
+                    <rect x="0" y="0" width="340" height="290"/>
                   </clipPath>
                 </defs>
 
-                <!-- Deep-Space Star Dust -->
-                <g fill="#E2E8F0">
-                  <circle cx="88" cy="36" r="0.9" opacity="0.5"/>
-                  <circle cx="134" cy="46" r="0.8" opacity="0.4"/>
-                  <circle cx="222" cy="34" r="1" opacity="0.55"/>
-                  <circle cx="258" cy="72" r="0.8" opacity="0.4"/>
-                  <circle cx="116" cy="126" r="0.8" opacity="0.35"/>
-                  <circle cx="294" cy="118" r="0.9" opacity="0.45"/>
-                </g>
+                <g clip-path="url(#sceneFrameClip)">
+                  <!-- Deep-Space Subtle Star Dust -->
+                  <g fill="#E2E8F0">
+                    <circle cx="34" cy="42" r="0.9" opacity="0.5"/>
+                    <circle cx="96" cy="34" r="0.8" opacity="0.45"/>
+                    <circle cx="218" cy="44" r="0.9" opacity="0.5"/>
+                    <circle cx="256" cy="86" r="0.8" opacity="0.38"/>
+                    <circle cx="48" cy="118" r="0.8" opacity="0.38"/>
+                    <circle cx="298" cy="112" r="0.9" opacity="0.42"/>
+                  </g>
 
-                <!-- ====================================================
-                     TOP SCENE: ORBITAL SATELLITE MAINTENANCE
-                     (Small Blue Earth Limb Left · Distant Sun Right · Ion Thrusters)
-                     ==================================================== -->
-                <g clip-path="url(#orbitSceneClip)">
-                  <!-- Far-Left Proportional Blue Earth Curvature (Small Limb Segment) -->
-                  <circle cx="-68" cy="108" r="106" fill="url(#earthAtmo)"/>
-                  <circle cx="-68" cy="108" r="98" fill="url(#earthBlue)"/>
-                  <circle cx="-68" cy="108" r="98" fill="none" stroke="#7DD3FC" stroke-width="1.3" opacity="0.72"/>
+                  <!-- Upper-Right Distant Sun -->
+                  <circle cx="304" cy="42" r="34" fill="url(#distantSun)"/>
+                  <circle cx="304" cy="42" r="6" fill="#FFFBEB"/>
+                  <line x1="282" y1="42" x2="326" y2="42" stroke="#FDE68A" stroke-width="0.7" opacity="0.45"/>
+                  <line x1="304" y1="26" x2="304" y2="58" stroke="#FDE68A" stroke-width="0.6" opacity="0.3"/>
 
-                  <!-- Far-Right Horizon Distant Sun -->
-                  <circle cx="308" cy="52" r="34" fill="url(#distantSun)"/>
-                  <circle cx="308" cy="52" r="6.2" fill="#FFFBEB"/>
-                  <line x1="286" y1="52" x2="330" y2="52" stroke="#FDE68A" stroke-width="0.7" opacity="0.45"/>
-                  <line x1="308" y1="36" x2="308" y2="68" stroke="#FDE68A" stroke-width="0.6" opacity="0.3"/>
+                  <!-- Bottom Horizontal Blue Earth Horizon (Full-Width Proportional Curvature) -->
+                  <ellipse cx="170" cy="424" rx="285" ry="166" fill="url(#earthHorizonFill)"/>
+                  <path d="M -10 274 Q 170 242 350 274" fill="none" stroke="url(#earthRimStroke)" stroke-width="1.8"/>
+                  <path d="M 18 282 Q 170 256 322 282" fill="none" stroke="rgba(125,211,252,0.22)" stroke-width="0.9"/>
 
-                  <!-- Orbital Trajectory Arc Sweeping from Earth Limb Toward Deep Space -->
-                  <path d="M 16 144 Q 158 56 334 106" fill="none" stroke="url(#hexGold)" stroke-width="1.05" opacity="0.46"/>
-                  <path d="M 28 148 Q 164 68 334 114" fill="none" stroke="#38BDF8" stroke-width="0.85" opacity="0.32" class="anim-flow"/>
+                  <!-- Upper Orbital Arc Sweeping Across High Altitude -->
+                  <path d="M 8 106 Q 170 52 332 94" fill="none" stroke="url(#hexGold)" stroke-width="1" opacity="0.44"/>
+                  <path d="M 18 112 Q 170 62 326 102" fill="none" stroke="#38BDF8" stroke-width="0.8" opacity="0.28" class="anim-flow"/>
 
-                  <!-- Satellite Cruising in Orbit with Sun-Tracking 3D Panels & Ion Thrusters -->
+                  <!-- Faint Vertical Telemetry / Relay Link Between Orbit and Lower Atmosphere -->
+                  <line x1="146" y1="92" x2="104" y2="178" stroke="url(#subtleBeam)" stroke-width="1" stroke-dasharray="3 5" class="anim-beam"/>
+
+                  <!-- ====================================================
+                       UPPER LAYER: ORBITAL SATELLITE & PAIRED SERVICE SILHOUETTES
+                       ==================================================== -->
                   <g class="anim-libration">
-                    <!-- Attitude-Control Ion Thruster A (Upper-Left Nozzle -> Xenon Blue Plume) -->
+                    <!-- Intermittent Xenon-Blue Ion Thruster Corrections -->
                     <g class="anim-ion-a">
-                      <polygon points="-13,-13 -42,-20 -38,-10" fill="url(#ionPlumeL)"/>
-                      <circle cx="-13" cy="-13" r="2.2" fill="#E0F2FE"/>
+                      <polygon points="-11,-12 -36,-18 -33,-9" fill="url(#ionPlumeL)"/>
+                      <circle cx="-11" cy="-12" r="1.9" fill="#E0F2FE"/>
                     </g>
-                    <!-- Attitude-Control Ion Thruster B (Lower-Right Nozzle -> Xenon Blue Plume) -->
                     <g class="anim-ion-b">
-                      <polygon points="13,12 42,19 38,9" fill="url(#ionPlumeR)"/>
-                      <circle cx="13" cy="12" r="2.2" fill="#E0F2FE"/>
+                      <polygon points="11,11 36,17 33,8" fill="url(#ionPlumeR)"/>
+                      <circle cx="11" cy="11" r="1.9" fill="#E0F2FE"/>
                     </g>
 
-                    <!-- Sun-Facing 3D Perspective Solar Wing (Upper-Rear, angled toward right-horizon Sun) -->
-                    <line x1="-8" y1="-10" x2="-22" y2="-20" stroke="#C8AA6E" stroke-width="1.5"/>
-                    <polygon points="-58,-34 -20,-26 -14,-10 -52,-18"
-                             fill="url(#solarPanelSun)" stroke="url(#hexGold)" stroke-width="1.2"/>
-                    <line x1="-46" y1="-31" x2="-40" y2="-15" stroke="rgba(186,230,253,0.55)" stroke-width="0.75"/>
-                    <line x1="-33" y1="-28" x2="-27" y2="-13" stroke="rgba(186,230,253,0.55)" stroke-width="0.75"/>
-                    <line x1="-55" y1="-26" x2="-17" y2="-18" stroke="rgba(240,223,179,0.5)" stroke-width="0.75"/>
-                    <!-- Sunlit Specular Edge facing Right -->
-                    <line x1="-20" y1="-26" x2="-14" y2="-10" stroke="#FEF3C7" stroke-width="1.3" opacity="0.85"/>
+                    <!-- Dual-Tier Sun-Tracking Solar Arrays (Angled Toward Upper-Right Sun) -->
+                    <line x1="-8" y1="-8" x2="-18" y2="-16" stroke="#C8AA6E" stroke-width="1.3"/>
+                    <polygon points="-52,-28 -18,-21 -12,-7 -46,-14"
+                             fill="url(#solarPanelSun)" stroke="url(#hexGold)" stroke-width="1.1"/>
+                    <line x1="-40" y1="-25" x2="-35" y2="-11" stroke="rgba(186,230,253,0.52)" stroke-width="0.7"/>
+                    <line x1="-29" y1="-23" x2="-24" y2="-9" stroke="rgba(186,230,253,0.52)" stroke-width="0.7"/>
+                    <line x1="-18" y1="-21" x2="-12" y2="-7" stroke="#FEF3C7" stroke-width="1.2" opacity="0.85"/>
 
-                    <!-- Sun-Facing 3D Perspective Solar Wing (Lower-Front, angled toward right-horizon Sun) -->
-                    <line x1="8" y1="10" x2="22" y2="20" stroke="#C8AA6E" stroke-width="1.5"/>
-                    <polygon points="14,10 52,18 58,34 20,26"
-                             fill="url(#solarPanelSun)" stroke="url(#hexGold)" stroke-width="1.2"/>
-                    <line x1="27" y1="13" x2="33" y2="28" stroke="rgba(186,230,253,0.55)" stroke-width="0.75"/>
-                    <line x1="40" y1="15" x2="46" y2="31" stroke="rgba(186,230,253,0.55)" stroke-width="0.75"/>
-                    <line x1="17" y1="18" x2="55" y2="26" stroke="rgba(240,223,179,0.5)" stroke-width="0.75"/>
-                    <!-- Sunlit Specular Edge facing Right -->
-                    <line x1="52" y1="18" x2="58" y2="34" stroke="#FEF3C7" stroke-width="1.3" opacity="0.85"/>
+                    <line x1="8" y1="8" x2="18" y2="16" stroke="#C8AA6E" stroke-width="1.3"/>
+                    <polygon points="12,7 46,14 52,28 18,21"
+                             fill="url(#solarPanelSun)" stroke="url(#hexGold)" stroke-width="1.1"/>
+                    <line x1="24" y1="9" x2="29" y2="23" stroke="rgba(186,230,253,0.52)" stroke-width="0.7"/>
+                    <line x1="35" y1="11" x2="40" y2="25" stroke="rgba(186,230,253,0.52)" stroke-width="0.7"/>
+                    <line x1="46" y1="14" x2="52" y2="28" stroke="#FEF3C7" stroke-width="1.2" opacity="0.85"/>
 
-                    <!-- Central Hextech Satellite Bus (Octagonal Core + Sunlit Right Rim) -->
-                    <polygon points="-9,-14 9,-14 14,-8 14,8 9,14 -9,14 -14,8 -14,-8"
-                             fill="#0B1324" stroke="url(#hexGold)" stroke-width="1.5"/>
-                    <line x1="9" y1="-14" x2="14" y2="-8" stroke="#FEF3C7" stroke-width="1.4" opacity="0.85"/>
-                    <line x1="14" y1="-8" x2="14" y2="8" stroke="#FEF3C7" stroke-width="1.4" opacity="0.8"/>
-                    <polygon points="-5.5,-8.5 5.5,-8.5 8.5,-5 8.5,5 5.5,8.5 -5.5,8.5 -8.5,5 -8.5,-5"
-                             fill="rgba(56,189,248,0.14)" stroke="#38BDF8" stroke-width="0.9"/>
-                    <circle cx="0" cy="0" r="2.8" fill="#5EC132" class="anim-pulse"/>
+                    <!-- Secondary Rear Array Wing for Depth -->
+                    <polygon points="10,-12 36,-22 41,-11 15,-2"
+                             fill="rgba(30,58,95,0.62)" stroke="rgba(200,170,110,0.68)" stroke-width="0.9"/>
 
-                    <!-- Earth-Pointing Telemetry Dish (Left-Down toward Earth Limb) -->
-                    <path d="M -17 4 Q -22 10 -14 14" fill="none" stroke="#C8AA6E" stroke-width="1.15"/>
-                    <line x1="-13" y1="7" x2="-18" y2="9" stroke="#C8AA6E" stroke-width="1"/>
-                  </g>
-                </g>
+                    <!-- Central Octagonal Bus -->
+                    <polygon points="-8,-13 8,-13 12,-7 12,7 8,13 -8,13 -12,7 -12,-7"
+                             fill="#0B1324" stroke="url(#hexGold)" stroke-width="1.4"/>
+                    <line x1="8" y1="-13" x2="12" y2="-7" stroke="#FEF3C7" stroke-width="1.2" opacity="0.85"/>
+                    <line x1="12" y1="-7" x2="12" y2="7" stroke="#FEF3C7" stroke-width="1.2" opacity="0.78"/>
+                    <polygon points="-4.5,-7.5 4.5,-7.5 7,-4.5 7,4.5 4.5,7.5 -4.5,7.5 -7,4.5 -7,-4.5"
+                             fill="rgba(56,189,248,0.14)" stroke="#38BDF8" stroke-width="0.85"/>
+                    <circle cx="0" cy="0" r="2.3" fill="#5EC132" class="anim-pulse"/>
 
-                <text x="170" y="22" text-anchor="middle" fill="#F0DFB3" font-size="8.6" font-weight="700" letter-spacing="1.8">ORBITAL &middot; SATELLITE MAINTENANCE</text>
-
-                <!-- Clean Minimal Hairline Separators (No V-lines, No Green Center Dot) -->
-                <line x1="18" y1="150" x2="322" y2="150" stroke="rgba(200,170,110,0.22)" stroke-width="0.9"/>
-                <line x1="170" y1="160" x2="170" y2="274" stroke="rgba(200,170,110,0.2)" stroke-width="0.9"/>
-
-                <!-- ====================================================
-                     BOTTOM-LEFT: AVIONICS (Wind-Tunnel Airflow Dynamics)
-                     ==================================================== -->
-                <g>
-                  <g fill="none" stroke="url(#airflowGrad)" stroke-width="1.15">
-                    <path d="M 16 174 C 46 174, 62 158, 88 162 C 114 166, 130 176, 154 178" class="anim-flow"/>
-                    <path d="M 16 188 C 44 188, 60 172, 86 176 C 112 180, 130 188, 154 190" class="anim-flow" opacity="0.9"/>
-                    <path d="M 16 206 C 44 206, 58 218, 88 214 C 116 210, 132 202, 154 202" class="anim-flow" opacity="0.85"/>
-                    <path d="M 16 222 C 46 222, 64 232, 92 228 C 118 224, 134 216, 154 216" class="anim-flow" opacity="0.65"/>
-                  </g>
-
-                  <path d="M 52 196 C 52 184, 74 178, 102 187 C 118 192, 128 195, 136 197 C 126 200, 114 203, 98 203 C 72 204, 52 202, 52 196 Z"
-                        fill="rgba(15,26,46,0.92)" stroke="#7AA7FF" stroke-width="1.5"/>
-                  <line x1="56" y1="196" x2="130" y2="197" stroke="rgba(200,170,110,0.55)" stroke-width="0.9" stroke-dasharray="2 3"/>
-                  <circle cx="72" cy="191" r="2.2" fill="#5EC132"/>
-                  <circle cx="96" cy="193" r="2" fill="#C8AA6E"/>
-                  <circle cx="116" cy="196" r="1.8" fill="#7AA7FF"/>
-
-                  <text x="86" y="256" text-anchor="middle" fill="#93C5FD" font-size="8.6" font-weight="700" letter-spacing="1.6">AVIONICS</text>
-                  <text x="86" y="270" text-anchor="middle" fill="#94A3B8" font-size="7.2" font-weight="600" letter-spacing="0.8">FLOW DYNAMICS</text>
-                </g>
-
-                <!-- ====================================================
-                     BOTTOM-RIGHT: NANITES (Hexagonal Micro-Robotic Swarm)
-                     ==================================================== -->
-                <g>
-                  <g stroke="rgba(200,170,110,0.48)" stroke-width="1" stroke-dasharray="2 3">
-                    <line x1="252" y1="196" x2="218" y2="180"/>
-                    <line x1="252" y1="196" x2="288" y2="180"/>
-                    <line x1="252" y1="196" x2="252" y2="230"/>
-                    <line x1="218" y1="180" x2="252" y2="230" opacity="0.5"/>
-                    <line x1="288" y1="180" x2="252" y2="230" opacity="0.5"/>
-                  </g>
-
-                  <g class="anim-nanite-a">
-                    <g stroke="#C8AA6E" stroke-width="1.1" opacity="0.85">
-                      <line x1="252" y1="178" x2="252" y2="171"/>
-                      <line x1="268" y1="187" x2="274" y2="183"/>
-                      <line x1="268" y1="205" x2="274" y2="209"/>
-                      <line x1="252" y1="214" x2="252" y2="221"/>
-                      <line x1="236" y1="205" x2="230" y2="209"/>
-                      <line x1="236" y1="187" x2="230" y2="183"/>
+                    <!-- Delicate Paired Orbital Service Units (Graceful Translucent Bell Silhouettes) -->
+                    <g class="anim-nanite-a">
+                      <path d="M 52 -16 C 52 -23, 62 -23, 62 -16 C 60 -14, 54 -14, 52 -16 Z"
+                            fill="rgba(94,193,50,0.22)" stroke="#86EFAC" stroke-width="1"/>
+                      <path d="M 54 -14 Q 53 -9 55 -6 M 57 -14 Q 57 -8 57 -5 M 60 -14 Q 61 -9 59 -6"
+                            fill="none" stroke="rgba(134,239,172,0.58)" stroke-width="0.7"/>
                     </g>
-                    <polygon points="252,179 267,187.5 267,204.5 252,213 237,204.5 237,187.5"
-                             fill="#0B1324" stroke="url(#hexGold)" stroke-width="1.6"/>
-                    <polygon points="252,185 261,190.5 261,201.5 252,207 243,201.5 243,190.5"
-                             fill="rgba(94,193,50,0.16)" stroke="#5EC132" stroke-width="1"/>
-                    <circle cx="252" cy="196" r="3" fill="#5EC132" class="anim-pulse"/>
+                    <g class="anim-nanite-b">
+                      <path d="M -52 12 C -52 6, -43 6, -43 12 C -45 14, -50 14, -52 12 Z"
+                            fill="rgba(125,211,252,0.2)" stroke="#7DD3FC" stroke-width="1"/>
+                      <path d="M -50 14 Q -51 18 -49 21 M -47.5 14 Q -47.5 19 -47.5 22 M -45 14 Q -44 18 -46 21"
+                            fill="none" stroke="rgba(125,211,252,0.55)" stroke-width="0.7"/>
+                    </g>
                   </g>
 
-                  <g class="anim-nanite-b">
-                    <polygon points="218,171 226,175.5 226,184.5 218,189 210,184.5 210,175.5"
-                             fill="#0B1324" stroke="#5EC132" stroke-width="1.2"/>
-                    <circle cx="218" cy="180" r="1.8" fill="#86EFAC"/>
+                  <!-- ====================================================
+                       MID-LEFT: AVIONICS (Toroidal Ring + Stealth Wing Profile)
+                       ==================================================== -->
+                  <g class="anim-aero">
+                    <!-- Laminar Airflow Threads -->
+                    <g fill="none" stroke="url(#airflowGrad)" stroke-width="1">
+                      <path d="M 14 166 C 46 164, 68 152, 98 156 C 124 160, 144 168, 166 170" class="anim-flow"/>
+                      <path d="M 14 198 C 46 198, 70 208, 102 204 C 128 200, 146 194, 166 194" class="anim-flow" opacity="0.82"/>
+                    </g>
 
-                    <polygon points="288,171 296,175.5 296,184.5 288,189 280,184.5 280,175.5"
-                             fill="#0B1324" stroke="#C8AA6E" stroke-width="1.2"/>
-                    <circle cx="288" cy="180" r="1.8" fill="#F0DFB3"/>
+                    <!-- Perspective Toroidal Ring Craft -->
+                    <ellipse cx="76" cy="182" rx="44" ry="13" fill="rgba(11,20,38,0.88)" stroke="#7AA7FF" stroke-width="1.35"/>
+                    <ellipse cx="76" cy="182" rx="25" ry="6.5" fill="rgba(4,8,18,0.92)" stroke="url(#hexGold)" stroke-width="1"/>
+                    <ellipse cx="76" cy="182" rx="34" ry="9.5" fill="none" stroke="rgba(94,193,50,0.45)" stroke-width="0.8" stroke-dasharray="4 5" class="anim-flow"/>
 
-                    <polygon points="252,221 260,225.5 260,234.5 252,239 244,234.5 244,225.5"
-                             fill="#0B1324" stroke="#7AA7FF" stroke-width="1.2"/>
-                    <circle cx="252" cy="230" r="1.8" fill="#BFDBFE"/>
+                    <!-- Integrated Stealth Airfoil Section on Leading Edge -->
+                    <path d="M 96 182 C 96 175, 114 171, 134 177 C 146 180, 154 182, 160 183 C 152 185, 142 187, 128 187 C 110 188, 96 186, 96 182 Z"
+                          fill="rgba(15,26,46,0.94)" stroke="#7AA7FF" stroke-width="1.35"/>
+                    <circle cx="112" cy="179" r="1.8" fill="#5EC132"/>
+                    <circle cx="128" cy="181" r="1.6" fill="#C8AA6E"/>
+                    <circle cx="144" cy="182.5" r="1.5" fill="#7AA7FF"/>
                   </g>
 
-                  <text x="254" y="256" text-anchor="middle" fill="#C8AA6E" font-size="8.6" font-weight="700" letter-spacing="1.6">NANITES</text>
-                  <text x="254" y="270" text-anchor="middle" fill="#94A3B8" font-size="7.2" font-weight="600" letter-spacing="0.8">SWARM ASSEMBLY</text>
+                  <!-- ====================================================
+                       MID-RIGHT: NANITES (3-Tier Clustered Hexagonal Swarm)
+                       ==================================================== -->
+                  <g>
+                    <!-- Subtle Wireless Resonance Arcs Between Clusters -->
+                    <circle cx="246" cy="196" r="24" fill="none" stroke="rgba(94,193,50,0.18)" stroke-width="0.8" stroke-dasharray="2 4"/>
+                    <circle cx="288" cy="176" r="18" fill="none" stroke="rgba(200,170,110,0.18)" stroke-width="0.8" stroke-dasharray="2 4"/>
+                    <circle cx="286" cy="222" r="18" fill="none" stroke="rgba(122,167,255,0.18)" stroke-width="0.8" stroke-dasharray="2 4"/>
+
+                    <!-- Cluster 1 (Center-Left Primary Hex Node) -->
+                    <g class="anim-nanite-a">
+                      <polygon points="246,184 256,190 256,202 246,208 236,202 236,190"
+                               fill="#0B1324" stroke="url(#hexGold)" stroke-width="1.4"/>
+                      <polygon points="246,189 252,192.5 252,199.5 246,203 240,199.5 240,192.5"
+                               fill="rgba(94,193,50,0.18)" stroke="#5EC132" stroke-width="0.9"/>
+                      <circle cx="246" cy="196" r="2.2" fill="#5EC132" class="anim-pulse"/>
+                    </g>
+
+                    <!-- Cluster 2 (Upper-Right Hex Node) -->
+                    <g class="anim-nanite-b">
+                      <line x1="256" y1="191" x2="279" y2="180" stroke="rgba(200,170,110,0.45)" stroke-width="0.9" stroke-dasharray="2 3"/>
+                      <polygon points="288,167 296,171.5 296,180.5 288,185 280,180.5 280,171.5"
+                               fill="#0B1324" stroke="#C8AA6E" stroke-width="1.2"/>
+                      <circle cx="288" cy="176" r="2" fill="#F0DFB3"/>
+                    </g>
+
+                    <!-- Cluster 3 (Lower-Right Hex Node) -->
+                    <g class="anim-nanite-a">
+                      <line x1="256" y1="201" x2="278" y2="218" stroke="rgba(122,167,255,0.45)" stroke-width="0.9" stroke-dasharray="2 3"/>
+                      <line x1="288" y1="185" x2="286" y2="213" stroke="rgba(94,193,50,0.38)" stroke-width="0.85" stroke-dasharray="2 3"/>
+                      <polygon points="286,213 294,217.5 294,226.5 286,231 278,226.5 278,217.5"
+                               fill="#0B1324" stroke="#7AA7FF" stroke-width="1.2"/>
+                      <circle cx="286" cy="222" r="2" fill="#BFDBFE"/>
+                    </g>
+                  </g>
+
+                  <!-- Minimal Domain Labels (No Internal Details Exposed) -->
+                  <text x="170" y="21" text-anchor="middle" fill="#F0DFB3" font-size="8.4" font-weight="700" letter-spacing="1.8">ORBITAL &middot; SATELLITE MAINTENANCE</text>
+                  <text x="86" y="236" text-anchor="middle" fill="#93C5FD" font-size="8.2" font-weight="700" letter-spacing="1.6">AVIONICS</text>
+                  <text x="266" y="246" text-anchor="middle" fill="#C8AA6E" font-size="8.2" font-weight="700" letter-spacing="1.6">NANITES</text>
                 </g>
               </svg>
             </div>
