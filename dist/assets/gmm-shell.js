@@ -217,6 +217,14 @@
     const loadedBuild = getLoadedPageBuild();
     localStorage.setItem(STORAGE_VERSIONS_KEY, JSON.stringify(liveData));
 
+    // Skip stale-cache reload when intentionally browsing a preview or archived version path
+    const decodedPath = decodeURIComponent(window.location.pathname || '/');
+    const isVersionRoute = decodedPath.startsWith('/versions/') ||
+      (Array.isArray(liveData.versions) && liveData.versions.some((v) => v.folder && decodedPath.includes('/' + v.folder)));
+    if (isVersionRoute) {
+      return false;
+    }
+
     // If the currently rendered page is older than hosting's live version, self-update cache & reload once!
     if (loadedBuild && loadedBuild !== liveBuild) {
       const alreadyReloaded = sessionStorage.getItem(SESSION_RELOAD_KEY);
@@ -620,17 +628,36 @@
       zList.innerHTML = '<p style="font-size:0.78rem;color:#94a3b8;">No archived builds found.</p>';
       return;
     }
+    const decodedPath = decodeURIComponent(window.location.pathname || '/');
+    const matchedVersion = data.versions.find(
+      (v) => v.folder && decodedPath.includes('/' + v.folder)
+    );
+    const activeFolder = matchedVersion
+      ? matchedVersion.folder
+      : (data.latest || (data.versions[0] && data.versions[0].folder));
+
     zList.innerHTML = data.versions
-      .map(
-        (v, idx) => `
-        <a class="z-version-row ${idx === 0 ? 'current' : ''}" href="${idx === 0 ? '/' : v.url}">
+      .map((v) => {
+        const isCurrent = v.folder === activeFolder;
+        const isDeployed = v.status === 'deployed' || (!v.status && v.folder === data.latest);
+        const isNotDeployed = v.status === 'not_deployed';
+        const isLegacy = v.status === 'legacy' || (!isDeployed && !isNotDeployed);
+        const stateTag = isNotDeployed
+          ? ' <span class="z-v-state pending">(not deployed)</span>'
+          : (isLegacy ? ' <span class="z-v-state legacy">(legacy)</span>' : '');
+        const href = isDeployed ? '/' : v.url;
+        const rightTag = isCurrent
+          ? '<span class="z-v-tag">CURRENT</span>'
+          : '<span class="z-v-tag muted">OPEN \u2192</span>';
+        return `
+        <a class="z-version-row ${isCurrent ? 'current' : ''}" href="${href}">
           <div>
-            <span class="z-v-title">${v.folder}</span>
+            <span class="z-v-title">${v.folder}${stateTag}</span>
             <span class="z-v-sub">${v.summary || ''}</span>
           </div>
-          <span class="z-v-tag">${idx === 0 ? 'ACTIVE' : 'OPEN \u2192'}</span>
-        </a>`
-      )
+          ${rightTag}
+        </a>`;
+      })
       .join('');
   }
 

@@ -1,14 +1,24 @@
 {
   "latest": "1213 V26 Flux",
   "max_retained": 10,
-  "updated_utc": "2026-12-14T04:50:00Z",
+  "updated_utc": "2026-12-14T14:40:00Z",
   "versions": [
+    {
+      "folder": "1214 V27 Minimal",
+      "version": "V27",
+      "codename": "Minimal",
+      "date": "2026-12-14",
+      "status": "not_deployed",
+      "url": "/1214%20V27%20Minimal/",
+      "summary": "Low-copy homepage candidate (~38% leaner text), active orbital maintenance tendril kinematics, seamless continuous IVcademy data channels, and dynamic Build Index switcher."
+    },
     {
       "folder": "1213 V26 Flux",
       "version": "V26",
       "codename": "Flux",
       "date": "2026-12-13",
-      "url": "/versions/1213%20V26%20Flux/",
+      "status": "deployed",
+      "url": "/1213%20V26%20Flux/",
       "summary": "Replaced all 7 remaining homepage marquee text badges with crisp Drive-CDN corporate logos (Aort Medical, OnAir Media, Dicle Elektrik, MedSciDiscovery, SAREM, MTT Engineering, Eliksiva); engineered real-time Electrostatic Negative-Charge Label Repulsion Solver with body-obstacle avoidance, off-screen culling, and leader tethers on YAZEM AI4LL Orbital Space Explorer (0 overlaps verified desktop & mobile); reorganized /demo/ sidebar taxonomy into ESA (APE Pipeline, RSNA MR4I) and IVcademy · Academy & Publishing (YAZEM AI4LL, MedSciDiscovery OJS, Live Voice Support)."
     },
     {
@@ -16,6 +26,7 @@
       "version": "V25",
       "codename": "Triad",
       "date": "2026-12-13",
+      "status": "legacy",
       "url": "/versions/1213%20V25%20Triad/",
       "summary": "De-cluttered Rule-of-3 landing architecture (About -> What We Do -> Contact): dynamic GMM-palette SVG illustrations for (1) SEA (E,S/EIV) with MR4I demo + NATO/KOSGEB/TUBITAK top-3 programs, (2) IVcademy (YAZEM AI4LL, APE/OJS, Voice AI, Rust Security), (3) Edge Harsh-Env Simulations with NDA release countdown (21.01.2027 03:44:17,005946 UTC+3), plus slow infinite CV/SGK reference logo marquee hosted on Drive CDN."
     },
@@ -24,6 +35,7 @@
       "version": "V24",
       "codename": "Aurora",
       "date": "2026-12-13",
+      "status": "legacy",
       "url": "/versions/1213%20V24%20Aurora/",
       "summary": "Launched the flagship MR4I Expert x SUBU BMM 517 RSNA Knee MRI Jubilee standalone page (/poweredby/subu/) featuring 4 interactive workspaces: Clinical Imaging Center (in-browser DICOM parser, W/L windowing, 2x anatomical focus lens, live ConvNeXt Grad-CAM, fixed 12-gon spoke diagram, K1-K4 HITL triage, single-page white A4 PDF report), V62.0 33-CV x 5-Hub Closed-Loop interactive ring (0.7337 Gold-AUC, Feraset rescue for Swin-T +0.0311 & ROI +0.0198, MCL +0.1157), 6-language Negation-Guarded Report Agent, and BMM 517 Academic Proof Vault; upgraded /demo/#rsna and SW offline cache."
     },
@@ -32,6 +44,7 @@
       "version": "V23",
       "codename": "Helios",
       "date": "2026-12-10",
+      "status": "legacy",
       "url": "/versions/1209%20V23%20Helios/",
       "summary": "Living Synthetic Halo-Star (★ 0): Heroes-inspired breathing corona rim, Expanse Lorentz-warped spacetime ripples, luminous synthetic AI geodesic lattice with winking micro-sparks (replacing dark center disk) across both live Space Explorer & 2-page A4 brochure."
     },
@@ -40,6 +53,7 @@
       "version": "V22",
       "codename": "Kepler",
       "date": "2026-12-10",
+      "status": "legacy",
       "url": "/versions/1209%20V22%20Kepler/",
       "summary": "Keplerian orbital mechanics (T^2~a^3 + areal velocity), planetary atmospheres, multi-shell moon orbits, directional propellant wake trails, moon hover & sequential labels, SVG flag-only language trigger, reliable new-tab translation, and humble dynamic AI-Operated (HITL FDE) footer badge."
     },
@@ -48,6 +62,7 @@
       "mmdd": "1209",
       "version": "V21",
       "codename": "Nova",
+      "status": "legacy",
       "url": "/versions/1209%20V21%20Nova/",
       "summary": "Added full-curriculum live translation mirror (#gt-curriculum-mirror) so all 81 sub-directory lessons (1.1-9.9), Instructor Talking Cues, Myths vs Truths, Center Spotlight, Canvas planet labels, /demo/, and assist.html translate 100% cleanly; upgraded Service Worker and shell to compare hosting versions.json on first open for automatic stale-cache self-updating; converted Offline Mode into Online-First + Pinned Offline Backup mode.",
       "updated": "2026-12-09"
@@ -57,6 +72,7 @@
       "mmdd": "1209",
       "version": "V20",
       "codename": "Horizon",
+      "status": "legacy",
       "url": "/versions/1209%20V20%20Horizon/",
       "summary": "Added default 3-column live interactive AI4LL poster showcase on /poweredby/yazem/ (Program Title + Area 1 Instructor FDE bio & portrait + Area 2 vertical animated 0-9 numbered progress rail syncing smoothly with center space orbital spotlight + Area 3 Right Schedule & Contact column). Mouse interaction smoothly collapses Contact to a top-right shortcut drawer and Instructor into a bottom-left circular profile avatar popover.",
       "updated": "2026-12-09"
@@ -66,6 +82,7 @@
       "mmdd": "1209",
       "version": "V19",
       "codename": "Pulsar",
+      "status": "legacy",
       "url": "/versions/1209%20V19%20Pulsar/",
       "summary": "Fixed macOS Finder column vertical scroll reset via incremental DOM updates (preserving exact scroll offsets in Planets and Lessons columns on every click), added sleek dark custom scrollbars, and normalized all remaining visible module labels across curriculum, Demos Hub, and WCAG AAA Live Assist to clean 0, 1-9, and 1.1-9.9 numbering.",
       "updated": "2026-12-09"
@@ -75,6 +92,7 @@
       "mmdd": "1209",
       "version": "V18",
       "codename": "Kepler",
+      "status": "legacy",
       "url": "/versions/1209%20V18%20Kepler/",
       "summary": "Upgraded GMM Engineering x SUBU YAZEM AI4LL to 12pt (16px) Golden-Ratio typography, unbroken live orbital space shifting left while macOS Finder horizontal columns (0 -> 1..9 -> 1.1..9.9 -> talking keywords, Myths vs Truths & discreet footnotes) open on the right, and fixed full-page translation reload preserving active column state.",
       "updated": "2026-12-09"
@@ -84,10 +102,11 @@
       "mmdd": "1209",
       "version": "V17",
       "codename": "Helios",
+      "status": "legacy",
       "url": "/versions/1209%20V17%20Helios/",
       "summary": "Re-architected AI4LL into a classroom presentation system (GMM Engineering x SUBU YAZEM brand order first): data-driven orbital geometry (planet size=lecture weight, ellipticity=domain breadth, azimuth tilt=track phase), close-up sliding Star & Planet hierarchies, Orange/Red Myths vs Blue Truths spectrum, and bottom-right WCAG AAA Live Accessibility QR synced via Cloudflare Worker SSE (/api/yazem-live).",
       "updated": "2026-12-09"
     }
   ],
-  "updated": "2026-12-13"
+  "updated": "2026-12-14"
 }

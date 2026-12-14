@@ -862,10 +862,22 @@ body.theme-cosmic .lang-opt.active .lang-tag { color: #86EFAC; }
   transition: all 0.18s;
 }
 .z-version-row:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(73, 111, 190, 0.6); }
-.z-version-row.current { border-color: rgba(94, 193, 50, 0.5); }
+.z-version-row.current {
+  border-color: rgba(94, 193, 50, 0.82);
+  background: rgba(94, 193, 50, 0.13);
+  box-shadow: 0 0 0 1px rgba(94, 193, 50, 0.25) inset;
+}
+.z-version-row.current:hover {
+  border-color: rgba(94, 193, 50, 0.95);
+  background: rgba(94, 193, 50, 0.18);
+}
 .z-v-title { display: block; font-size: 0.83rem; font-weight: 700; color: #FFFFFF; }
+.z-v-state { font-weight: 600; font-size: 0.74rem; margin-left: 0.32rem; }
+.z-v-state.pending { color: #FCD34D; }
+.z-v-state.legacy { color: #94A3B8; }
 .z-v-sub { display: block; font-size: 0.71rem; color: #94A3B8; margin-top: 0.22rem; line-height: 1.48; }
 .z-v-tag { font-size: 0.67rem; font-weight: 700; color: var(--gmm-green); white-space: nowrap; }
+.z-v-tag.muted { color: #94A3B8; }
 
 /* ==========================================================================
    RESPONSIVE
