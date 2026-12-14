@@ -704,69 +704,106 @@
               </svg>
             </div>
 
-            <div class="track-visual" aria-label="ESA — Enterprise Engineering Architecture">
-              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ESA: Enterprise Engineering Architecture with synchronized engineering gears and architectural blueprint">
+            <div class="track-visual" style="background: radial-gradient(circle at 50% 38%, #162542 0%, #08101F 60%, #040710 100%);" aria-label="ESA — Enterprise Services for Engineering System Architect">
+              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ESA precision engineering chronometer, interlocking synchronized gears, quantum phase lattice, and Enterprise Services for Engineering System Architect">
                 <defs>
+                  <linearGradient id="esaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F0DFB3"/>
+                    <stop offset="50%" stop-color="#C8AA6E"/>
+                    <stop offset="100%" stop-color="#7A6235"/>
+                  </linearGradient>
                   <linearGradient id="esaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#5EC132"/>
-                    <stop offset="100%" stop-color="#7AA7FF"/>
+                    <stop offset="55%" stop-color="#38BDF8"/>
+                    <stop offset="100%" stop-color="#C8AA6E"/>
                   </linearGradient>
-                  <radialGradient id="esaAura" cx="50%" cy="40%" r="56%">
-                    <stop offset="0%" stop-color="#496FBE" stop-opacity="0.28"/>
-                    <stop offset="60%" stop-color="#5EC132" stop-opacity="0.08"/>
-                    <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
+                  <radialGradient id="esaCoreGlow" cx="50%" cy="40%" r="48%">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+                    <stop offset="45%" stop-color="#5EC132" stop-opacity="0.12"/>
+                    <stop offset="100%" stop-color="#040710" stop-opacity="0"/>
                   </radialGradient>
+                  <linearGradient id="esaMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#142038"/>
+                    <stop offset="100%" stop-color="#070C17"/>
+                  </linearGradient>
                 </defs>
-                <rect width="340" height="290" fill="url(#esaAura)"/>
 
-                <!-- Architectural Blueprint Crosshairs & Structural Framing -->
-                <g stroke="rgba(148,163,184,0.14)" stroke-width="0.9" fill="none">
-                  <line x1="24" y1="98" x2="316" y2="98" stroke-dasharray="3 5"/>
-                  <line x1="170" y1="20" x2="170" y2="162" stroke-dasharray="3 5"/>
-                  <path d="M 28 36 L 28 24 L 40 24"/>
-                  <path d="M 312 36 L 312 24 L 300 24"/>
-                  <path d="M 28 254 L 28 266 L 40 266"/>
-                  <path d="M 312 254 L 312 266 L 300 266"/>
+                <rect width="340" height="290" fill="url(#esaCoreGlow)"/>
+
+                <!-- Perspective Architectural Grid & Calibration Brackets -->
+                <g stroke="rgba(200,170,110,0.12)" stroke-width="0.7" fill="none">
+                  <ellipse cx="170" cy="112" rx="142" ry="74" stroke-dasharray="2 6"/>
+                  <ellipse cx="170" cy="112" rx="112" ry="56" stroke="rgba(122,167,255,0.16)"/>
+                  <line x1="16" y1="112" x2="324" y2="112" stroke-dasharray="3 5"/>
+                  <line x1="170" y1="14" x2="170" y2="184" stroke-dasharray="3 5"/>
+                  <path d="M 18 32 L 18 18 L 32 18" stroke="rgba(200,170,110,0.38)" stroke-width="1"/>
+                  <path d="M 322 32 L 322 18 L 308 18" stroke="rgba(200,170,110,0.38)" stroke-width="1"/>
+                  <path d="M 18 258 L 18 272 L 32 272" stroke="rgba(200,170,110,0.38)" stroke-width="1"/>
+                  <path d="M 322 258 L 322 272 L 308 272" stroke="rgba(200,170,110,0.38)" stroke-width="1"/>
                 </g>
 
-                <!-- Synchronized Meshing Engineering Gears (Engineering + System Synchrony) -->
-                <g opacity="0.38" fill="none">
-                  <g transform="translate(76,98)">
+                <!-- 3 Interlocking Precision Engineering Gears -->
+                <g fill="none">
+                  <g transform="translate(86,108)">
                     <g class="anim-gear-cw">
-                      <circle r="46" stroke="#5EC132" stroke-width="1.8" stroke-dasharray="7 5"/>
-                      <circle r="34" stroke="#5EC132" stroke-width="1.1"/>
-                      <circle r="11" stroke="#86EFAC" stroke-width="1.4"/>
-                      <line x1="-34" y1="0" x2="34" y2="0" stroke="#5EC132" stroke-width="0.9"/>
-                      <line x1="0" y1="-34" x2="0" y2="34" stroke="#5EC132" stroke-width="0.9"/>
+                      <circle r="49" stroke="#5EC132" stroke-width="3.2" stroke-dasharray="4.5 4.5" opacity="0.52"/>
+                      <circle r="44" stroke="url(#esaGold)" stroke-width="1.2" opacity="0.65"/>
+                      <circle r="31" stroke="#5EC132" stroke-width="1" opacity="0.55"/>
+                      <circle r="11" fill="rgba(7,12,23,0.9)" stroke="url(#esaGold)" stroke-width="1.3"/>
+                      <line x1="-44" y1="0" x2="-11" y2="0" stroke="url(#esaGold)" stroke-width="1" opacity="0.65"/>
+                      <line x1="11" y1="0" x2="44" y2="0" stroke="url(#esaGold)" stroke-width="1" opacity="0.65"/>
+                      <line x1="0" y1="-44" x2="0" y2="-11" stroke="url(#esaGold)" stroke-width="1" opacity="0.65"/>
+                      <line x1="0" y1="11" x2="0" y2="44" stroke="url(#esaGold)" stroke-width="1" opacity="0.65"/>
+                      <circle r="3" fill="#5EC132"/>
                     </g>
                   </g>
-                  <g transform="translate(264,98)">
+
+                  <g transform="translate(254,108)">
                     <g class="anim-gear-ccw">
-                      <circle r="40" stroke="#7AA7FF" stroke-width="1.8" stroke-dasharray="7 5"/>
-                      <circle r="28" stroke="#7AA7FF" stroke-width="1.1"/>
-                      <circle r="9" stroke="#BFDBFE" stroke-width="1.4"/>
-                      <line x1="-28" y1="0" x2="28" y2="0" stroke="#7AA7FF" stroke-width="0.9"/>
-                      <line x1="0" y1="-28" x2="0" y2="28" stroke="#7AA7FF" stroke-width="0.9"/>
+                      <circle r="44" stroke="#7AA7FF" stroke-width="3" stroke-dasharray="4.2 4.2" opacity="0.52"/>
+                      <circle r="39" stroke="url(#esaGold)" stroke-width="1.2" opacity="0.65"/>
+                      <circle r="26" stroke="#7AA7FF" stroke-width="1" opacity="0.55"/>
+                      <circle r="10" fill="rgba(7,12,23,0.9)" stroke="url(#esaGold)" stroke-width="1.3"/>
+                      <line x1="-39" y1="0" x2="-10" y2="0" stroke="url(#esaGold)" stroke-width="1" opacity="0.65"/>
+                      <line x1="10" y1="0" x2="39" y2="0" stroke="url(#esaGold)" stroke-width="1" opacity="0.65"/>
+                      <line x1="0" y1="-39" x2="0" y2="-10" stroke="url(#esaGold)" stroke-width="1" opacity="0.65"/>
+                      <line x1="0" y1="10" x2="0" y2="39" stroke="url(#esaGold)" stroke-width="1" opacity="0.65"/>
+                      <circle r="2.8" fill="#7AA7FF"/>
+                    </g>
+                  </g>
+
+                  <g transform="translate(170,56)">
+                    <g class="anim-gear-ccw">
+                      <circle r="28" stroke="url(#esaGold)" stroke-width="2.2" stroke-dasharray="3 4" opacity="0.48"/>
+                      <circle r="22" stroke="#38BDF8" stroke-width="0.9" opacity="0.5"/>
                     </g>
                   </g>
                 </g>
 
-                <!-- Solid-State / Quantum Phase Wave -->
-                <path class="anim-quantum" d="M 24 152 Q 92 124 170 152 T 316 152" fill="none" stroke="url(#esaGrad)" stroke-width="1.4" opacity="0.55"/>
+                <!-- Dual Quantum / Solid-State Harmonic Phase Waves -->
+                <path class="anim-quantum" d="M 16 158 Q 92 126 170 158 T 324 158" fill="none" stroke="url(#esaGrad)" stroke-width="1.35" opacity="0.68"/>
+                <path class="anim-quantum" d="M 16 164 Q 92 184 170 164 T 324 164" fill="none" stroke="rgba(200,170,110,0.4)" stroke-width="0.95"/>
 
-                <!-- Central Architect Emblem: ESA -->
+                <!-- Sculpted Octagonal Hextech-Engineering Medallion: ESA -->
                 <g>
-                  <rect x="88" y="56" width="164" height="84" rx="16" fill="rgba(11,17,32,0.92)" stroke="url(#esaGrad)" stroke-width="2.2"/>
-                  <text x="170" y="112" text-anchor="middle" fill="#FFFFFF" font-size="44" font-weight="800" letter-spacing="8">ESA</text>
+                  <polygon points="112,68 228,68 244,84 244,132 228,148 112,148 96,132 96,84"
+                           fill="url(#esaMetal)" stroke="url(#esaGold)" stroke-width="2"/>
+                  <polygon points="116,74 224,74 237,87 237,129 224,142 116,142 103,129 103,87"
+                           fill="rgba(8,14,28,0.86)" stroke="url(#esaGrad)" stroke-width="1.1" opacity="0.88"/>
+                  <line x1="116" y1="70" x2="224" y2="70" stroke="#FEF3C7" stroke-width="1.1" opacity="0.65"/>
+                  <circle cx="107" cy="108" r="2.2" fill="#5EC132" class="anim-pulse"/>
+                  <circle cx="233" cy="108" r="2.2" fill="#7AA7FF" class="anim-pulse"/>
+                  <text x="170" y="121" text-anchor="middle" fill="#FFFFFF" font-size="38" font-weight="800" letter-spacing="8">ESA</text>
                 </g>
 
-                <!-- Clean, Direct Line-by-Line Title (No Internal Meta-Code) -->
+                <!-- Clean Architectural Typography Below Medallion -->
                 <g text-anchor="middle">
-                  <line x1="62" y1="168" x2="278" y2="168" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
-                  <text x="170" y="194" fill="#E2E8F0" font-size="11.5" font-weight="700" letter-spacing="2.2">ENTERPRISE SERVICES</text>
-                  <text x="170" y="214" fill="#86EFAC" font-size="10" font-weight="600" letter-spacing="2.4" font-style="italic">for</text>
-                  <text x="170" y="235" fill="#93C5FD" font-size="11.5" font-weight="700" letter-spacing="1.8">ENGINEERING SYSTEM</text>
-                  <text x="170" y="255" fill="#FFFFFF" font-size="12.5" font-weight="800" letter-spacing="3.6">ARCHITECT</text>
+                  <line x1="56" y1="184" x2="284" y2="184" stroke="url(#esaGold)" stroke-width="0.9" opacity="0.45"/>
+                  <polygon points="170,180 174,184 170,188 166,184" fill="#C8AA6E"/>
+                  <text x="170" y="206" fill="#F0DFB3" font-size="11" font-weight="700" letter-spacing="2.4">ENTERPRISE SERVICES</text>
+                  <text x="170" y="224" fill="#86EFAC" font-size="9.5" font-weight="600" letter-spacing="2.2" font-style="italic">for</text>
+                  <text x="170" y="244" fill="#93C5FD" font-size="11" font-weight="700" letter-spacing="1.8">ENGINEERING SYSTEM</text>
+                  <text x="170" y="264" fill="#FFFFFF" font-size="12.5" font-weight="800" letter-spacing="3.8">ARCHITECT</text>
                 </g>
               </svg>
             </div>
@@ -830,50 +867,96 @@
               </svg>
             </div>
 
-            <div class="track-visual" aria-label="IVcademy — Applied AI Education, Scientific Publishing and Cyber Security">
-              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IVcademy connecting Applied AI Education, Scientific Publishing, and Rust Cyber Security">
+            <div class="track-visual" style="background: radial-gradient(circle at 50% 24%, #15263D 0%, #070E1C 62%, #040710 100%);" aria-label="IVcademy — Applied AI Education, Scientific Publishing and Cyber Security">
+              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IVcademy Observatory Console featuring Neural Lattice for AI Education, 3D Scientific Codex for Publishing, and Hexagonal Armor Shield for Rust Cyber Security">
                 <defs>
+                  <linearGradient id="ivGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F0DFB3"/>
+                    <stop offset="50%" stop-color="#C8AA6E"/>
+                    <stop offset="100%" stop-color="#7A6235"/>
+                  </linearGradient>
                   <linearGradient id="ivGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="#5EC132"/>
-                    <stop offset="100%" stop-color="#7AA7FF"/>
+                    <stop offset="55%" stop-color="#38BDF8"/>
+                    <stop offset="100%" stop-color="#C8AA6E"/>
                   </linearGradient>
-                  <radialGradient id="ivAura" cx="50%" cy="32%" r="55%">
-                    <stop offset="0%" stop-color="#5EC132" stop-opacity="0.16"/>
-                    <stop offset="65%" stop-color="#496FBE" stop-opacity="0.08"/>
-                    <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
+                  <radialGradient id="ivHalo" cx="50%" cy="22%" r="52%">
+                    <stop offset="0%" stop-color="#5EC132" stop-opacity="0.22"/>
+                    <stop offset="48%" stop-color="#38BDF8" stop-opacity="0.1"/>
+                    <stop offset="100%" stop-color="#040710" stop-opacity="0"/>
                   </radialGradient>
                 </defs>
-                <rect width="340" height="290" fill="url(#ivAura)"/>
 
-                <!-- Clean Architectural Spine: Wordmark -> Three Sector Pillars -->
-                <g fill="none" stroke-width="1.5">
-                  <path d="M 170 94 L 170 124" stroke="url(#ivGrad)"/>
-                  <path d="M 170 124 L 84 124 L 84 148" stroke="#5EC132" class="anim-flow"/>
-                  <path d="M 170 124 L 256 124 L 256 148" stroke="#7AA7FF" class="anim-flow"/>
-                  <path d="M 170 124 L 170 218" stroke="url(#ivGrad)" opacity="0.6" stroke-dasharray="4 4"/>
+                <rect width="340" height="290" fill="url(#ivHalo)"/>
+
+                <!-- Observatory Astrolabe Arcs & Signal Channels -->
+                <g fill="none">
+                  <circle cx="170" cy="64" r="108" stroke="rgba(200,170,110,0.14)" stroke-width="0.9" stroke-dasharray="2 6"/>
+                  <path d="M 30 96 Q 170 124 310 96" stroke="rgba(200,170,110,0.28)" stroke-width="0.9"/>
+                  <path d="M 170 86 L 76 138" stroke="rgba(94,193,50,0.45)" stroke-width="1" class="anim-flow"/>
+                  <path d="M 170 86 L 264 138" stroke="rgba(122,167,255,0.45)" stroke-width="1" class="anim-flow"/>
+                  <path d="M 170 86 L 170 198" stroke="rgba(200,170,110,0.42)" stroke-width="1" stroke-dasharray="3 4"/>
                 </g>
 
-                <!-- Side-by-Side Legible Wordmark: IVcademy -->
+                <!-- Sculpted Header Emblem: Side-by-Side IVcademy -->
                 <g>
-                  <rect x="64" y="34" width="212" height="60" rx="14" fill="rgba(11,17,32,0.92)" stroke="url(#ivGrad)" stroke-width="2"/>
-                  <text x="170" y="72" text-anchor="middle" font-size="26" font-weight="800" letter-spacing="1.2">
+                  <polygon points="86,26 254,26 268,40 268,72 254,86 86,86 72,72 72,40"
+                           fill="rgba(9,16,30,0.92)" stroke="url(#ivGold)" stroke-width="1.7"/>
+                  <polygon points="90,31 250,31 262,43 262,69 250,81 90,81 78,69 78,43"
+                           fill="none" stroke="url(#ivGrad)" stroke-width="0.85" opacity="0.72"/>
+                  <line x1="92" y1="27.5" x2="248" y2="27.5" stroke="#FEF3C7" stroke-width="1" opacity="0.6"/>
+                  <text x="170" y="65" text-anchor="middle" font-size="25" font-weight="800" letter-spacing="1.4">
                     <tspan fill="#5EC132">IV</tspan><tspan fill="#FFFFFF">cademy</tspan>
                   </text>
                 </g>
 
-                <!-- Sector-First Clear Pillars (Zero Cryptic Internal Codes) -->
+                <!-- LEFT: AI EDUCATION (3D Layered Neural Lattice) -->
                 <g>
-                  <rect x="20" y="148" width="136" height="54" rx="10" fill="rgba(15,23,42,0.92)" stroke="#5EC132" stroke-width="1.5"/>
-                  <text x="88" y="171" text-anchor="middle" fill="#86EFAC" font-size="9.5" font-weight="800" letter-spacing="0.8">AI EDUCATION</text>
-                  <text x="88" y="188" text-anchor="middle" fill="#94A3B8" font-size="8" font-weight="600">End-to-End Delivery</text>
+                  <g stroke="rgba(94,193,50,0.42)" stroke-width="0.9">
+                    <line x1="42" y1="142" x2="76" y2="132"/><line x1="42" y1="142" x2="76" y2="152"/>
+                    <line x1="42" y1="164" x2="76" y2="152"/><line x1="42" y1="164" x2="76" y2="172"/>
+                    <line x1="76" y1="132" x2="110" y2="144"/><line x1="76" y1="152" x2="110" y2="144"/>
+                    <line x1="76" y1="152" x2="110" y2="162"/><line x1="76" y1="172" x2="110" y2="162"/>
+                  </g>
+                  <circle cx="42" cy="142" r="3.4" fill="#0B1324" stroke="#5EC132" stroke-width="1.3"/>
+                  <circle cx="42" cy="164" r="3.4" fill="#0B1324" stroke="#5EC132" stroke-width="1.3"/>
+                  <circle cx="76" cy="132" r="3.6" fill="#0B1324" stroke="url(#ivGold)" stroke-width="1.3"/>
+                  <circle cx="76" cy="152" r="4.4" fill="#0B1324" stroke="#5EC132" stroke-width="1.5"/>
+                  <circle cx="76" cy="152" r="1.9" fill="#86EFAC" class="anim-pulse"/>
+                  <circle cx="76" cy="172" r="3.6" fill="#0B1324" stroke="url(#ivGold)" stroke-width="1.3"/>
+                  <circle cx="110" cy="144" r="3.4" fill="#0B1324" stroke="#38BDF8" stroke-width="1.3"/>
+                  <circle cx="110" cy="162" r="3.4" fill="#0B1324" stroke="#38BDF8" stroke-width="1.3"/>
 
-                  <rect x="184" y="148" width="136" height="54" rx="10" fill="rgba(15,23,42,0.92)" stroke="#7AA7FF" stroke-width="1.5"/>
-                  <text x="252" y="171" text-anchor="middle" fill="#BFDBFE" font-size="9.5" font-weight="800" letter-spacing="0.6">PUBLISHING</text>
-                  <text x="252" y="188" text-anchor="middle" fill="#94A3B8" font-size="8" font-weight="600">Academic &amp; Editorial</text>
+                  <text x="76" y="192" text-anchor="middle" fill="#86EFAC" font-size="8.6" font-weight="800" letter-spacing="1.2">AI EDUCATION</text>
+                  <text x="76" y="204" text-anchor="middle" fill="#94A3B8" font-size="7" font-weight="600">End-to-End Delivery</text>
+                </g>
 
-                  <rect x="52" y="218" width="236" height="44" rx="10" fill="rgba(15,23,42,0.92)" stroke="url(#ivGrad)" stroke-width="1.4"/>
-                  <text x="170" y="238" text-anchor="middle" fill="#F8FAFC" font-size="9.5" font-weight="800" letter-spacing="0.9">CYBER SECURITY &middot; RUST</text>
-                  <text x="170" y="253" text-anchor="middle" fill="#94A3B8" font-size="7.8" font-weight="600">Upcoming Research &amp; Training Track</text>
+                <!-- RIGHT: SCIENTIFIC PUBLISHING (3D Isometric Open Codex) -->
+                <g>
+                  <polygon points="224,142 264,132 304,142 264,152" fill="rgba(56,189,248,0.12)" stroke="#7AA7FF" stroke-width="1"/>
+                  <polygon points="224,152 264,142 304,152 264,162" fill="rgba(11,19,36,0.9)" stroke="url(#ivGold)" stroke-width="1.2"/>
+                  <polygon points="224,162 264,152 304,162 264,172" fill="rgba(73,111,190,0.22)" stroke="#7AA7FF" stroke-width="1.1"/>
+                  <line x1="264" y1="132" x2="264" y2="172" stroke="#F0DFB3" stroke-width="1.1" opacity="0.85"/>
+                  <line x1="238" y1="148" x2="256" y2="144" stroke="#93C5FD" stroke-width="0.9"/>
+                  <line x1="272" y1="144" x2="290" y2="148" stroke="#86EFAC" stroke-width="0.9"/>
+                  <circle cx="264" cy="152" r="2.4" fill="#7AA7FF" class="anim-pulse"/>
+
+                  <text x="264" y="192" text-anchor="middle" fill="#BFDBFE" font-size="8.6" font-weight="800" letter-spacing="1.2">PUBLISHING</text>
+                  <text x="264" y="204" text-anchor="middle" fill="#94A3B8" font-size="7" font-weight="600">Academic &amp; Editorial</text>
+                </g>
+
+                <!-- LOWER CENTER: CYBER SECURITY · RUST (Hexagonal Armor Shield) -->
+                <g>
+                  <path d="M 64 274 Q 170 250 276 274" fill="none" stroke="rgba(200,170,110,0.28)" stroke-width="1"/>
+                  <polygon points="170,198 190,206 186,228 170,240 154,228 150,206"
+                           fill="rgba(9,16,30,0.94)" stroke="url(#ivGold)" stroke-width="1.6"/>
+                  <polygon points="170,204 184,210 181,225 170,234 159,225 156,210"
+                           fill="rgba(94,193,50,0.12)" stroke="#5EC132" stroke-width="1"/>
+                  <circle cx="170" cy="217" r="3" fill="#F0DFB3" class="anim-pulse"/>
+                  <line x1="170" y1="220" x2="170" y2="227" stroke="#F0DFB3" stroke-width="1.4"/>
+
+                  <text x="170" y="256" text-anchor="middle" fill="#F0DFB3" font-size="8.8" font-weight="800" letter-spacing="1.4">CYBER SECURITY &middot; RUST</text>
+                  <text x="170" y="269" text-anchor="middle" fill="#94A3B8" font-size="7" font-weight="600">Upcoming Research &amp; Training Track</text>
                 </g>
               </svg>
             </div>
