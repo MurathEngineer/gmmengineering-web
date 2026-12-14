@@ -1783,17 +1783,20 @@
         ? gt(`p.${p.id}.m.${activeMoon.code}.cap`, activeMoon.visual.caption)
         : visualObj.caption || '';
 
+      const detailTitle = activeMoon
+        ? `${activeMoon.num} ${gt(`p.${p.id}.m.${activeMoon.code}`, activeMoon.title)}`
+        : `${p.num}. ${gt(`p.${p.id}.title`, p.title)}`;
+
       return `
         <div class="finder-col col-detail">
-          <div class="col-head">
+          <div class="col-head" style="border-top:3px solid ${p.color};">
             <div>
-              <span class="col-kicker" style="color:${p.color};">${gt('ui.talkingCues', 'INSTRUCTOR TALKING CUES')}</span>
-              <div class="col-title">${activeMoon ? `${activeMoon.num} · ${gt('ui.activeFocus', 'Active Focus')}` : `${p.num}. ${gt(`p.${p.id}.short`, p.short)}`}</div>
+              <span class="col-kicker" style="color:${p.color};">${activeMoon ? `${p.num}. ${gt(`p.${p.id}.short`, p.short)} &middot; ${activeMoon.num}` : gt('ui.talkingCues', 'INSTRUCTOR TALKING CUES')}</span>
+              <div class="col-title" style="font-size:1.35rem;line-height:1.25;">${detailTitle}</div>
             </div>
           </div>
           <div class="col-body">
             <div class="cue-card" style="border-top:3px solid ${p.color};">
-              <h2 class="cue-h2">${activeMoon ? `${activeMoon.num} ${gt(`p.${p.id}.m.${activeMoon.code}`, activeMoon.title)}` : `${p.num}. ${gt(`p.${p.id}.title`, p.title)}`}</h2>
               <div class="kw-wrap" style="margin-bottom:0.85rem;">
                 ${kwList.map((k) => `<span class="kw-pill" style="border-color:${p.color};color:#FFFFFF;background:${p.color}22;">${k}</span>`).join('')}
               </div>
@@ -2225,10 +2228,10 @@
       if (posterMode && !finderOpen) {
         if (posterStep === 0) {
           focusBody = starBody;
-          cam.targetZoom = 0.64;
+          cam.targetZoom = 0.44;
         } else {
           focusBody = planets[posterStep - 1] || starBody;
-          cam.targetZoom = 1.02;
+          cam.targetZoom = 0.92;
         }
       }
     }
@@ -2240,7 +2243,7 @@
       setInstructorPopover(false);
       if (!keepFocus) {
         focusBody = null;
-        if (!finderOpen) cam.targetZoom = 0.76;
+        if (!finderOpen) cam.targetZoom = 0.46;
       }
       syncStageClasses();
     }
@@ -2291,17 +2294,17 @@
       // Keep live space locked onto the corresponding orbital body on the LEFT!
       if (mythsOnly) {
         focusBody = starBody;
-        cam.targetZoom = 0.68;
+        cam.targetZoom = 0.44;
         spaceStatus.innerHTML = '<strong>Live Space:</strong> Outer Myth Belt &middot; Finder open on right';
       } else if (!activePlanetId) {
         focusBody = starBody;
-        cam.targetZoom = 0.72;
+        cam.targetZoom = 0.48;
         spaceStatus.innerHTML = '<strong>★ 0 Core:</strong> Star anchored on left &middot; Planets 1&ndash;9 listed';
       } else {
         const pb = planets.find((x) => x.data.id === activePlanetId);
         if (pb) {
           focusBody = pb;
-          cam.targetZoom = 1.48;
+          cam.targetZoom = 1.38;
           spaceStatus.innerHTML = `<strong>Planet ${pb.data.num}:</strong> Orbiting live on left &middot; ${pb.data.num}.1&ndash;${pb.data.num}.9 open`;
         }
       }
@@ -2317,7 +2320,7 @@
       activePlanetId = null;
       activeMoonCode = null;
       focusBody = null;
-      cam.targetZoom = 0.76;
+      cam.targetZoom = 0.46;
       spaceStatus.innerHTML = '<strong>Click / Middle-Click</strong> ★ 0 Star or Planets 1&ndash;9 to open horizontal teaching columns';
       syncStageClasses();
       renderFinder('nav');
@@ -2365,7 +2368,7 @@
     // ========================================================================
     const canvas = document.getElementById('orbit-canvas');
     const ctx = canvas.getContext('2d');
-    const cam = { x: 0, y: 0, vx: 0, vy: 0, zoom: 0.72, targetZoom: 0.72, shiftX: 0, shiftY: 0 };
+    const cam = { x: 0, y: 0, vx: 0, vy: 0, zoom: 0.46, targetZoom: 0.46, shiftX: 0, shiftY: 0 };
     let W = 1000, H = 640, DPR = Math.min(window.devicePixelRatio || 1, 2);
 
     function resize() {
@@ -2379,14 +2382,14 @@
     window.addEventListener('resize', resize);
     resize();
 
-    const bgStars = Array.from({ length: 185 }, () => ({
-      x: (Math.random() - 0.5) * 2600,
-      y: (Math.random() - 0.5) * 2000,
+    const bgStars = Array.from({ length: 220 }, () => ({
+      x: (Math.random() - 0.5) * 4400,
+      y: (Math.random() - 0.5) * 3200,
       r: Math.random() * 1.25 + 0.3,
       a: Math.random() * 0.48 + 0.12
     }));
 
-    const MU_STAR = 155000; // Central star gravitational parameter (G * M_star)
+    const MU_STAR = 580000; // Scaled gravitational parameter (G * M_star) for proportionally spaced orbits
     const starBody = { type: 'star', data: DATA.star, x: 0, y: 0, r: 34 };
 
     // Exact Keplerian ellipse position at angle nu (star at focal offset c = a * e * 0.65)
@@ -2405,7 +2408,8 @@
     }
 
     const planets = DATA.planets.map((p, idx) => {
-      const a = 128 + idx * 66;
+      // Proportional progressive orbital spacing so planet text labels never collide
+      const a = 185 + idx * 96 + Math.pow(idx, 1.38) * 18;
       const e = Math.min(0.28, Math.max(0.06, p.eccentricity || 0.14));
       const b = a * Math.sqrt(1 - e * e) * 0.84;
       const focalOffset = a * e * 0.62;
@@ -2447,7 +2451,7 @@
         data: p,
         a, b, e, focalOffset, tilt,
         weight, mass,
-        angle: idx * 0.88 + 0.25,
+        angle: idx * 2.39996 + 0.35, // Golden Angle separation keeps adjacent planets well apart
         meanMotion,
         r,
         atmoR: r * (1.42 + (weight / 10) * 0.24),
@@ -2459,7 +2463,7 @@
 
     const meteors = DATA.meteors.map((m, i) => {
       const ang = (i / DATA.meteors.length) * Math.PI * 2 + 0.45;
-      const rad = 310 + (i % 3) * 165;
+      const rad = 480 + (i % 3) * 260;
       return {
         type: 'meteor',
         data: m,
@@ -2479,7 +2483,7 @@
     });
     document.getElementById('btn-reset').addEventListener('click', () => {
       closeFinder(false);
-      cam.x = 0; cam.y = 0; cam.vx = 0; cam.vy = 0; cam.targetZoom = 0.76;
+      cam.x = 0; cam.y = 0; cam.vx = 0; cam.vy = 0; cam.targetZoom = 0.46;
     });
     document.getElementById('btn-zoom-in').addEventListener('click', () => {
       if (posterMode) exitPosterMode(false);
@@ -2487,7 +2491,7 @@
     });
     document.getElementById('btn-zoom-out').addEventListener('click', () => {
       if (posterMode) exitPosterMode(false);
-      cam.targetZoom = Math.max(0.38, cam.targetZoom * 0.82);
+      cam.targetZoom = Math.max(0.24, cam.targetZoom * 0.82);
     });
 
     function getOriginX() { return W / 2 + cam.shiftX; }
@@ -2583,7 +2587,7 @@
     canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
       if (posterMode) exitPosterMode(false);
-      cam.targetZoom = Math.min(2.6, Math.max(0.38, cam.targetZoom * (e.deltaY < 0 ? 1.14 : 0.88)));
+      cam.targetZoom = Math.min(2.6, Math.max(0.24, cam.targetZoom * (e.deltaY < 0 ? 1.14 : 0.88)));
     }, { passive: false });
 
     function hexToRgb(hex) {
