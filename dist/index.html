@@ -1169,7 +1169,7 @@
               </div>
 
               <div class="track-actions">
-                <a href="/contact/" class="action-btn">Request NDA Briefing &rarr;</a>
+                <button type="button" id="btn-nda-pdf" class="action-btn" onclick="window.downloadGmmNdaPdf && window.downloadGmmNdaPdf(this)">Request NDA Briefing (PDF) &darr;</button>
                 <a href="/demo/" class="action-btn">Explore Public Demos Hub &rarr;</a>
               </div>
             </div>
@@ -1331,6 +1331,7 @@
   </div>
 
   <script src="/assets/gmm-shell.js"></script>
+  <script src="/assets/gmm-nda.js" defer></script>
   <script>
     // Live Review Countdown to 21.01.2027 03:44:17,005946 UTC+3
     (function () {
