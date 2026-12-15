@@ -167,6 +167,188 @@
       color: #E2E8F0;
       backdrop-filter: blur(8px);
     }
+
+    /* TOP-LEFT LIVE SCHEDULE POLL WIDGET (PERSISTENT IN POSTER & INTERACTIVE MODES) */
+    .yazem-poll-dock {
+      position: absolute;
+      top: 3.45rem;
+      left: 0.9rem;
+      z-index: 38;
+      width: 274px;
+      background: rgba(9, 14, 26, 0.92);
+      border: 1px solid rgba(94, 193, 50, 0.42);
+      border-top: 3px solid #5EC132;
+      border-radius: 12px;
+      padding: 0.68rem 0.78rem;
+      color: #F1F5F9;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      transition: left 0.35s var(--ease), top 0.35s var(--ease), border-color 0.2s;
+    }
+    .stage-root.poster-mode .yazem-poll-dock {
+      top: 0.75rem;
+      left: 326px;
+    }
+    .yazem-poll-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+    .yazem-poll-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #86EFAC;
+    }
+    .yazem-poll-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #5EC132;
+      box-shadow: 0 0 8px #5EC132;
+      flex-shrink: 0;
+    }
+    .yazem-poll-total {
+      font-family: 'Space Mono', ui-monospace, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #E2E8F0;
+      background: rgba(94, 193, 50, 0.16);
+      border: 1px solid rgba(94, 193, 50, 0.35);
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+    }
+    .yazem-poll-sub {
+      font-size: 0.73rem;
+      line-height: 1.35;
+      color: #CBD5E1;
+      margin-bottom: 0.5rem;
+    }
+    .yazem-poll-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.36rem;
+      margin-bottom: 0.52rem;
+    }
+    .yp-row { display: flex; flex-direction: column; gap: 0.16rem; }
+    .yp-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: #E2E8F0;
+    }
+    .yp-cnt {
+      font-family: 'Space Mono', ui-monospace, monospace;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .yp-cnt.bump { color: #86EFAC; transform: scale(1.18); transition: transform 0.25s; }
+    .yp-track {
+      height: 6px;
+      background: rgba(148, 163, 184, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .yp-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .yp-fill.pzt { background: linear-gradient(90deg, #22C55E, #5EC132); }
+    .yp-fill.sal { background: linear-gradient(90deg, #3B82F6, #60A5FA); }
+    .yp-fill.keep { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+    .yp-toggle-btn {
+      width: 100%;
+      padding: 0.38rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid #5EC132;
+      background: rgba(94, 193, 50, 0.16);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s, transform 0.12s;
+    }
+    .yp-toggle-btn:hover { background: #5EC132; color: #060911; }
+    .yp-form {
+      display: none;
+      flex-direction: column;
+      gap: 0.42rem;
+      margin-top: 0.52rem;
+      padding-top: 0.52rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .yp-form.open { display: flex; }
+    .yp-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #94A3B8;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+    .yp-input, .yp-select, .yp-textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 7px;
+      color: #F8FAFC;
+      padding: 0.36rem 0.5rem;
+      font-size: 0.78rem;
+      font-family: inherit;
+    }
+    .yp-input:focus, .yp-select:focus, .yp-textarea:focus {
+      outline: none;
+      border-color: #5EC132;
+    }
+    .yp-select:disabled { opacity: 0.45; cursor: not-allowed; }
+    .yp-textarea { resize: vertical; min-height: 44px; }
+    .yp-check-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+      font-size: 0.75rem;
+      color: #FDE68A;
+      cursor: pointer;
+      padding: 0.22rem 0;
+    }
+    .yp-check-wrap input { accent-color: #F59E0B; width: 14px; height: 14px; cursor: pointer; }
+    .yp-submit {
+      padding: 0.42rem 0.7rem;
+      border-radius: 8px;
+      border: none;
+      background: #5EC132;
+      color: #060911;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .yp-submit:hover { opacity: 0.9; }
+    .yp-submit:disabled { opacity: 0.55; cursor: wait; }
+    .yp-msg {
+      font-size: 0.73rem;
+      line-height: 1.35;
+      min-height: 1rem;
+    }
+    .yp-msg.ok { color: #86EFAC; }
+    .yp-msg.err { color: #FCA5A5; }
+    @media (max-width: 960px) {
+      .stage-root.poster-mode .yazem-poll-dock,
+      .yazem-poll-dock {
+        top: 0.65rem;
+        left: 0.65rem;
+        width: calc(100vw - 1.3rem);
+        max-width: 310px;
+      }
+    }
     .space-hud-bl {
       position: absolute;
       left: 4.85rem;
@@ -1342,6 +1524,55 @@
           <strong>Click / Hover</strong> &#9733; 0 Star, Planets 1&ndash;9, or Orbiting Moons (1.1&ndash;9.9)
         </div>
       </div>
+
+      <!-- TOP-LEFT LIVE SCHEDULE POLL (PERSISTENT, INCREMENTS LIVE VIA CLOUDFLARE D1) -->
+      <section id="yazem-poll-dock" class="yazem-poll-dock notranslate" aria-label="YAZEM Ders Saati Anketi">
+        <div class="yazem-poll-head">
+          <span class="yazem-poll-title"><span class="yazem-poll-dot"></span>Saat Anketi (90 dk)</span>
+          <span id="yp-total-badge" class="yazem-poll-total">0 oy</span>
+        </div>
+        <p class="yazem-poll-sub">
+          Ders &ccedil;ak&#305;&#351;mas&#305; sebebiyle &ccedil;al&#305;&#351;mam&#305;z&#305;n <strong>16:00&ndash;17:30</strong> aral&#305;&#287;&#305;na al&#305;nmas&#305; i&ccedil;in oy verin:
+        </p>
+        <div class="yazem-poll-bars">
+          <div class="yp-row">
+            <div class="yp-row-top"><span>Pazartesi 16:00&ndash;17:30</span><span id="yp-cnt-pzt" class="yp-cnt">0</span></div>
+            <div class="yp-track"><div id="yp-bar-pzt" class="yp-fill pzt"></div></div>
+          </div>
+          <div class="yp-row">
+            <div class="yp-row-top"><span>Sal&#305; 16:00&ndash;17:30</span><span id="yp-cnt-sal" class="yp-cnt">0</span></div>
+            <div class="yp-track"><div id="yp-bar-sal" class="yp-fill sal"></div></div>
+          </div>
+          <div class="yp-row">
+            <div class="yp-row-top"><span>De&#287;i&#351;mesin (Sal&#305; 10&ndash;12)</span><span id="yp-cnt-keep" class="yp-cnt">0</span></div>
+            <div class="yp-track"><div id="yp-bar-keep" class="yp-fill keep"></div></div>
+          </div>
+        </div>
+        <button type="button" id="yp-toggle-btn" class="yp-toggle-btn" aria-expanded="false" aria-controls="yp-form">Oy Ver &#9662;</button>
+        <form id="yp-form" class="yp-form" novalidate>
+          <div>
+            <label class="yp-label" for="yp-name">Ad Soyad</label>
+            <input type="text" id="yp-name" class="yp-input" placeholder="&Ouml;rn: Mehmet Bahad&#305;r Ba&#351;ar" maxlength="80" required>
+          </div>
+          <div>
+            <label class="yp-label" for="yp-day">16:00&ndash;17:30 G&uuml;n Tercihi</label>
+            <select id="yp-day" class="yp-select">
+              <option value="pzt_1600">Pazartesi (16:00 &ndash; 17:30)</option>
+              <option value="sal_1600">Sal&#305; (16:00 &ndash; 17:30)</option>
+            </select>
+          </div>
+          <label class="yp-check-wrap">
+            <input type="checkbox" id="yp-keep">
+            <span>De&#287;i&#351;mesin (Mevcut: Sal&#305; 10:00&ndash;12:00)</span>
+          </label>
+          <div>
+            <label class="yp-label" for="yp-comment">Serbest Yorum (iste&#287;e ba&#287;l&#305;)</label>
+            <textarea id="yp-comment" class="yp-textarea" maxlength="400" placeholder="Varsa &ccedil;ak&#305;&#351;an dersiniz veya notunuz..."></textarea>
+          </div>
+          <button type="submit" id="yp-submit" class="yp-submit">Oyumu G&ouml;nder</button>
+          <div id="yp-msg" class="yp-msg" role="status" aria-live="polite"></div>
+        </form>
+      </section>
 
       <div class="space-hud-bl">
         <button type="button" id="btn-open-star" class="ctrl-btn">&#9733; 0 Core</button>
@@ -3459,6 +3690,132 @@
     })();
 
     requestAnimationFrame(tick);
+  })();
+
+  // ==========================================================================
+  // YAZEM TOP-LEFT LIVE SCHEDULE POLL (CLOUDFLARE D1 BACKED — /api/yazem-poll)
+  // ==========================================================================
+  (function () {
+    const dock = document.getElementById('yazem-poll-dock');
+    const toggleBtn = document.getElementById('yp-toggle-btn');
+    const form = document.getElementById('yp-form');
+    const nameEl = document.getElementById('yp-name');
+    const dayEl = document.getElementById('yp-day');
+    const keepEl = document.getElementById('yp-keep');
+    const commentEl = document.getElementById('yp-comment');
+    const submitBtn = document.getElementById('yp-submit');
+    const msgEl = document.getElementById('yp-msg');
+    const totalEl = document.getElementById('yp-total-badge');
+    const cntPzt = document.getElementById('yp-cnt-pzt');
+    const cntSal = document.getElementById('yp-cnt-sal');
+    const cntKeep = document.getElementById('yp-cnt-keep');
+    const barPzt = document.getElementById('yp-bar-pzt');
+    const barSal = document.getElementById('yp-bar-sal');
+    const barKeep = document.getElementById('yp-bar-keep');
+    if (!dock || !form) return;
+
+    // Prevent clicks/wheel inside poll card from dragging the orbital canvas
+    ['mousedown', 'pointerdown', 'touchstart', 'wheel', 'click'].forEach((ev) => {
+      dock.addEventListener(ev, (e) => e.stopPropagation());
+    });
+
+    function setOpen(open) {
+      form.classList.toggle('open', open);
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.textContent = open ? 'Formu Gizle \u25B4' : 'Oy Ver \u25BE';
+    }
+
+    toggleBtn.addEventListener('click', () => setOpen(!form.classList.contains('open')));
+    keepEl.addEventListener('change', () => { dayEl.disabled = keepEl.checked; });
+
+    // Restore saved voter name if returning
+    try {
+      const savedName = localStorage.getItem('gmm_yazem_poll_name');
+      if (savedName) nameEl.value = savedName;
+    } catch (_) {}
+
+    // Auto-open form when shared with #anket or ?anket=1
+    if (window.location.hash === '#anket' || new URLSearchParams(window.location.search).get('anket') === '1') {
+      setOpen(true);
+    }
+
+    let prevCounts = { pzt_1600: -1, sal_1600: -1, degismesin: -1 };
+
+    function renderCounts(data) {
+      if (!data || !data.counts) return;
+      const c = data.counts;
+      const total = Number(data.total) || (c.pzt_1600 + c.sal_1600 + c.degismesin);
+      const maxVal = Math.max(total, 1);
+
+      totalEl.textContent = total + ' oy';
+
+      const pairs = [
+        ['pzt_1600', cntPzt, barPzt],
+        ['sal_1600', cntSal, barSal],
+        ['degismesin', cntKeep, barKeep]
+      ];
+      pairs.forEach(([key, numNode, barNode]) => {
+        const val = Number(c[key]) || 0;
+        numNode.textContent = String(val);
+        barNode.style.width = Math.round((val / maxVal) * 100) + '%';
+        if (prevCounts[key] >= 0 && val !== prevCounts[key]) {
+          numNode.classList.add('bump');
+          setTimeout(() => numNode.classList.remove('bump'), 450);
+        }
+        prevCounts[key] = val;
+      });
+    }
+
+    async function loadPoll() {
+      try {
+        const res = await fetch('/api/yazem-poll', { cache: 'no-store' });
+        if (res.ok) renderCounts(await res.json());
+      } catch (_) {}
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msgEl.className = 'yp-msg';
+      msgEl.textContent = '';
+
+      const name = nameEl.value.trim();
+      if (name.length < 2) {
+        msgEl.className = 'yp-msg err';
+        msgEl.textContent = 'Lütfen ad soyad girin.';
+        nameEl.focus();
+        return;
+      }
+
+      const choice = keepEl.checked ? 'degismesin' : dayEl.value;
+      const comment = commentEl.value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Kaydediliyor...';
+      try {
+        const res = await fetch('/api/yazem-poll', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, choice, comment })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Kayıt başarısız.');
+        }
+        try { localStorage.setItem('gmm_yazem_poll_name', name); } catch (_) {}
+        renderCounts(data);
+        msgEl.className = 'yp-msg ok';
+        msgEl.textContent = 'Oyunuz kaydedildi \u2713 (Aynı isimle tekrar göndererek güncelleyebilirsiniz.)';
+      } catch (err) {
+        msgEl.className = 'yp-msg err';
+        msgEl.textContent = err.message || 'Bağlantı hatası, lütfen tekrar deneyin.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Oyumu Gönder';
+      }
+    });
+
+    loadPoll();
+    setInterval(loadPoll, 15000);
   })();
   </script>
 </body>
