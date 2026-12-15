@@ -306,10 +306,10 @@
       letter-spacing: 0.08em;
     }
 
-    /* SVG Subtle Animations — Calibrated, Settled Mechanics */
+    /* SVG Momentum-Calibrated Mechanics — True Inertia & 60fps GPU Compositing */
     @keyframes seaPulse {
-      0%, 100% { opacity: 0.42; }
-      50% { opacity: 1; }
+      0%, 100% { opacity: 0.48; transform: scale(0.94); }
+      50% { opacity: 1; transform: scale(1.06); }
     }
     @keyframes slowSpin {
       from { transform: rotate(0deg); }
@@ -319,100 +319,101 @@
       from { stroke-dashoffset: 0; }
       to { stroke-dashoffset: -36; }
     }
+    /* Zero-G orbital pendulum: smooth harmonic inertia reversed by ion thrusters at 0% & 50% */
     @keyframes satOrbitalCruise {
-      0%, 100% { transform: translate(154px, 76px) translate(-3px, 1.5px) rotate(-2.4deg); }
-      26% { transform: translate(154px, 76px) translate(0px, -1.5px) rotate(-0.3deg); }
-      54% { transform: translate(154px, 76px) translate(4px, -2px) rotate(1.8deg); }
-      78% { transform: translate(154px, 76px) translate(1px, 1px) rotate(0.2deg); }
+      0%, 100% { transform: translate(154px, 76px) translate(-4px, 1.8px) rotate(-2.2deg); }
+      50% { transform: translate(154px, 76px) translate(4px, -1.8px) rotate(2.0deg); }
     }
     @keyframes ionPulseA {
-      0%, 16%, 32%, 100% { opacity: 0; transform: scaleX(0.4); }
-      21%, 26% { opacity: 0.92; transform: scaleX(1.05); }
+      0% { opacity: 0; transform: scaleX(0.35); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+      5% { opacity: 0.95; transform: scaleX(1.1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+      15%, 100% { opacity: 0; transform: scaleX(0.35); }
     }
     @keyframes ionPulseB {
-      0%, 66%, 82%, 100% { opacity: 0; transform: scaleX(0.4); }
-      71%, 76% { opacity: 0.92; transform: scaleX(1.05); }
+      0%, 48% { opacity: 0; transform: scaleX(0.35); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+      54% { opacity: 0.95; transform: scaleX(1.1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+      65%, 100% { opacity: 0; transform: scaleX(0.35); }
     }
     @keyframes pairDriftA {
-      0%, 100% { transform: translate(0px, 0px); }
-      50% { transform: translate(2.5px, -3.5px); }
+      0%, 100% { transform: translate(-1.5px, 1.8px); }
+      50% { transform: translate(2.2px, -2.6px); }
     }
     @keyframes pairDriftB {
-      0%, 100% { transform: translate(0px, 0px); }
-      50% { transform: translate(-2.5px, 3px); }
+      0%, 100% { transform: translate(1.8px, -1.6px); }
+      50% { transform: translate(-2.2px, 2.4px); }
     }
+    /* Propulsion impulse + inertial coast into solar wing, then smooth zero-G drift back */
     @keyframes serviceWorkA {
-      0%, 100% { transform: translate(46px, -18px) rotate(16deg); }
-      28% { transform: translate(40px, -14px) rotate(24deg); }
-      56% { transform: translate(43px, -10px) rotate(20deg); }
-      80% { transform: translate(48px, -15px) rotate(14deg); }
+      0% { transform: translate(48px, -18px) rotate(14deg); animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
+      40% { transform: translate(40px, -13px) rotate(23deg); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+      62% { transform: translate(42px, -11px) rotate(21deg); animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95); }
+      100% { transform: translate(48px, -18px) rotate(14deg); }
     }
     @keyframes serviceWorkB {
-      0%, 100% { transform: translate(-44px, 6px) rotate(-14deg); }
-      32% { transform: translate(-38px, 1px) rotate(-22deg); }
-      62% { transform: translate(-41px, -2px) rotate(-18deg); }
-      84% { transform: translate(-46px, 4px) rotate(-12deg); }
+      0% { transform: translate(-46px, 6px) rotate(-13deg); animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
+      42% { transform: translate(-38px, 0.5px) rotate(-22deg); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+      64% { transform: translate(-40px, -1.5px) rotate(-19deg); animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95); }
+      100% { transform: translate(-46px, 6px) rotate(-13deg); }
     }
+    /* Organic bell contraction right before forward impulse, slow expansion during coast */
     @keyframes bellBreathe {
-      0%, 100% { transform: scale(1, 1); }
-      50% { transform: scale(1.07, 0.93); }
+      0%, 100% { transform: scale(1.04, 0.96); animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
+      24% { transform: scale(0.92, 1.09); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+      68% { transform: scale(1.05, 0.95); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
     }
+    /* Secondary-motion tendrils trailing with phase lag */
     @keyframes tendrilSweepA {
-      0%, 100% { transform: rotate(-4deg) scaleY(0.95); }
-      35% { transform: rotate(7deg) scaleY(1.06); }
-      70% { transform: rotate(2deg) scaleY(1.02); }
+      0%, 100% { transform: rotate(-5deg) scaleY(0.94); }
+      50% { transform: rotate(7deg) scaleY(1.07); }
     }
     @keyframes tendrilSweepB {
       0%, 100% { transform: rotate(5deg) scaleY(0.94); }
-      40% { transform: rotate(-7deg) scaleY(1.07); }
-      72% { transform: rotate(-2deg) scaleY(1.01); }
+      50% { transform: rotate(-7deg) scaleY(1.07); }
     }
     @keyframes repairSparkA {
-      0%, 18%, 48%, 100% { opacity: 0; transform: scale(0.4); }
-      28%, 38% { opacity: 0.95; transform: scale(1.15); }
-      58%, 64% { opacity: 0.72; transform: scale(0.95); }
-      72% { opacity: 0; transform: scale(0.4); }
+      0%, 30%, 68%, 100% { opacity: 0; transform: scale(0.35); }
+      44%, 56% { opacity: 0.94; transform: scale(1.15); }
     }
     @keyframes repairSparkB {
-      0%, 24%, 76%, 100% { opacity: 0; transform: scale(0.4); }
-      36%, 44% { opacity: 0.92; transform: scale(1.15); }
-      58%, 66% { opacity: 0.78; transform: scale(1.0); }
+      0%, 32%, 70%, 100% { opacity: 0; transform: scale(0.35); }
+      46%, 58% { opacity: 0.92; transform: scale(1.15); }
     }
+    /* Aerodynamic lift-and-pitch glide along laminar airflow */
     @keyframes aeroHover {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
+      0%, 100% { transform: translateY(1.5px) rotate(-0.7deg); }
+      50% { transform: translateY(-2.5px) rotate(0.7deg); }
     }
     @keyframes faintBeam {
-      0%, 100% { opacity: 0.06; }
-      50% { opacity: 0.24; }
+      0%, 100% { opacity: 0.08; }
+      50% { opacity: 0.28; }
     }
     @keyframes quantumDrift {
-      0%, 100% { transform: translateX(0px); opacity: 0.35; }
-      50% { transform: translateX(8px); opacity: 0.7; }
+      0%, 100% { transform: translateX(-3px); opacity: 0.36; }
+      50% { transform: translateX(6px); opacity: 0.74; }
     }
-    .anim-pulse { animation: seaPulse 3.4s ease-in-out infinite; }
-    .anim-flow { stroke-dasharray: 6 6; animation: dashFlow 2.6s linear infinite; }
-    .anim-flow-b { stroke-dasharray: 6 6; animation: dashFlow 2.6s linear infinite; animation-delay: -0.85s; }
-    .anim-flow-c { stroke-dasharray: 6 6; animation: dashFlow 2.6s linear infinite; animation-delay: -1.7s; }
-    .anim-orbit { transform-origin: 170px 145px; animation: slowSpin 46s linear infinite; }
-    .anim-orbit-rev { transform-origin: 170px 145px; animation: slowSpin 64s linear infinite reverse; }
-    .anim-gear-cw { transform-box: fill-box; transform-origin: center; animation: slowSpin 34s linear infinite; }
-    .anim-gear-ccw { transform-box: fill-box; transform-origin: center; animation: slowSpin 24s linear infinite reverse; }
-    .anim-libration { animation: satOrbitalCruise 11s ease-in-out infinite; }
-    .anim-ion-a { transform-box: fill-box; transform-origin: right center; animation: ionPulseA 11s ease-in-out infinite; }
-    .anim-ion-b { transform-box: fill-box; transform-origin: left center; animation: ionPulseB 11s ease-in-out infinite; }
-    .anim-nanite-a { animation: pairDriftA 6.2s ease-in-out infinite; }
-    .anim-nanite-b { animation: pairDriftB 7.0s ease-in-out infinite; }
-    .anim-service-a { animation: serviceWorkA 6.4s ease-in-out infinite; }
-    .anim-service-b { animation: serviceWorkB 7.2s ease-in-out infinite; }
-    .anim-bell { transform-box: fill-box; transform-origin: center; animation: bellBreathe 3.2s ease-in-out infinite; }
-    .anim-tendril-a { transform-box: fill-box; transform-origin: top center; animation: tendrilSweepA 3.2s ease-in-out infinite; }
-    .anim-tendril-b { transform-box: fill-box; transform-origin: bottom center; animation: tendrilSweepB 3.6s ease-in-out infinite; }
-    .anim-spark-a { transform-box: fill-box; transform-origin: center; animation: repairSparkA 6.4s ease-in-out infinite; }
-    .anim-spark-b { transform-box: fill-box; transform-origin: center; animation: repairSparkB 7.2s ease-in-out infinite; }
-    .anim-aero { animation: aeroHover 6.8s ease-in-out infinite; }
-    .anim-beam { animation: faintBeam 7.5s ease-in-out infinite; }
-    .anim-quantum { animation: quantumDrift 7s ease-in-out infinite; }
+    .anim-pulse { transform-box: fill-box; transform-origin: center; will-change: transform, opacity; animation: seaPulse 3.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-flow { stroke-dasharray: 6 6; animation: dashFlow 2.0s linear infinite; }
+    .anim-flow-b { stroke-dasharray: 6 6; animation: dashFlow 2.0s linear infinite; animation-delay: -0.66s; }
+    .anim-flow-c { stroke-dasharray: 6 6; animation: dashFlow 2.0s linear infinite; animation-delay: -1.33s; }
+    .anim-orbit { transform-origin: 170px 145px; will-change: transform; animation: slowSpin 48s linear infinite; }
+    .anim-orbit-rev { transform-origin: 170px 145px; will-change: transform; animation: slowSpin 66s linear infinite reverse; }
+    .anim-gear-cw { transform-box: fill-box; transform-origin: center; will-change: transform; animation: slowSpin 32s linear infinite; }
+    .anim-gear-ccw { transform-box: fill-box; transform-origin: center; will-change: transform; animation: slowSpin 22s linear infinite reverse; }
+    .anim-libration { will-change: transform; animation: satOrbitalCruise 10.4s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-ion-a { transform-box: fill-box; transform-origin: right center; will-change: transform, opacity; animation: ionPulseA 10.4s linear infinite; }
+    .anim-ion-b { transform-box: fill-box; transform-origin: left center; will-change: transform, opacity; animation: ionPulseB 10.4s linear infinite; }
+    .anim-nanite-a { will-change: transform; animation: pairDriftA 6.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-nanite-b { will-change: transform; animation: pairDriftB 7.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-service-a { will-change: transform; animation: serviceWorkA 6.4s linear infinite; }
+    .anim-service-b { will-change: transform; animation: serviceWorkB 7.2s linear infinite; }
+    .anim-bell { transform-box: fill-box; transform-origin: center; will-change: transform; animation: bellBreathe 3.2s linear infinite; }
+    .anim-tendril-a { transform-box: fill-box; transform-origin: top center; will-change: transform; animation: tendrilSweepA 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: -0.45s; }
+    .anim-tendril-b { transform-box: fill-box; transform-origin: bottom center; will-change: transform; animation: tendrilSweepB 3.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: -0.55s; }
+    .anim-spark-a { transform-box: fill-box; transform-origin: center; will-change: transform, opacity; animation: repairSparkA 6.4s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-spark-b { transform-box: fill-box; transform-origin: center; will-change: transform, opacity; animation: repairSparkB 7.2s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-aero { transform-box: fill-box; transform-origin: center; will-change: transform; animation: aeroHover 6.4s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-beam { animation: faintBeam 7.2s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-quantum { will-change: transform, opacity; animation: quantumDrift 6.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
 
     /* Domain-Specific Ambient Backdrop per Discipline */
     .track-card { position: relative; overflow: hidden; }
@@ -610,9 +611,6 @@
   </style>
 </head>
 <body id="top">
-<div style="background:#0B1120;border-bottom:1px solid rgba(200,170,110,0.35);color:#F0DFB3;font-size:0.74rem;padding:0.42rem 1rem;text-align:center;font-family:var(--font-mono,monospace);letter-spacing:0.04em;">
-  PREVIEW CANDIDATE &middot; <strong>1214 V27 Minimal</strong> (Low-Copy Edition) &nbsp;|&nbsp; <a href="/1213%20V26%20Flux/" style="color:#86EFAC;text-decoration:underline;">Prev: 1213 V26 Flux</a> &nbsp;&middot;&nbsp; <a href="/" style="color:#93C5FD;text-decoration:underline;">Live Root</a>
-</div>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K2KN9MNH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- SHARED HEADER -->
@@ -1421,7 +1419,7 @@
         <div class="footer-bottom-left">
           <button type="button" id="active-build-btn" class="build-trigger" aria-haspopup="dialog" aria-controls="build-z-layer">
             <span class="dot"></span>
-            <span>1214 V27 Minimal (not deployed)</span>
+            <span>1214 V27 Minimal</span>
           </button>
         </div>
 

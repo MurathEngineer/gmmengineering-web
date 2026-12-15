@@ -1,23 +1,23 @@
 {
-  "latest": "1213 V26 Flux",
+  "latest": "1214 V27 Minimal",
   "max_retained": 10,
-  "updated_utc": "2026-12-14T14:40:00Z",
+  "updated_utc": "2026-12-15T20:48:00Z",
   "versions": [
     {
       "folder": "1214 V27 Minimal",
       "version": "V27",
       "codename": "Minimal",
       "date": "2026-12-14",
-      "status": "not_deployed",
+      "status": "deployed",
       "url": "/1214%20V27%20Minimal/",
-      "summary": "Low-copy homepage candidate (~38% leaner text), active orbital maintenance tendril kinematics, seamless continuous IVcademy data channels, and dynamic Build Index switcher."
+      "summary": "Live low-copy homepage (~38% leaner text), momentum-calibrated orbital/aerodynamic/tendril physics animations, seamless continuous IVcademy data channels, dynamic Build Index switcher, and A+ HSTS/security headers."
     },
     {
       "folder": "1213 V26 Flux",
       "version": "V26",
       "codename": "Flux",
       "date": "2026-12-13",
-      "status": "deployed",
+      "status": "legacy",
       "url": "/1213%20V26%20Flux/",
       "summary": "Replaced all 7 remaining homepage marquee text badges with crisp Drive-CDN corporate logos (Aort Medical, OnAir Media, Dicle Elektrik, MedSciDiscovery, SAREM, MTT Engineering, Eliksiva); engineered real-time Electrostatic Negative-Charge Label Repulsion Solver with body-obstacle avoidance, off-screen culling, and leader tethers on YAZEM AI4LL Orbital Space Explorer (0 overlaps verified desktop & mobile); reorganized /demo/ sidebar taxonomy into ESA (APE Pipeline, RSNA MR4I) and IVcademy · Academy & Publishing (YAZEM AI4LL, MedSciDiscovery OJS, Live Voice Support)."
     },

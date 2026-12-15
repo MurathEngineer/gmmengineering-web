@@ -165,7 +165,7 @@
       gap: 0.55rem;
       margin-bottom: 1.15rem;
     }
-    .proof-row {
+    .proof-row { align-items: center; 
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -306,66 +306,114 @@
       letter-spacing: 0.08em;
     }
 
-    /* SVG Subtle Animations — Calibrated, Settled Mechanics */
+    /* SVG Momentum-Calibrated Mechanics — True Inertia & 60fps GPU Compositing */
     @keyframes seaPulse {
-      0%, 100% { opacity: 0.42; }
-      50% { opacity: 1; }
+      0%, 100% { opacity: 0.48; transform: scale(0.94); }
+      50% { opacity: 1; transform: scale(1.06); }
     }
     @keyframes slowSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
     @keyframes dashFlow {
+      from { stroke-dashoffset: 0; }
       to { stroke-dashoffset: -36; }
     }
+    /* Zero-G orbital pendulum: smooth harmonic inertia reversed by ion thrusters at 0% & 50% */
     @keyframes satOrbitalCruise {
-      0%, 100% { transform: translate(154px, 76px) translate(-3px, 1.5px) rotate(-2.4deg); }
-      26% { transform: translate(154px, 76px) translate(0px, -1.5px) rotate(-0.3deg); }
-      54% { transform: translate(154px, 76px) translate(4px, -2px) rotate(1.8deg); }
-      78% { transform: translate(154px, 76px) translate(1px, 1px) rotate(0.2deg); }
+      0%, 100% { transform: translate(154px, 76px) translate(-4px, 1.8px) rotate(-2.2deg); }
+      50% { transform: translate(154px, 76px) translate(4px, -1.8px) rotate(2.0deg); }
     }
     @keyframes ionPulseA {
-      0%, 16%, 32%, 100% { opacity: 0; transform: scaleX(0.4); }
-      21%, 26% { opacity: 0.92; transform: scaleX(1.05); }
+      0% { opacity: 0; transform: scaleX(0.35); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+      5% { opacity: 0.95; transform: scaleX(1.1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+      15%, 100% { opacity: 0; transform: scaleX(0.35); }
     }
     @keyframes ionPulseB {
-      0%, 66%, 82%, 100% { opacity: 0; transform: scaleX(0.4); }
-      71%, 76% { opacity: 0.92; transform: scaleX(1.05); }
+      0%, 48% { opacity: 0; transform: scaleX(0.35); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+      54% { opacity: 0.95; transform: scaleX(1.1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+      65%, 100% { opacity: 0; transform: scaleX(0.35); }
     }
     @keyframes pairDriftA {
-      0%, 100% { transform: translate(0px, 0px); }
-      50% { transform: translate(2.5px, -3.5px); }
+      0%, 100% { transform: translate(-1.5px, 1.8px); }
+      50% { transform: translate(2.2px, -2.6px); }
     }
     @keyframes pairDriftB {
-      0%, 100% { transform: translate(0px, 0px); }
-      50% { transform: translate(-2.5px, 3px); }
+      0%, 100% { transform: translate(1.8px, -1.6px); }
+      50% { transform: translate(-2.2px, 2.4px); }
     }
+    /* Propulsion impulse + inertial coast into solar wing, then smooth zero-G drift back */
+    @keyframes serviceWorkA {
+      0% { transform: translate(48px, -18px) rotate(14deg); animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
+      40% { transform: translate(40px, -13px) rotate(23deg); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+      62% { transform: translate(42px, -11px) rotate(21deg); animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95); }
+      100% { transform: translate(48px, -18px) rotate(14deg); }
+    }
+    @keyframes serviceWorkB {
+      0% { transform: translate(-46px, 6px) rotate(-13deg); animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
+      42% { transform: translate(-38px, 0.5px) rotate(-22deg); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+      64% { transform: translate(-40px, -1.5px) rotate(-19deg); animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95); }
+      100% { transform: translate(-46px, 6px) rotate(-13deg); }
+    }
+    /* Organic bell contraction right before forward impulse, slow expansion during coast */
+    @keyframes bellBreathe {
+      0%, 100% { transform: scale(1.04, 0.96); animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
+      24% { transform: scale(0.92, 1.09); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+      68% { transform: scale(1.05, 0.95); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+    }
+    /* Secondary-motion tendrils trailing with phase lag */
+    @keyframes tendrilSweepA {
+      0%, 100% { transform: rotate(-5deg) scaleY(0.94); }
+      50% { transform: rotate(7deg) scaleY(1.07); }
+    }
+    @keyframes tendrilSweepB {
+      0%, 100% { transform: rotate(5deg) scaleY(0.94); }
+      50% { transform: rotate(-7deg) scaleY(1.07); }
+    }
+    @keyframes repairSparkA {
+      0%, 30%, 68%, 100% { opacity: 0; transform: scale(0.35); }
+      44%, 56% { opacity: 0.94; transform: scale(1.15); }
+    }
+    @keyframes repairSparkB {
+      0%, 32%, 70%, 100% { opacity: 0; transform: scale(0.35); }
+      46%, 58% { opacity: 0.92; transform: scale(1.15); }
+    }
+    /* Aerodynamic lift-and-pitch glide along laminar airflow */
     @keyframes aeroHover {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
+      0%, 100% { transform: translateY(1.5px) rotate(-0.7deg); }
+      50% { transform: translateY(-2.5px) rotate(0.7deg); }
     }
     @keyframes faintBeam {
-      0%, 100% { opacity: 0.06; }
-      50% { opacity: 0.24; }
+      0%, 100% { opacity: 0.08; }
+      50% { opacity: 0.28; }
     }
     @keyframes quantumDrift {
-      0%, 100% { transform: translateX(0px); opacity: 0.35; }
-      50% { transform: translateX(8px); opacity: 0.7; }
+      0%, 100% { transform: translateX(-3px); opacity: 0.36; }
+      50% { transform: translateX(6px); opacity: 0.74; }
     }
-    .anim-pulse { animation: seaPulse 3.4s ease-in-out infinite; }
-    .anim-flow { stroke-dasharray: 5 6; animation: dashFlow 3.2s linear infinite; }
-    .anim-orbit { transform-origin: 170px 145px; animation: slowSpin 46s linear infinite; }
-    .anim-orbit-rev { transform-origin: 170px 145px; animation: slowSpin 64s linear infinite reverse; }
-    .anim-gear-cw { transform-box: fill-box; transform-origin: center; animation: slowSpin 34s linear infinite; }
-    .anim-gear-ccw { transform-box: fill-box; transform-origin: center; animation: slowSpin 24s linear infinite reverse; }
-    .anim-libration { animation: satOrbitalCruise 11s ease-in-out infinite; }
-    .anim-ion-a { transform-box: fill-box; transform-origin: right center; animation: ionPulseA 11s ease-in-out infinite; }
-    .anim-ion-b { transform-box: fill-box; transform-origin: left center; animation: ionPulseB 11s ease-in-out infinite; }
-    .anim-nanite-a { animation: pairDriftA 6.2s ease-in-out infinite; }
-    .anim-nanite-b { animation: pairDriftB 7.0s ease-in-out infinite; }
-    .anim-aero { animation: aeroHover 6.8s ease-in-out infinite; }
-    .anim-beam { animation: faintBeam 7.5s ease-in-out infinite; }
-    .anim-quantum { animation: quantumDrift 7s ease-in-out infinite; }
+    .anim-pulse { transform-box: fill-box; transform-origin: center; will-change: transform, opacity; animation: seaPulse 3.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-flow { stroke-dasharray: 6 6; animation: dashFlow 2.0s linear infinite; }
+    .anim-flow-b { stroke-dasharray: 6 6; animation: dashFlow 2.0s linear infinite; animation-delay: -0.66s; }
+    .anim-flow-c { stroke-dasharray: 6 6; animation: dashFlow 2.0s linear infinite; animation-delay: -1.33s; }
+    .anim-orbit { transform-origin: 170px 145px; will-change: transform; animation: slowSpin 48s linear infinite; }
+    .anim-orbit-rev { transform-origin: 170px 145px; will-change: transform; animation: slowSpin 66s linear infinite reverse; }
+    .anim-gear-cw { transform-box: fill-box; transform-origin: center; will-change: transform; animation: slowSpin 32s linear infinite; }
+    .anim-gear-ccw { transform-box: fill-box; transform-origin: center; will-change: transform; animation: slowSpin 22s linear infinite reverse; }
+    .anim-libration { will-change: transform; animation: satOrbitalCruise 10.4s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-ion-a { transform-box: fill-box; transform-origin: right center; will-change: transform, opacity; animation: ionPulseA 10.4s linear infinite; }
+    .anim-ion-b { transform-box: fill-box; transform-origin: left center; will-change: transform, opacity; animation: ionPulseB 10.4s linear infinite; }
+    .anim-nanite-a { will-change: transform; animation: pairDriftA 6.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-nanite-b { will-change: transform; animation: pairDriftB 7.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-service-a { will-change: transform; animation: serviceWorkA 6.4s linear infinite; }
+    .anim-service-b { will-change: transform; animation: serviceWorkB 7.2s linear infinite; }
+    .anim-bell { transform-box: fill-box; transform-origin: center; will-change: transform; animation: bellBreathe 3.2s linear infinite; }
+    .anim-tendril-a { transform-box: fill-box; transform-origin: top center; will-change: transform; animation: tendrilSweepA 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: -0.45s; }
+    .anim-tendril-b { transform-box: fill-box; transform-origin: bottom center; will-change: transform; animation: tendrilSweepB 3.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: -0.55s; }
+    .anim-spark-a { transform-box: fill-box; transform-origin: center; will-change: transform, opacity; animation: repairSparkA 6.4s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-spark-b { transform-box: fill-box; transform-origin: center; will-change: transform, opacity; animation: repairSparkB 7.2s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-aero { transform-box: fill-box; transform-origin: center; will-change: transform; animation: aeroHover 6.4s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-beam { animation: faintBeam 7.2s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .anim-quantum { will-change: transform, opacity; animation: quantumDrift 6.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
 
     /* Domain-Specific Ambient Backdrop per Discipline */
     .track-card { position: relative; overflow: hidden; }
@@ -557,7 +605,7 @@
       .track-visual { min-height: 230px; }
     }
     @media (max-width: 560px) {
-      .proof-row { flex-direction: column; }
+      .proof-row { align-items: center;  flex-direction: column; }
       .countdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
@@ -623,9 +671,7 @@
               <span class="hl-green">Mission-Critical</span> Engineering.<br>
               <span class="hl-blue">Architected</span> for Reality.
             </h1>
-            <p class="triad-lead">
-              GMM Engineering is a Kocaeli-based parent engineering group uniting 14+ years of defense, biomedical, and industrial R&amp;D&mdash;grounded in mission-critical discipline across System Architecture, Applied AI Academy, and Harsh-Environment Orbital Edge.
-            </p>
+            <p class="triad-lead">14+ years of defense, biomedical, and orbital R&amp;D.</p>
             <div class="hero-cta-row">
               <a href="#what-we-do" class="btn-accent">Explore Our Craft &darr;</a>
               <a href="/demo/" class="btn-outline-light">Live Demos Hub</a>
@@ -646,7 +692,7 @@
               <span class="triad-glyph blue">IV</span>
               <div class="triad-jump-body">
                 <strong>IVcademy</strong>
-                <span>Applied AI Education &middot; Scientific Publishing &middot; Cyber Security</span>
+                <span>AI Training &middot; Publishing &middot; Rust Sec</span>
               </div>
               <span class="triad-jump-arr">&rarr;</span>
             </a>
@@ -654,7 +700,7 @@
               <span class="triad-glyph gold">&#9678;</span>
               <div class="triad-jump-body">
                 <strong>Orbital &amp; Edge Automation</strong>
-                <span>Avionics &middot; Nanites &middot; Satellite Maintenance</span>
+                <span>Orbital &middot; Avionics &middot; Nanites</span>
               </div>
               <span class="triad-jump-arr">&rarr;</span>
             </a>
@@ -669,10 +715,7 @@
     <section id="what-we-do" class="section section-slate">
       <div class="container">
         <span class="section-kicker">What We Do</span>
-        <h2 class="section-title">Mission-Critical Foundations. Verifiable Proof.</h2>
-        <p class="section-summary" style="margin-bottom: 2rem;">
-          Every system we build starts from physical constraints, deterministic verification, and real field provenance.
-        </p>
+        <h2 class="section-title" style="margin-bottom: 1.6rem;">Mission-Critical Proof.</h2>
 
         <div class="track-stack">
 
@@ -814,31 +857,20 @@
                 <span class="track-kicker">Mission-Critical System Architecture</span>
               </div>
               <h2>Enterprise Engineering Architecture</h2>
-              <p class="track-desc">
-                The highest tier of systems engineering: architecting mission-critical AI, biomedical imaging, RF telemetry, and embedded systems.
-              </p>
+              <p class="track-desc">Verified AI, biomedical RF, and mission-critical embedded systems.</p>
 
               <!-- Reverse Chronological Field Provenance (Most Recent -> Earlier) -->
               <div class="proof-list">
                 <div class="proof-row green-accent">
-                  <div>
-                    <strong>T&Uuml;B&#304;TAK R&amp;D &mdash; Capsule Endoscopy RF Optimization</strong>
-                    <span>Biomedical RF telemetry &amp; hardware signal optimization &middot; PoweredBy Aort Medical</span>
-                  </div>
+                  <div><strong>T&Uuml;B&#304;TAK Capsule Endoscopy RF &middot; Aort Medical</strong></div>
                   <span class="proof-tag">BIOMED RF</span>
                 </div>
                 <div class="proof-row">
-                  <div>
-                    <strong>KOSGEB R&amp;D &mdash; Embedded Signal Processing &amp; VNS Modulation (TI MSP430)</strong>
-                    <span>Signal simulation &amp; embedded modulation &middot; CBU Medical Faculty Advisory &times; Lycia Clinics UK R&amp;D</span>
-                  </div>
-                  <span class="proof-tag">EMBEDDED R&amp;D</span>
+                  <div><strong>KOSGEB VNS Signal Modulation (MSP430) &middot; CBU &times; Lycia UK</strong></div>
+                  <span class="proof-tag">EMBEDDED</span>
                 </div>
                 <div class="proof-row">
-                  <div>
-                    <strong>NATO Afghanistan &mdash; Military Communication Systems Integration</strong>
-                    <span>Mission-critical field communications integration &amp; coordination &middot; PoweredBy OnAir Media</span>
-                  </div>
+                  <div><strong>NATO Afghanistan Field Comms &middot; OnAir Media</strong></div>
                   <span class="proof-tag">DEFENSE</span>
                 </div>
               </div>
@@ -893,9 +925,9 @@
                 <g fill="none">
                   <circle cx="170" cy="64" r="108" stroke="rgba(200,170,110,0.14)" stroke-width="0.9" stroke-dasharray="2 6"/>
                   <path d="M 30 96 Q 170 124 310 96" stroke="rgba(200,170,110,0.28)" stroke-width="0.9"/>
-                  <path d="M 170 86 L 76 138" stroke="rgba(94,193,50,0.45)" stroke-width="1" class="anim-flow"/>
-                  <path d="M 170 86 L 264 138" stroke="rgba(122,167,255,0.45)" stroke-width="1" class="anim-flow"/>
-                  <path d="M 170 86 L 170 198" stroke="rgba(200,170,110,0.42)" stroke-width="1" stroke-dasharray="3 4"/>
+                  <path d="M 170 86 L 76 138" stroke="rgba(94,193,50,0.48)" stroke-width="1.05" class="anim-flow"/>
+                  <path d="M 170 86 L 264 138" stroke="rgba(122,167,255,0.48)" stroke-width="1.05" class="anim-flow-b"/>
+                  <path d="M 170 86 L 170 198" stroke="rgba(200,170,110,0.46)" stroke-width="1.05" class="anim-flow-c"/>
                 </g>
 
                 <!-- Sculpted Header Emblem: Side-by-Side IVcademy -->
@@ -967,32 +999,21 @@
                 <span class="track-kicker">Applied AI Education &amp; Scientific Publishing</span>
               </div>
               <h2>IVcademy &mdash; Applied AI Training, Scientific Publishing &amp; Cyber Security</h2>
-              <p class="track-desc">
-                Practical end-to-end AI engineering curricula, automated scientific journal publishing systems, full-text editorial analytics, and our upcoming track in <strong>Rust for Cyber Security</strong>.
-              </p>
+              <p class="track-desc">Applied AI curricula, scientific publishing engines, and <strong>Rust Cyber Security</strong>.</p>
 
               <!-- Reverse Chronological (Active -> Production) -->
               <div class="proof-list">
                 <div class="proof-row green-accent">
-                  <div>
-                    <strong>Applied AI Space Academy &mdash; University Curriculum (SUB&Uuml; YAZEM)</strong>
-                    <span>Interactive orbital curriculum (9 Core Modules, 81 Lessons) linked directly to university lectures</span>
-                  </div>
-                  <span class="proof-tag live">LIVE ACADEMY</span>
+                  <div><strong>SUB&Uuml; YAZEM &mdash; Applied AI Space Academy (81 Lessons)</strong></div>
+                  <span class="proof-tag live">LIVE</span>
                 </div>
                 <div class="proof-row">
-                  <div>
-                    <strong>Scientific Journal Publishing &amp; Full-Text Extraction (MedSciDiscovery)</strong>
-                    <span>Automated manuscript parsing, editorial workflows, and full-text publishing analytics</span>
-                  </div>
+                  <div><strong>MedSciDiscovery &mdash; Scientific Publishing &amp; Full-Text Engine</strong></div>
                   <span class="proof-tag live">PRODUCTION</span>
                 </div>
                 <div class="proof-row">
-                  <div>
-                    <strong>Real-Time Voice AI Concierge &amp; Support</strong>
-                    <span>Browser-native B2B voice guidance for instant technical qualification and scheduling</span>
-                  </div>
-                  <span class="proof-tag live">LIVE VOICE</span>
+                  <div><strong>Real-Time Voice AI Concierge</strong></div>
+                  <span class="proof-tag live">VOICE</span>
                 </div>
               </div>
 
@@ -1143,18 +1164,42 @@
                              fill="rgba(56,189,248,0.14)" stroke="#38BDF8" stroke-width="0.85"/>
                     <circle cx="0" cy="0" r="2.3" fill="#5EC132" class="anim-pulse"/>
 
-                    <!-- Delicate Paired Orbital Service Units (Graceful Translucent Bell Silhouettes) -->
-                    <g class="anim-nanite-a">
-                      <path d="M 52 -16 C 52 -23, 62 -23, 62 -16 C 60 -14, 54 -14, 52 -16 Z"
-                            fill="rgba(94,193,50,0.22)" stroke="#86EFAC" stroke-width="1"/>
-                      <path d="M 54 -14 Q 53 -9 55 -6 M 57 -14 Q 57 -8 57 -5 M 60 -14 Q 61 -9 59 -6"
-                            fill="none" stroke="rgba(134,239,172,0.58)" stroke-width="0.7"/>
+                    <!-- Micro-Maintenance Contact Glints on Solar Wings -->
+                    <g class="anim-spark-a">
+                      <circle cx="32" cy="-12" r="3.6" fill="rgba(134,239,172,0.34)"/>
+                      <circle cx="32" cy="-12" r="1.4" fill="#FEF3C7"/>
                     </g>
-                    <g class="anim-nanite-b">
-                      <path d="M -52 12 C -52 6, -43 6, -43 12 C -45 14, -50 14, -52 12 Z"
-                            fill="rgba(125,211,252,0.2)" stroke="#7DD3FC" stroke-width="1"/>
-                      <path d="M -50 14 Q -51 18 -49 21 M -47.5 14 Q -47.5 19 -47.5 22 M -45 14 Q -44 18 -46 21"
-                            fill="none" stroke="rgba(125,211,252,0.55)" stroke-width="0.7"/>
+                    <g class="anim-spark-b">
+                      <circle cx="-31" cy="-11" r="3.4" fill="rgba(125,211,252,0.34)"/>
+                      <circle cx="-31" cy="-11" r="1.35" fill="#FEF3C7"/>
+                    </g>
+
+                    <!-- Active Paired Orbital Service Units (Articulated Tendrils Servicing Arrays) -->
+                    <g class="anim-service-a">
+                      <g class="anim-bell">
+                        <path d="M -5 0 C -5 -7, 5 -7, 5 0 C 3 2, -3 2, -5 0 Z"
+                              fill="rgba(94,193,50,0.26)" stroke="#86EFAC" stroke-width="1"/>
+                        <circle cx="0" cy="-2.2" r="1.1" fill="#FEF3C7" opacity="0.75"/>
+                      </g>
+                      <g class="anim-tendril-a" fill="none" stroke-linecap="round">
+                        <path d="M -3 1 Q -10 3 -15 7" stroke="#86EFAC" stroke-width="0.85" opacity="0.82"/>
+                        <path d="M 0 1.5 Q -6 7 -11 11" stroke="rgba(134,239,172,0.72)" stroke-width="0.75"/>
+                        <path d="M 3 1 Q -1 7 -3 12" stroke="rgba(200,170,110,0.62)" stroke-width="0.7"/>
+                        <circle cx="-15" cy="7" r="1.05" fill="#FEF3C7" class="anim-pulse"/>
+                      </g>
+                    </g>
+                    <g class="anim-service-b">
+                      <g class="anim-bell">
+                        <path d="M -4.5 0 C -4.5 6.5, 4.5 6.5, 4.5 0 C 2.8 -1.8, -2.8 -1.8, -4.5 0 Z"
+                              fill="rgba(125,211,252,0.24)" stroke="#7DD3FC" stroke-width="1"/>
+                        <circle cx="0" cy="2" r="1.05" fill="#E0F2FE" opacity="0.78"/>
+                      </g>
+                      <g class="anim-tendril-b" fill="none" stroke-linecap="round">
+                        <path d="M -2.5 -1 Q -1 -8 3 -13" stroke="rgba(125,211,252,0.72)" stroke-width="0.75"/>
+                        <path d="M 0 -1.5 Q 5 -8 10 -13" stroke="#7DD3FC" stroke-width="0.85" opacity="0.84"/>
+                        <path d="M 2.5 -1 Q 9 -5 14 -9" stroke="rgba(200,170,110,0.62)" stroke-width="0.7"/>
+                        <circle cx="10" cy="-13" r="1.05" fill="#FEF3C7" class="anim-pulse"/>
+                      </g>
                     </g>
                   </g>
 
@@ -1231,18 +1276,14 @@
                 <span class="track-kicker">Semi &amp; Full Automation Simulations</span>
               </div>
               <h2>Harsh-Environment Edge Automation &amp; Satellite Maintenance</h2>
-              <p class="track-desc">
-                Deterministic semi- and full-automation system simulations engineered for autonomous operation at the edge under extreme constraints: <strong>Avionics, Nanites, Deep Space, and Satellite Maintenance</strong>.
-              </p>
+              <p class="track-desc">Autonomous simulations for <strong>Orbital Maintenance, Avionics, and Nanites</strong>.</p>
 
               <div class="nda-panel">
                 <div class="nda-head">
                   <span class="nda-badge">NDA RESTRICTED &middot; SCHEDULED RELEASE</span>
                   <span class="nda-timestamp">21.01.2027 &middot; 03:44:17,005946 UTC+3</span>
                 </div>
-                <p>
-                  Due to strict NDA restrictions, client references cannot be shared publicly. Selected orbital &amp; edge-simulation demos are scheduled to open for technical review on the release window above.
-                </p>
+                <p>NDA-restricted program &mdash; selected simulations open for review on the window above.</p>
                 <div class="countdown-grid" aria-label="Review Release Countdown">
                   <div class="cd-cell"><span class="cd-val" id="cd-d">--</span><span class="cd-lbl">Days</span></div>
                   <div class="cd-cell"><span class="cd-val" id="cd-h">--</span><span class="cd-lbl">Hours</span></div>
@@ -1378,7 +1419,7 @@
         <div class="footer-bottom-left">
           <button type="button" id="active-build-btn" class="build-trigger" aria-haspopup="dialog" aria-controls="build-z-layer">
             <span class="dot"></span>
-            <span>1213 V26 Flux</span>
+            <span>1214 V27 Minimal</span>
           </button>
         </div>
 
