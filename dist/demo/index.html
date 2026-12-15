@@ -1473,6 +1473,55 @@
     .slot-pick-btn:hover, .slot-pick-btn.active {
       border-color: var(--gmm-blue); background: var(--gmm-blue-soft); color: var(--gmm-blue);
     }
+
+    /* n8n x WhatsApp HITL Bridge */
+    .vc-msg.whatsapp {
+      align-self: flex-start;
+      background: linear-gradient(135deg, #064E3B 0%, #065F46 100%);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #ECFDF5;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 8px 22px -12px rgba(16, 185, 129, 0.55);
+    }
+    .vc-msg.whatsapp .vc-msg-role { color: #6EE7B7; }
+    .vc-status-pill.wa-live { background: rgba(16, 185, 129, 0.22); border-color: #10B981; color: #A7F3D0; }
+    .wa-bridge-box {
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, #FFFFFF 100%);
+      border-radius: 12px;
+      padding: 0.72rem 0.85rem;
+    }
+    .wa-bridge-box summary {
+      list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      cursor: pointer; font-size: 0.68rem; font-weight: 700; color: var(--ink-900);
+    }
+    .wa-bridge-box summary::-webkit-details-marker { display: none; }
+    .wa-bridge-body {
+      margin-top: 0.7rem; padding-top: 0.65rem; border-top: 1px solid var(--line-soft);
+      display: flex; flex-direction: column; gap: 0.52rem;
+    }
+    .wa-bridge-input {
+      width: 100%; padding: 0.44rem 0.62rem; border-radius: 8px;
+      border: 1px solid var(--line); background: #FFFFFF;
+      font-family: inherit; font-size: 0.66rem; color: var(--ink-900);
+    }
+    .wa-bridge-input:focus { outline: none; border-color: var(--gmm-green-deep); }
+    .wa-bridge-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .wa-bridge-btn {
+      padding: 0.36rem 0.65rem; border-radius: 8px; font-size: 0.63rem; font-weight: 700;
+      border: 1px solid var(--line); background: #FFFFFF; color: var(--ink-700);
+      transition: all 0.16s;
+    }
+    .wa-bridge-btn:hover { border-color: var(--gmm-green-deep); color: var(--gmm-green-deep); }
+    .wa-bridge-btn.active {
+      background: var(--gmm-green-deep); border-color: var(--gmm-green-deep); color: #FFFFFF;
+    }
+    .wa-bridge-log {
+      font-size: 0.6rem; color: var(--ink-500); line-height: 1.45;
+      background: var(--canvas); border: 1px solid var(--line-soft);
+      border-radius: 8px; padding: 0.42rem 0.58rem;
+    }
     .book-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
 
     @media (max-width: 1040px) {
@@ -2431,6 +2480,7 @@
                   <button type="button" class="seg-btn active" data-vc-lang="en-US" style="color:#CBD5E1;">EN</button>
                   <button type="button" class="seg-btn" data-vc-lang="tr-TR" style="color:#CBD5E1;">TR</button>
                 </div>
+                <span id="wa-live-pill" class="vc-status-pill" title="n8n WhatsApp HITL Bridge status">WA: OFF</span>
                 <span id="vc-status-pill" class="vc-status-pill">READY</span>
               </div>
             </div>
@@ -2449,7 +2499,7 @@
 
               <div class="vc-action-row">
                 <button type="button" id="vc-sim-btn" class="mri-chip on-green">&#9654; Simulate Live B2B Call</button>
-                <button type="button" id="vc-tts-btn" class="mri-chip on">Voice Audio: ON</button>
+                <button type="button" id="vc-tts-btn" class="mri-chip" aria-pressed="false" title="Click to unmute voice reading">&#128263; Voice Audio: MUTED</button>
                 <button type="button" id="vc-reset-btn" class="mri-chip">Reset Call</button>
               </div>
             </div>
@@ -2496,8 +2546,30 @@
               <a id="book-wa-btn" href="https://wa.me/905369281587" target="_blank" rel="noopener noreferrer" class="btn-soft" style="justify-content:center;color:var(--gmm-green-deep);">WhatsApp Direct &#8599;</a>
             </div>
 
+            <!-- n8n x Meta WhatsApp Cloud API Bidirectional HITL Bridge -->
+            <details id="wa-bridge-panel" class="wa-bridge-box">
+              <summary>
+                <span>&#128279; n8n &times; WhatsApp Live Bridge (HITL)</span>
+                <span id="wa-bridge-badge" class="hc-tag blue">OFFLINE</span>
+              </summary>
+              <div class="wa-bridge-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.61rem;color:var(--ink-500);">
+                  <span>Session ID: <strong id="wa-session-id" style="color:var(--ink-900);">#ECHO</strong></span>
+                  <span>Poll: <strong>3s</strong> &middot; Meta Cloud API</span>
+                </div>
+                <input type="url" id="wa-n8n-url" class="wa-bridge-input" placeholder="n8n Base URL (e.g. https://n8n.gmmengineering.com)" autocomplete="off">
+                <input type="password" id="wa-n8n-token" class="wa-bridge-input" placeholder="Optional Bridge Secret (X-GMM-Bridge-Token)" autocomplete="off">
+                <div class="wa-bridge-row">
+                  <button type="button" id="wa-relay-toggle" class="wa-bridge-btn">Enable Live Relay</button>
+                  <button type="button" id="wa-takeover-toggle" class="wa-bridge-btn" title="Pause Echo scripted replies when replying live from WhatsApp">Human Takeover: OFF</button>
+                  <button type="button" id="wa-ping-btn" class="wa-bridge-btn">Test WhatsApp Ping</button>
+                </div>
+                <div id="wa-bridge-log" class="wa-bridge-log">Enter your n8n URL and click <strong>Enable Live Relay</strong>. Visitor messages forward to WhatsApp; your WhatsApp replies are spoken aloud here via TTS.</div>
+              </div>
+            </details>
+
             <div class="research-disclaimer">
-              <strong>Architecture Note:</strong> Runs natively via W3C <code>SpeechRecognition</code> + <code>SpeechSynthesis</code> with zero server cost and zero API keys in the browser. Confirmed bookings route directly to <strong>ai@gmmengineering.com</strong> (Cloudflare Email Routing &rarr; Gmail) and Google Calendar.
+              <strong>Architecture Note:</strong> Runs natively via W3C <code>SpeechRecognition</code> + <code>SpeechSynthesis</code> with zero server cost and zero API keys in the browser. Confirmed bookings route to <strong>ai@gmmengineering.com</strong>, Google Calendar, and optionally bidirectional <strong>n8n &times; Meta WhatsApp Cloud API</strong> (Human-in-the-Loop).
             </div>
           </div>
         </div>
@@ -3971,18 +4043,145 @@
     }
 
     // =====================================================================
-    // B2B VOICE SALES & DEMO-BOOKING AGENT (ECHO v1.0 — FREE WEB SPEECH API)
+    // B2B VOICE SALES & DEMO-BOOKING AGENT (ECHO v1.1 — WEB SPEECH + n8n WHATSAPP HITL)
     // =====================================================================
+    function makeEchoSessionId() {
+      return 'E' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    }
+
     const voiceState = {
       lang: 'en-US',
-      ttsEnabled: true,
+      ttsEnabled: false,
       listening: false,
       step: 0, // 0:track, 1:name+company, 2:slot, 3:email, 4:confirmed
+      sessionId: makeEchoSessionId(),
       lead: { track: '', name: '', company: '', slotLabel: '', slotStart: null, email: '' },
       transcript: [],
       recognition: null,
-      simTimers: []
+      simTimers: [],
+      waBridge: {
+        baseUrl: '',
+        token: '',
+        enabled: false,
+        takeover: false,
+        lastTs: 0,
+        pollTimer: null,
+        seenIds: new Set()
+      }
     };
+
+    function waNormalizeBaseUrl(raw) {
+      let u = (raw || '').trim().replace(/\/+$/, '');
+      u = u.replace(/\/webhook(-test)?\/echo-(web-to-wa|wa-poll)$/i, '');
+      return u;
+    }
+
+    function waLog(msg) {
+      const el = document.getElementById('wa-bridge-log');
+      if (el) el.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+    }
+
+    function waSyncUi() {
+      const wb = voiceState.waBridge;
+      const pill = document.getElementById('wa-live-pill');
+      const badge = document.getElementById('wa-bridge-badge');
+      const sidEl = document.getElementById('wa-session-id');
+      const relayBtn = document.getElementById('wa-relay-toggle');
+      const takeoverBtn = document.getElementById('wa-takeover-toggle');
+      if (sidEl) sidEl.textContent = '#' + voiceState.sessionId;
+      if (pill) {
+        pill.textContent = wb.enabled ? `WA LIVE · #${voiceState.sessionId}` : 'WA: OFF';
+        pill.className = 'vc-status-pill' + (wb.enabled ? ' wa-live' : '');
+      }
+      if (badge) {
+        badge.textContent = wb.enabled ? (wb.takeover ? 'HUMAN LIVE' : 'RELAY LIVE') : 'OFFLINE';
+        badge.className = wb.enabled ? 'hc-tag' : 'hc-tag blue';
+      }
+      if (relayBtn) {
+        relayBtn.textContent = wb.enabled ? 'Stop Live Relay' : 'Enable Live Relay';
+        relayBtn.classList.toggle('active', wb.enabled);
+      }
+      if (takeoverBtn) {
+        takeoverBtn.textContent = `Human Takeover: ${wb.takeover ? 'ON' : 'OFF'}`;
+        takeoverBtn.classList.toggle('active', wb.takeover);
+      }
+    }
+
+    async function waSendEvent(eventType, text = '') {
+      const wb = voiceState.waBridge;
+      const base = waNormalizeBaseUrl(wb.baseUrl);
+      if (!wb.enabled || !base) return { ok: false, skipped: true };
+      const headers = { 'Content-Type': 'application/json' };
+      if (wb.token) headers['X-GMM-Bridge-Token'] = wb.token;
+      try {
+        const res = await fetch(`${base}/webhook/echo-web-to-wa`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            sessionId: voiceState.sessionId,
+            event: eventType,
+            text,
+            lang: voiceState.lang,
+            step: voiceState.step,
+            lead: voiceState.lead,
+            timestamp: new Date().toISOString(),
+            pageUrl: window.location.href
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false) {
+          waLog(`Outbound error (${res.status}): ${data.error || 'Check n8n webhook URL / token'}`);
+          return { ok: false };
+        }
+        waLog(`Sent "${eventType}" → WhatsApp (#${voiceState.sessionId})`);
+        return { ok: true, data };
+      } catch (err) {
+        waLog(`Network/CORS error reaching n8n: ${err.message}`);
+        return { ok: false };
+      }
+    }
+
+    async function waPollReplies() {
+      const wb = voiceState.waBridge;
+      const base = waNormalizeBaseUrl(wb.baseUrl);
+      if (!wb.enabled || !base) return;
+      const headers = {};
+      if (wb.token) headers['X-GMM-Bridge-Token'] = wb.token;
+      const url = `${base}/webhook/echo-wa-poll?sessionId=${encodeURIComponent(voiceState.sessionId)}&after=${encodeURIComponent(wb.lastTs)}`;
+      try {
+        const res = await fetch(url, { method: 'GET', headers });
+        if (!res.ok) return;
+        const data = await res.json().catch(() => null);
+        if (!data || !Array.isArray(data.messages) || !data.messages.length) return;
+        for (const m of data.messages) {
+          const mid = m.id || String(m.ts);
+          if (wb.seenIds.has(mid)) continue;
+          wb.seenIds.add(mid);
+          if (Number(m.ts) > wb.lastTs) wb.lastTs = Number(m.ts);
+          if (!wb.takeover) {
+            wb.takeover = true;
+            waSyncUi();
+          }
+          vcAddMsg('whatsapp', m.text, true, `${m.sender || 'GMM Engineering'} · WhatsApp Live`);
+          waLog(voiceState.ttsEnabled
+            ? `Live WhatsApp reply spoken aloud (${m.sender || 'GMM Team'})`
+            : `Live WhatsApp reply received (${m.sender || 'GMM Team'}) — unmute 🔇 to hear voice`);
+        }
+      } catch (e) {}
+    }
+
+    function waStartPolling() {
+      waStopPolling();
+      voiceState.waBridge.pollTimer = setInterval(waPollReplies, 3000);
+      waPollReplies();
+    }
+
+    function waStopPolling() {
+      if (voiceState.waBridge.pollTimer) {
+        clearInterval(voiceState.waBridge.pollTimer);
+        voiceState.waBridge.pollTimer = null;
+      }
+    }
 
     function getUpcomingSlots() {
       const slots = [];
@@ -4028,16 +4227,16 @@
       } catch (e) {}
     }
 
-    function vcAddMsg(role, text, speak = false) {
+    function vcAddMsg(role, text, speak = false, customSender = '') {
       voiceState.transcript.push({ role, text });
       const feed = document.getElementById('vc-feed');
       const div = document.createElement('div');
       div.className = 'vc-msg ' + role;
-      const roleLbl = role === 'agent' ? 'Echo · GMM Voice SDR' : 'You';
-      div.innerHTML = `<span class="vc-msg-role">${roleLbl}</span>${text.replace(/</g, '&lt;')}`;
+      const roleLbl = customSender || (role === 'agent' ? 'Echo · GMM Voice SDR' : (role === 'whatsapp' ? 'GMM Team · WhatsApp Live' : 'You'));
+      div.innerHTML = `<span class="vc-msg-role">${roleLbl.replace(/</g, '&lt;')}</span>${text.replace(/</g, '&lt;')}`;
       feed.appendChild(div);
       feed.scrollTop = feed.scrollHeight;
-      if (role === 'agent' && speak) vcSpeak(text);
+      if ((role === 'agent' || role === 'whatsapp') && speak) vcSpeak(text);
     }
 
     function fmtGcalDate(d) {
@@ -4124,6 +4323,21 @@
       const mailM = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
       if (mailM) voiceState.lead.email = mailM[0];
 
+      // Forward every visitor utterance to WhatsApp when n8n bridge is active
+      if (voiceState.waBridge.enabled) {
+        waSendEvent('user_message', text);
+      }
+
+      // In Human Takeover mode, let the live WhatsApp operator answer instead of scripted Echo replies
+      if (voiceState.waBridge.enabled && voiceState.waBridge.takeover) {
+        vcSetStatus(tr ? 'WHATSAPP YANITI BEKLENIYOR' : 'AWAITING WHATSAPP REPLY', 'wa-live');
+        syncCrmCard();
+        renderQuickReplies();
+        return;
+      }
+
+      const prevStep = voiceState.step;
+
       if (voiceState.step === 0) {
         if (/(ape|ojs|journal|publish|yayin|dergi|makale)/.test(low)) voiceState.lead.track = 'APE Scientific Publishing / OJS';
         else if (/(mri|dicom|rsna|med|klinik|saglik|health)/.test(low)) voiceState.lead.track = 'Clinical AI / Medical Imaging';
@@ -4169,6 +4383,10 @@
           : `Your booking brief is ready on the right. Click Reset Call anytime to qualify another B2B demo.`, true);
       }
 
+      if (prevStep < 4 && voiceState.step === 4 && voiceState.waBridge.enabled) {
+        waSendEvent('lead_confirmed', text);
+      }
+
       syncCrmCard();
       renderQuickReplies();
     }
@@ -4208,6 +4426,10 @@
       clearSimTimers();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       voiceState.step = 0;
+      voiceState.sessionId = makeEchoSessionId();
+      voiceState.waBridge.takeover = false;
+      voiceState.waBridge.lastTs = Date.now();
+      voiceState.waBridge.seenIds.clear();
       voiceState.lead = { track: '', name: '', company: '', slotLabel: '', slotStart: null, email: '' };
       voiceState.transcript = [];
       document.getElementById('vc-feed').innerHTML = '';
@@ -4217,6 +4439,7 @@
         ? 'Merhaba! Ben Echo, GMM Engineering B2B sesli demo asistanıyım. Hangi alanda canlı demo planlamak istersiniz? (AI Ajanlar, APE Yayıncılık, Klinik AI veya Otomasyon)'
         : 'Hello! I am Echo, GMM Engineering’s B2B voice concierge. Which solution would you like a live demo of today—AI & Multi-Agent pipelines, APE Publishing, Clinical AI, or Industrial Automation?', false);
       vcSetStatus('READY');
+      waSyncUi();
       syncCrmCard();
       renderQuickReplies();
     }
@@ -4262,13 +4485,97 @@
       ttsBtn.addEventListener('click', () => {
         voiceState.ttsEnabled = !voiceState.ttsEnabled;
         ttsBtn.classList.toggle('on', voiceState.ttsEnabled);
-        ttsBtn.textContent = `Voice Audio: ${voiceState.ttsEnabled ? 'ON' : 'OFF'}`;
+        ttsBtn.setAttribute('aria-pressed', String(voiceState.ttsEnabled));
+        ttsBtn.textContent = voiceState.ttsEnabled ? '🔊 Voice Audio: ON' : '🔇 Voice Audio: MUTED';
         if (!voiceState.ttsEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
       });
 
       document.getElementById('vc-sim-btn').addEventListener('click', runSimulatedB2bCall);
       document.getElementById('vc-reset-btn').addEventListener('click', resetVoiceCall);
       document.getElementById('book-ics-btn').addEventListener('click', downloadIcsInvite);
+
+      // Initialize n8n x Meta WhatsApp HITL Bridge controls
+      const urlInp = document.getElementById('wa-n8n-url');
+      const tokInp = document.getElementById('wa-n8n-token');
+      const relayBtn = document.getElementById('wa-relay-toggle');
+      const takeoverBtn = document.getElementById('wa-takeover-toggle');
+      const pingBtn = document.getElementById('wa-ping-btn');
+
+      const qp = new URLSearchParams(window.location.search);
+      const savedUrl = qp.get('n8n') || localStorage.getItem('gmm_echo_n8n_url') || '';
+      const savedTok = localStorage.getItem('gmm_echo_n8n_token') || '';
+      if (urlInp) urlInp.value = savedUrl;
+      if (tokInp) tokInp.value = savedTok;
+      voiceState.waBridge.baseUrl = waNormalizeBaseUrl(savedUrl);
+      voiceState.waBridge.token = savedTok;
+
+      const saveBridgeInputs = () => {
+        voiceState.waBridge.baseUrl = waNormalizeBaseUrl(urlInp ? urlInp.value : '');
+        voiceState.waBridge.token = (tokInp ? tokInp.value : '').trim();
+        try {
+          localStorage.setItem('gmm_echo_n8n_url', voiceState.waBridge.baseUrl);
+          localStorage.setItem('gmm_echo_n8n_token', voiceState.waBridge.token);
+        } catch (e) {}
+      };
+      if (urlInp) urlInp.addEventListener('change', saveBridgeInputs);
+      if (tokInp) tokInp.addEventListener('change', saveBridgeInputs);
+
+      if (relayBtn) {
+        relayBtn.addEventListener('click', () => {
+          saveBridgeInputs();
+          if (!voiceState.waBridge.enabled && !voiceState.waBridge.baseUrl) {
+            waLog('Please enter your n8n Base URL first (e.g. https://n8n.gmmengineering.com).');
+            if (urlInp) urlInp.focus();
+            return;
+          }
+          voiceState.waBridge.enabled = !voiceState.waBridge.enabled;
+          if (voiceState.waBridge.enabled) {
+            voiceState.waBridge.lastTs = Date.now() - 5000;
+            waStartPolling();
+            waLog(`Live Relay ON for #${voiceState.sessionId}. Polling n8n every 3s.`);
+          } else {
+            waStopPolling();
+            voiceState.waBridge.takeover = false;
+            waLog('Live Relay stopped.');
+          }
+          waSyncUi();
+        });
+      }
+
+      if (takeoverBtn) {
+        takeoverBtn.addEventListener('click', () => {
+          voiceState.waBridge.takeover = !voiceState.waBridge.takeover;
+          waLog(voiceState.waBridge.takeover
+            ? 'Human Takeover ON — scripted Echo replies paused; your WhatsApp replies speak live.'
+            : 'Human Takeover OFF — Echo scripted qualification resumed.');
+          waSyncUi();
+        });
+      }
+
+      if (pingBtn) {
+        pingBtn.addEventListener('click', async () => {
+          saveBridgeInputs();
+          if (!voiceState.waBridge.baseUrl) {
+            waLog('Enter your n8n Base URL before testing.');
+            if (urlInp) urlInp.focus();
+            return;
+          }
+          if (!voiceState.waBridge.enabled) {
+            voiceState.waBridge.enabled = true;
+            voiceState.waBridge.lastTs = Date.now() - 5000;
+            waStartPolling();
+            waSyncUi();
+          }
+          waLog(`Sending test ping (#${voiceState.sessionId}) to WhatsApp...`);
+          await waSendEvent('ping', 'GMM Echo Bridge Test');
+        });
+      }
+
+      if (qp.get('n8n') && voiceState.waBridge.baseUrl) {
+        voiceState.waBridge.enabled = true;
+        voiceState.waBridge.lastTs = Date.now() - 5000;
+        waStartPolling();
+      }
 
       document.getElementById('vc-text-form').addEventListener('submit', (e) => {
         e.preventDefault();

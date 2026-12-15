@@ -1,0 +1,324 @@
+{
+  "name": "GMM Echo Voice Agent <-> WhatsApp HITL Bridge (Meta Cloud API)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "echo-web-to-wa",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "node-webhook-outbound",
+      "name": "Webhook: Echo -> WA",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 220],
+      "webhookId": "gmm-echo-web-to-wa"
+    },
+    {
+      "parameters": {
+        "jsCode": "const staticData = $getWorkflowStaticData('global');\nstaticData.sessions = staticData.sessions || {};\nstaticData.queues = staticData.queues || {};\nstaticData.wamidToSession = staticData.wamidToSession || {};\n\nconst input = $input.first().json;\nconst headers = input.headers || {};\nconst body = input.body || input;\n\nconst expectedToken = ($env.GMM_ECHO_BRIDGE_TOKEN || '').trim();\nif (expectedToken) {\n  const provided = (headers['x-gmm-bridge-token'] || headers['X-GMM-Bridge-Token'] || '').trim();\n  if (provided !== expectedToken) {\n    return [{ json: { authorized: false, error: 'Invalid bridge token' } }];\n  }\n}\n\nconst sessionId = String(body.sessionId || 'ECHO-' + Math.random().toString(36).slice(2, 6).toUpperCase()).toUpperCase();\nconst eventType = String(body.event || 'user_message');\nconst text = String(body.text || '').trim();\nconst lang = String(body.lang || 'tr-TR');\nconst lead = body.lead || {};\nconst now = Date.now();\n\n// Prune sessions older than 24h\nfor (const [sid, meta] of Object.entries(staticData.sessions)) {\n  if (now - (meta.updatedAt || 0) > 86400000) {\n    delete staticData.sessions[sid];\n    delete staticData.queues[sid];\n  }\n}\n\nstaticData.sessions[sessionId] = {\n  sessionId,\n  lang,\n  lead,\n  updatedAt: now\n};\nstaticData.latestSessionId = sessionId;\nif (!staticData.queues[sessionId]) staticData.queues[sessionId] = [];\n\nlet whatsappText = '';\nif (eventType === 'ping') {\n  whatsappText = `🟢 [ECHO TEST | #${sessionId}]\\nGMM Web Sesli Asistan ↔ WhatsApp köprüsü aktif!\\n\\n↩️ Bu mesaja yanıt vererek web ekranında sesli okutabilirsiniz.`;\n} else if (eventType === 'lead_confirmed') {\n  whatsappText = [\n    `✅ [ECHO DEMO TALEBİ | #${sessionId}]`,\n    `👤 İsim: ${lead.name || '—'} (${lead.company || '—'})`,\n    `🎯 Alan: ${lead.track || '—'}`,\n    `📅 Slot: ${lead.slotLabel || '—'}`,\n    `📧 E-posta: ${lead.email || '—'}`,\n    ``,\n    `↩️ Bu mesaja yanıt vererek ziyaretçiye canlı sesli cevap gönderebilirsiniz.`\n  ].join('\\n');\n} else {\n  const who = [lead.name, lead.company].filter(Boolean).join(' · ') || 'Web Ziyaretçisi';\n  whatsappText = [\n    `🎙️ [ECHO CANLI | #${sessionId}]`,\n    `👤 ${who}${lead.track ? ' | ' + lead.track : ''}`,\n    `💬 \"${text}\"`,\n    ``,\n    `↩️ Yanıtla (Reply) → Web'de sesli okunur.`\n  ].join('\\n');\n}\n\nreturn [{\n  json: {\n    authorized: true,\n    sessionId,\n    eventType,\n    whatsappText\n  }\n}];"
+      },
+      "id": "node-format-outbound",
+      "name": "Auth & Format Outbound",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 220]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.authorized }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node-if-authorized",
+      "name": "Is Authorized?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 220]
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID || 'YOUR_WHATSAPP_PHONE_NUMBER_ID' }}",
+        "recipientPhoneNumber": "={{ $env.GMM_WHATSAPP_TO || '905369281587' }}",
+        "textBody": "={{ $json.whatsappText }}"
+      },
+      "id": "node-whatsapp-send",
+      "name": "WhatsApp: Send to GMM",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [920, 140],
+      "credentials": {
+        "whatsAppApi": {
+          "id": "REPLACE_WITH_YOUR_WHATSAPP_CREDENTIAL_ID",
+          "name": "Meta WhatsApp Cloud API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const staticData = $getWorkflowStaticData('global');\nstaticData.wamidToSession = staticData.wamidToSession || {};\n\nconst prev = $('Auth & Format Outbound').first().json;\nconst waResp = $input.first().json || {};\nconst wamid = waResp.messages && waResp.messages[0] ? waResp.messages[0].id : null;\n\nif (wamid && prev.sessionId) {\n  staticData.wamidToSession[wamid] = prev.sessionId;\n  // Keep map bounded to last 200 message IDs\n  const keys = Object.keys(staticData.wamidToSession);\n  if (keys.length > 200) {\n    for (const k of keys.slice(0, keys.length - 200)) {\n      delete staticData.wamidToSession[k];\n    }\n  }\n}\n\nreturn [{\n  json: {\n    ok: true,\n    sessionId: prev.sessionId,\n    event: prev.eventType,\n    delivered: Boolean(wamid),\n    wamid\n  }\n}];"
+      },
+      "id": "node-record-wamid",
+      "name": "Record WA Message ID",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1160, 140]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              },
+              {
+                "name": "Access-Control-Allow-Headers",
+                "value": "Content-Type, X-GMM-Bridge-Token"
+              }
+            ]
+          }
+        }
+      },
+      "id": "node-respond-outbound-ok",
+      "name": "Respond: Outbound OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1380, 140]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'Unauthorized bridge token' } }}",
+        "options": {
+          "responseCode": 401,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              },
+              {
+                "name": "Access-Control-Allow-Headers",
+                "value": "Content-Type, X-GMM-Bridge-Token"
+              }
+            ]
+          }
+        }
+      },
+      "id": "node-respond-outbound-401",
+      "name": "Respond: 401 Unauthorized",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [920, 340]
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ]
+      },
+      "id": "node-whatsapp-trigger",
+      "name": "WhatsApp Trigger (Inbound)",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [220, 560],
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "REPLACE_WITH_YOUR_WHATSAPP_TRIGGER_CREDENTIAL_ID",
+          "name": "Meta WhatsApp Trigger API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const staticData = $getWorkflowStaticData('global');\nstaticData.queues = staticData.queues || {};\nstaticData.wamidToSession = staticData.wamidToSession || {};\n\nconst payload = $input.first().json || {};\nconst messages = payload.messages || (payload.entry?.[0]?.changes?.[0]?.value?.messages) || [];\nconst contacts = payload.contacts || (payload.entry?.[0]?.changes?.[0]?.value?.contacts) || [];\n\nif (!messages.length) {\n  return [{ json: { skipped: true, reason: 'No message object in webhook payload' } }];\n}\n\nconst msg = messages[0];\nconst rawText = (msg.text && msg.text.body) ? String(msg.text.body).trim() : '';\nif (!rawText) {\n  return [{ json: { skipped: true, reason: 'Non-text WhatsApp message ignored' } }];\n}\n\nconst fromDigits = String(msg.from || '').replace(/\\D/g, '');\nconst allowedOperator = String($env.GMM_WHATSAPP_TO || '').replace(/\\D/g, '');\nif (allowedOperator && fromDigits && fromDigits !== allowedOperator) {\n  return [{ json: { skipped: true, reason: 'Sender is not authorized GMM operator', from: fromDigits } }];\n}\n\n// Resolve target web sessionId: 1) Quoted reply wamid, 2) #SID prefix, 3) Latest active session\nlet sessionId = null;\nlet cleanText = rawText;\n\nconst quotedWamid = msg.context && msg.context.id ? msg.context.id : null;\nif (quotedWamid && staticData.wamidToSession[quotedWamid]) {\n  sessionId = staticData.wamidToSession[quotedWamid];\n}\n\nconst sidMatch = cleanText.match(/^#([A-Z0-9-]{4,16})\\s+([\\s\\S]+)$/i);\nif (sidMatch) {\n  sessionId = sidMatch[1].toUpperCase();\n  cleanText = sidMatch[2].trim();\n}\n\nif (!sessionId) {\n  sessionId = staticData.latestSessionId || null;\n}\n\nif (!sessionId) {\n  return [{ json: { skipped: true, reason: 'No active Echo web session found' } }];\n}\n\nconst senderName = (contacts[0] && contacts[0].profile && contacts[0].profile.name)\n  ? contacts[0].profile.name\n  : 'GMM Engineering';\n\nconst entry = {\n  id: msg.id || ('wa-' + Date.now()),\n  ts: Date.now(),\n  sender: senderName,\n  text: cleanText\n};\n\nstaticData.queues[sessionId] = staticData.queues[sessionId] || [];\nstaticData.queues[sessionId].push(entry);\nif (staticData.queues[sessionId].length > 50) {\n  staticData.queues[sessionId] = staticData.queues[sessionId].slice(-50);\n}\n\nreturn [{ json: { queued: true, sessionId, entry } }];"
+      },
+      "id": "node-queue-inbound",
+      "name": "Queue WhatsApp Reply for Web",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 560]
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "echo-wa-poll",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "node-webhook-poll",
+      "name": "Webhook: Echo Poll",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 820],
+      "webhookId": "gmm-echo-wa-poll"
+    },
+    {
+      "parameters": {
+        "jsCode": "const staticData = $getWorkflowStaticData('global');\nstaticData.queues = staticData.queues || {};\n\nconst input = $input.first().json || {};\nconst headers = input.headers || {};\nconst query = input.query || {};\n\nconst expectedToken = ($env.GMM_ECHO_BRIDGE_TOKEN || '').trim();\nif (expectedToken) {\n  const provided = (headers['x-gmm-bridge-token'] || headers['X-GMM-Bridge-Token'] || query.token || '').trim();\n  if (provided !== expectedToken) {\n    return [{ json: { ok: false, error: 'Invalid bridge token', messages: [] } }];\n  }\n}\n\nconst sessionId = String(query.sessionId || '').toUpperCase();\nconst afterTs = Number(query.after || 0);\n\nconst all = sessionId && staticData.queues[sessionId] ? staticData.queues[sessionId] : [];\nconst fresh = all.filter(m => Number(m.ts || 0) > afterTs);\n\nreturn [{\n  json: {\n    ok: true,\n    sessionId,\n    messages: fresh,\n    serverTime: Date.now()\n  }\n}];"
+      },
+      "id": "node-read-queue",
+      "name": "Read Pending WhatsApp Replies",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 820]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              },
+              {
+                "name": "Access-Control-Allow-Headers",
+                "value": "Content-Type, X-GMM-Bridge-Token"
+              }
+            ]
+          }
+        }
+      },
+      "id": "node-respond-poll",
+      "name": "Respond: Echo Poll",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [740, 820]
+    }
+  ],
+  "connections": {
+    "Webhook: Echo -> WA": {
+      "main": [
+        [
+          {
+            "node": "Auth & Format Outbound",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auth & Format Outbound": {
+      "main": [
+        [
+          {
+            "node": "Is Authorized?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Authorized?": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp: Send to GMM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond: 401 Unauthorized",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp: Send to GMM": {
+      "main": [
+        [
+          {
+            "node": "Record WA Message ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record WA Message ID": {
+      "main": [
+        [
+          {
+            "node": "Respond: Outbound OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Trigger (Inbound)": {
+      "main": [
+        [
+          {
+            "node": "Queue WhatsApp Reply for Web",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Echo Poll": {
+      "main": [
+        [
+          {
+            "node": "Read Pending WhatsApp Replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Pending WhatsApp Replies": {
+      "main": [
+        [
+          {
+            "node": "Respond: Echo Poll",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "GMM Engineering"
+    },
+    {
+      "name": "WhatsApp HITL"
+    },
+    {
+      "name": "Echo Voice Agent"
+    }
+  ]
+}
