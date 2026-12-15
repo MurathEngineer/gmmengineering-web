@@ -2592,23 +2592,36 @@
       const pTxt = document.getElementById("liveEngineText");
       const statusEl = document.getElementById("tunnelDrawerStatus");
       const goldBtn = document.getElementById("btnLiveGold");
-      try {
-        const ctrl = new AbortController();
-        setTimeout(() => ctrl.abort(), 3200);
-        const r = await fetch(`${apiBase()}/health`, { signal: ctrl.signal });
-        if (r.ok) {
-          const j = await r.json();
-          state.tunnelOnline = true;
-          pill.classList.add("online");
-          pTxt.textContent = "Live PyTorch Engine · ONLINE";
-          goldBtn.style.display = "inline-flex";
-          statusEl.textContent = `ONLINE: ${apiBase()} (${j.device || "PyTorch Ready"})`;
-          document.getElementById("rtcPill").classList.add("online");
-          document.getElementById("rtcLabel").textContent = "MR4I · Live Engine";
-          rtcLog("OK", "TUNNEL", `Connected to ${apiBase()}`);
-          return;
-        }
-      } catch (e) {}
+      const urlInput = document.getElementById("apiUrlInput");
+      const primary = apiBase();
+      const candidates = [primary, "http://127.0.0.1:8000", "http://localhost:8000"]
+        .filter((v, i, a) => v && a.indexOf(v) === i);
+
+      for (const base of candidates) {
+        try {
+          const ctrl = new AbortController();
+          const ms = (base.startsWith("http://127.0.0.1") || base.startsWith("http://localhost")) ? 1600 : 3200;
+          const timer = setTimeout(() => ctrl.abort(), ms);
+          const r = await fetch(`${base}/health`, { signal: ctrl.signal });
+          clearTimeout(timer);
+          if (r.ok) {
+            const j = await r.json().catch(() => ({}));
+            if (urlInput && base !== primary) urlInput.value = base;
+            const gpuTag = j.remote_gpu_worker && j.remote_gpu_worker.online
+              ? (j.remote_gpu_worker.gpu_name || "YAZEM RTX GPU")
+              : (j.gpu_name || j.device || "PyTorch Ready");
+            state.tunnelOnline = true;
+            pill.classList.add("online");
+            pTxt.textContent = `Live PyTorch Engine · ${gpuTag}`;
+            goldBtn.style.display = "inline-flex";
+            statusEl.textContent = `ONLINE: ${base} (${gpuTag})`;
+            document.getElementById("rtcPill").classList.add("online");
+            document.getElementById("rtcLabel").textContent = "MR4I · Live Engine";
+            rtcLog("OK", "TUNNEL", `Connected to ${base} (${gpuTag})`);
+            return;
+          }
+        } catch (e) {}
+      }
       state.tunnelOnline = false;
       pill.classList.remove("online");
       pTxt.textContent = "Browser DICOM Ready";
