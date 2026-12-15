@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Exclude internal version snapshots from primary search indexing
+Disallow: /versions/
+Disallow: /1213%20V26%20Flux/
+Disallow: /1214%20V27%20Minimal/
+
+Sitemap: https://gmmengineering.com/sitemap.xml
