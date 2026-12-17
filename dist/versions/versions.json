@@ -1,16 +1,25 @@
 {
-  "latest": "1214 V27 Minimal",
+  "latest": "1217 V28 Entity",
   "max_retained": 10,
-  "updated_utc": "2026-12-15T20:48:00Z",
+  "updated_utc": "2026-12-17T08:15:00Z",
   "versions": [
+    {
+      "folder": "1217 V28 Entity",
+      "version": "V28",
+      "codename": "Entity",
+      "date": "2026-12-17",
+      "status": "deployed",
+      "url": "/1217%20V28%20Entity/",
+      "summary": "Aligned entire site architecture and copy to the 1217 Enterprise Entity Charter: Mehmet Murat Güneş · Engineering Systems Architect (ESA) · Department ESEA (Enterprise Systems Engineering & Architecture), Vision (Mission-Critical Systems) & Mission (Architected for Reality — functional solutions serving real human needs beyond screen visuals) across Biomedical AI, System Architecture, Modeling & Simulation."
+    },
     {
       "folder": "1214 V27 Minimal",
       "version": "V27",
       "codename": "Minimal",
       "date": "2026-12-14",
-      "status": "deployed",
+      "status": "legacy",
       "url": "/1214%20V27%20Minimal/",
-      "summary": "Live low-copy homepage (~38% leaner text), momentum-calibrated orbital/aerodynamic/tendril physics animations, seamless continuous IVcademy data channels, dynamic Build Index switcher, and A+ HSTS/security headers."
+      "summary": "Low-copy homepage (~38% leaner text), momentum-calibrated orbital/aerodynamic/tendril physics animations, seamless continuous IVcademy data channels, dynamic Build Index switcher, and A+ HSTS/security headers."
     },
     {
       "folder": "1213 V26 Flux",
@@ -18,7 +27,7 @@
       "codename": "Flux",
       "date": "2026-12-13",
       "status": "legacy",
-      "url": "/1213%20V26%20Flux/",
+      "url": "/versions/1213%20V26%20Flux/",
       "summary": "Replaced all 7 remaining homepage marquee text badges with crisp Drive-CDN corporate logos (Aort Medical, OnAir Media, Dicle Elektrik, MedSciDiscovery, SAREM, MTT Engineering, Eliksiva); engineered real-time Electrostatic Negative-Charge Label Repulsion Solver with body-obstacle avoidance, off-screen culling, and leader tethers on YAZEM AI4LL Orbital Space Explorer (0 overlaps verified desktop & mobile); reorganized /demo/ sidebar taxonomy into ESA (APE Pipeline, RSNA MR4I) and IVcademy · Academy & Publishing (YAZEM AI4LL, MedSciDiscovery OJS, Live Voice Support)."
     },
     {

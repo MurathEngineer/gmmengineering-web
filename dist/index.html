@@ -10,8 +10,8 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GMM Engineering | SEA Architecture · IVcademy · Edge Automation</title>
-  <meta name="description" content="GMM Engineering — Enterprise Services AI Architecture (SEA), IVcademy end-to-end AI education & publishing systems, and harsh-environment edge automation simulations.">
+  <title>GMM Engineering | ESEA &middot; Mission-Critical Systems &middot; IVcademy</title>
+  <meta name="description" content="GMM Engineering — ESEA (Enterprise Systems Engineering & Architecture), led by Engineering Systems Architect Mehmet Murat Güneş (ESA). Biomedical AI, System Architecture, Modeling & Simulation.">
   <meta name="theme-color" content="#0B1120">
   <link rel="icon" type="image/png" href="/assets/logo-bare.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,31 +19,80 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/gmm-shell.css">
   <style>
-    /* ===== V24 TRIAD — CALM 1·2·3 ARCHITECTURE (ABOUT · WHAT WE DO · CONTACT) ===== */
+    /* ===== V28 ENTITY — ESEA PHILOSOPHY (01..08 CHARTER) ===== */
     .triad-hero {
-      padding: clamp(3.2rem, 6vw, 5rem) 0 clamp(2.4rem, 4.5vw, 3.6rem);
+      padding: clamp(2.8rem, 5vw, 4.4rem) 0 clamp(2.2rem, 4vw, 3.2rem);
     }
     .triad-hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.75fr);
-      gap: 2.2rem;
+      grid-template-columns: minmax(0, 1.38fr) minmax(260px, 0.72fr);
+      gap: 2.1rem;
       align-items: center;
     }
     .triad-hero h1 {
-      font-size: clamp(1.95rem, 3.6vw, 3.1rem);
-      line-height: 1.15;
+      font-size: clamp(1.9rem, 3.45vw, 2.95rem);
+      line-height: 1.14;
       color: #FFF;
-      margin: 0.7rem 0 1rem;
+      margin: 0.65rem 0 0.75rem;
       letter-spacing: -0.02em;
     }
     .triad-hero h1 .hl-green { color: var(--gmm-green); }
     .triad-hero h1 .hl-blue { color: #7AA7FF; }
-    .triad-lead {
-      font-size: 0.94rem;
+    .entity-line {
+      font-size: 0.78rem;
+      color: #93C5FD;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.05rem;
+    }
+    .entity-line strong { color: #F8FAFC; }
+    .vm-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.95rem;
+    }
+    .vm-hero-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-top: 2px solid var(--gmm-green);
+      border-radius: var(--radius-md);
+      padding: 0.78rem 0.95rem;
+    }
+    .vm-hero-card.mission { border-top-color: #7AA7FF; }
+    .vm-hero-label {
+      display: block;
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gmm-green);
+      margin-bottom: 0.3rem;
+    }
+    .vm-hero-card.mission .vm-hero-label { color: #93C5FD; }
+    .vm-hero-card p {
+      font-size: 0.76rem;
       color: #CBD5E1;
-      max-width: 56ch;
-      line-height: 1.72;
-      margin-bottom: 1.5rem;
+      line-height: 1.56;
+      margin: 0;
+    }
+    .focus-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-bottom: 1.25rem;
+    }
+    .focus-pill {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    @media (max-width: 720px) {
+      .vm-hero-grid { grid-template-columns: 1fr; }
     }
 
     /* Calm 3-Step Index Rail inside Hero (Zero Clutter) */
@@ -619,7 +668,7 @@
       <div class="nav-bar">
         <a href="/" class="nav-brand" aria-label="GMM Engineering Home">
           <img src="/assets/logo-bare.png" alt="GMM Engineering">
-          <span class="nav-parent-tag">Parent Group</span>
+          <span class="nav-parent-tag" title="Enterprise Systems Engineering &amp; Architecture">ESEA &middot; Systems</span>
         </a>
 
         <nav class="nav-links" aria-label="Primary Navigation">
@@ -657,7 +706,7 @@
 
   <main>
     <!-- ================================================================
-         ABOUT — MISSION-CRITICAL OPENING
+         ABOUT — MISSION-CRITICAL PHILOSOPHY (1217 ENTITY CHARTER)
          ================================================================ -->
     <section id="about" class="hero-dark triad-hero">
       <div class="container">
@@ -665,13 +714,31 @@
           <div>
             <div class="hero-kicker">
               <span class="dot"></span>
-              <span>GMM ENGINEERING &middot; MISSION-CRITICAL SYSTEMS</span>
+              <span>GMM ENGINEERING &middot; DEPARTMENT: ESEA</span>
             </div>
             <h1>
-              <span class="hl-green">Mission-Critical</span> Engineering.<br>
+              <span class="hl-green">Mission-Critical</span> Systems.<br>
               <span class="hl-blue">Architected</span> for Reality.
             </h1>
-            <p class="triad-lead">14+ years of defense, biomedical, and orbital R&amp;D.</p>
+            <p class="entity-line">
+              <strong>Mehmet Murat G&uuml;ne&#351;</strong> &middot; Engineering Systems Architect (ESA) &middot; ESEA
+            </p>
+            <div class="vm-hero-grid">
+              <div class="vm-hero-card">
+                <span class="vm-hero-label">Vision &middot; Pure Engineering</span>
+                <p>We focus on delivering pure engineering solutions across diverse disciplines, making complex challenges easier to solve.</p>
+              </div>
+              <div class="vm-hero-card mission">
+                <span class="vm-hero-label">Mission &middot; Built for Human Needs</span>
+                <p>Engineering is not merely about creating colorful simulations on a screen &mdash; it transforms ideas into functional solutions for real human needs.</p>
+              </div>
+            </div>
+            <div class="focus-pills" aria-label="Academic Focus and Field of Work">
+              <span class="focus-pill">Biomedical AI</span>
+              <span class="focus-pill">System Architecture</span>
+              <span class="focus-pill">Modeling</span>
+              <span class="focus-pill">Simulation</span>
+            </div>
             <div class="hero-cta-row">
               <a href="#what-we-do" class="btn-accent">Explore Our Craft &darr;</a>
               <a href="/demo/" class="btn-outline-light">Live Demos Hub</a>
@@ -681,10 +748,10 @@
 
           <aside class="triad-index" aria-label="Core Disciplines">
             <a href="#track-sea" class="triad-jump">
-              <span class="triad-glyph">E</span>
+              <span class="triad-glyph">ES</span>
               <div class="triad-jump-body">
-                <strong>ESA</strong>
-                <span>Enterprise Engineering Architecture</span>
+                <strong>ESEA &middot; Architecture (ESA)</strong>
+                <span>Biomedical AI &middot; Enterprise &amp; Embedded</span>
               </div>
               <span class="triad-jump-arr">&rarr;</span>
             </a>
@@ -699,8 +766,8 @@
             <a href="#track-edge" class="triad-jump">
               <span class="triad-glyph gold">&#9678;</span>
               <div class="triad-jump-body">
-                <strong>Orbital &amp; Edge Automation</strong>
-                <span>Orbital &middot; Avionics &middot; Nanites</span>
+                <strong>Modeling &amp; Simulation</strong>
+                <span>Orbital &middot; Avionics &middot; Functional Edge</span>
               </div>
               <span class="triad-jump-arr">&rarr;</span>
             </a>
@@ -710,12 +777,12 @@
     </section>
 
     <!-- ================================================================
-         WHAT WE DO — MISSION-CRITICAL DISCIPLINES WITH DOMAIN TEXTURES
+         WHAT WE DO — FUNCTIONAL ENGINEERING BUILT FOR REALITY
          ================================================================ -->
     <section id="what-we-do" class="section section-slate">
       <div class="container">
-        <span class="section-kicker">What We Do</span>
-        <h2 class="section-title" style="margin-bottom: 1.6rem;">Mission-Critical Proof.</h2>
+        <span class="section-kicker">What We Do &middot; ESEA</span>
+        <h2 class="section-title" style="margin-bottom: 1.6rem;">Functional Solutions Built for Reality.</h2>
 
         <div class="track-stack">
 
@@ -747,8 +814,8 @@
               </svg>
             </div>
 
-            <div class="track-visual" style="background: radial-gradient(circle at 50% 38%, #162542 0%, #08101F 60%, #040710 100%);" aria-label="ESA — Enterprise Services for Engineering System Architect">
-              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ESA precision engineering chronometer, interlocking synchronized gears, quantum phase lattice, and Enterprise Services for Engineering System Architect">
+            <div class="track-visual" style="background: radial-gradient(circle at 50% 38%, #162542 0%, #08101F 60%, #040710 100%);" aria-label="ESEA — Enterprise Systems Engineering and Architecture">
+              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ESEA precision engineering chronometer, interlocking synchronized gears, quantum phase lattice, and Enterprise Systems Engineering and Architecture led by Mehmet Murat Gunes (ESA)">
                 <defs>
                   <linearGradient id="esaGold" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#F0DFB3"/>
@@ -827,37 +894,37 @@
                 <path class="anim-quantum" d="M 16 158 Q 92 126 170 158 T 324 158" fill="none" stroke="url(#esaGrad)" stroke-width="1.35" opacity="0.68"/>
                 <path class="anim-quantum" d="M 16 164 Q 92 184 170 164 T 324 164" fill="none" stroke="rgba(200,170,110,0.4)" stroke-width="0.95"/>
 
-                <!-- Sculpted Octagonal Hextech-Engineering Medallion: ESA -->
+                <!-- Sculpted Octagonal Hextech-Engineering Medallion: ESEA -->
                 <g>
-                  <polygon points="112,68 228,68 244,84 244,132 228,148 112,148 96,132 96,84"
+                  <polygon points="104,68 236,68 252,84 252,132 236,148 104,148 88,132 88,84"
                            fill="url(#esaMetal)" stroke="url(#esaGold)" stroke-width="2"/>
-                  <polygon points="116,74 224,74 237,87 237,129 224,142 116,142 103,129 103,87"
+                  <polygon points="108,74 232,74 245,87 245,129 232,142 108,142 95,129 95,87"
                            fill="rgba(8,14,28,0.86)" stroke="url(#esaGrad)" stroke-width="1.1" opacity="0.88"/>
-                  <line x1="116" y1="70" x2="224" y2="70" stroke="#FEF3C7" stroke-width="1.1" opacity="0.65"/>
-                  <circle cx="107" cy="108" r="2.2" fill="#5EC132" class="anim-pulse"/>
-                  <circle cx="233" cy="108" r="2.2" fill="#7AA7FF" class="anim-pulse"/>
-                  <text x="170" y="121" text-anchor="middle" fill="#FFFFFF" font-size="38" font-weight="800" letter-spacing="8">ESA</text>
+                  <line x1="108" y1="70" x2="232" y2="70" stroke="#FEF3C7" stroke-width="1.1" opacity="0.65"/>
+                  <circle cx="101" cy="108" r="2.2" fill="#5EC132" class="anim-pulse"/>
+                  <circle cx="239" cy="108" r="2.2" fill="#7AA7FF" class="anim-pulse"/>
+                  <text x="170" y="120" text-anchor="middle" fill="#FFFFFF" font-size="33" font-weight="800" letter-spacing="5.5">ESEA</text>
                 </g>
 
                 <!-- Clean Architectural Typography Below Medallion -->
                 <g text-anchor="middle">
                   <line x1="56" y1="184" x2="284" y2="184" stroke="url(#esaGold)" stroke-width="0.9" opacity="0.45"/>
                   <polygon points="170,180 174,184 170,188 166,184" fill="#C8AA6E"/>
-                  <text x="170" y="206" fill="#F0DFB3" font-size="11" font-weight="700" letter-spacing="2.4">ENTERPRISE SERVICES</text>
-                  <text x="170" y="224" fill="#86EFAC" font-size="9.5" font-weight="600" letter-spacing="2.2" font-style="italic">for</text>
-                  <text x="170" y="244" fill="#93C5FD" font-size="11" font-weight="700" letter-spacing="1.8">ENGINEERING SYSTEM</text>
-                  <text x="170" y="264" fill="#FFFFFF" font-size="12.5" font-weight="800" letter-spacing="3.8">ARCHITECT</text>
+                  <text x="170" y="206" fill="#F0DFB3" font-size="10.5" font-weight="700" letter-spacing="2.2">ENTERPRISE SYSTEMS</text>
+                  <text x="170" y="225" fill="#93C5FD" font-size="9.6" font-weight="700" letter-spacing="1.4">ENGINEERING &amp; ARCHITECTURE</text>
+                  <text x="170" y="245" fill="#86EFAC" font-size="8.4" font-weight="600" letter-spacing="0.8" font-style="italic">Engineering Systems Architect (ESA)</text>
+                  <text x="170" y="264" fill="#FFFFFF" font-size="9.5" font-weight="800" letter-spacing="2.2">MEHMET MURAT G&Uuml;NE&#350;</text>
                 </g>
               </svg>
             </div>
 
             <div class="track-content">
               <div class="track-head">
-                <span class="track-num">ESA</span>
-                <span class="track-kicker">Mission-Critical System Architecture</span>
+                <span class="track-num">ESEA &middot; ESA</span>
+                <span class="track-kicker">Enterprise Systems Engineering &amp; Architecture</span>
               </div>
-              <h2>Enterprise Engineering Architecture</h2>
-              <p class="track-desc">Verified AI, biomedical RF, and mission-critical embedded systems.</p>
+              <h2>Biomedical AI &amp; Mission-Critical System Architecture</h2>
+              <p class="track-desc">Pure multi-disciplinary engineering across Biomedical AI, RF telemetry, and embedded systems &mdash; led by Mehmet Murat G&uuml;ne&#351; (ESA).</p>
 
               <!-- Reverse Chronological Field Provenance (Most Recent -> Earlier) -->
               <div class="proof-list">
@@ -996,10 +1063,10 @@
             <div class="track-content">
               <div class="track-head">
                 <span class="track-num">IVcademy</span>
-                <span class="track-kicker">Applied AI Education &amp; Scientific Publishing</span>
+                <span class="track-kicker">Academic Focus &middot; Research &amp; Publishing</span>
               </div>
-              <h2>IVcademy &mdash; Applied AI Training, Scientific Publishing &amp; Cyber Security</h2>
-              <p class="track-desc">Applied AI curricula, scientific publishing engines, and <strong>Rust Cyber Security</strong>.</p>
+              <h2>Biomedical AI Education, Publishing &amp; Cyber Security</h2>
+              <p class="track-desc">Translating Modeling, System Architecture, and Clinical AI into open curricula, publishing engines, and <strong>Rust Cyber Security</strong>.</p>
 
               <!-- Reverse Chronological (Active -> Production) -->
               <div class="proof-list">
@@ -1272,11 +1339,11 @@
 
             <div class="track-content">
               <div class="track-head">
-                <span class="track-num">ORBITAL &amp; EDGE</span>
-                <span class="track-kicker">Semi &amp; Full Automation Simulations</span>
+                <span class="track-num">MODELING &amp; SIMULATION</span>
+                <span class="track-kicker">Functional Reality &middot; Beyond Screen Visuals</span>
               </div>
-              <h2>Harsh-Environment Edge Automation &amp; Satellite Maintenance</h2>
-              <p class="track-desc">Autonomous simulations for <strong>Orbital Maintenance, Avionics, and Nanites</strong>.</p>
+              <h2>Harsh-Environment Modeling, Simulation &amp; Edge Systems</h2>
+              <p class="track-desc">Beyond screen-only visualizations &mdash; deterministic modeling and simulation for <strong>Orbital Maintenance, Avionics, and Nanites</strong>.</p>
 
               <div class="nda-panel">
                 <div class="nda-head">
@@ -1374,7 +1441,7 @@
         <div>
           <div class="footer-logo-wrap"><img src="/assets/logo-bare.png" alt="GMM Engineering"></div>
           <p style="max-width: 36ch; font-size: 0.78rem; line-height: 1.68;">
-            03 // Contact &mdash; GMM Engineering. Enterprise AI architecture, IVcademy education, and edge automation systems.
+            03 // Contact &mdash; GMM Engineering (ESEA). Led by Mehmet Murat G&uuml;ne&#351;, Engineering Systems Architect (ESA).
           </p>
           <div class="social-slot" aria-label="Social Channels">
             <span class="social-chip">LinkedIn &middot; Soon</span>
@@ -1419,7 +1486,7 @@
         <div class="footer-bottom-left">
           <button type="button" id="active-build-btn" class="build-trigger" aria-haspopup="dialog" aria-controls="build-z-layer">
             <span class="dot"></span>
-            <span>1214 V27 Minimal</span>
+            <span>1217 V28 Entity</span>
           </button>
         </div>
 

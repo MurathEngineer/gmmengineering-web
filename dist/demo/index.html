@@ -1586,10 +1586,14 @@
       background: var(--canvas); border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem 0.95rem;
     }
     .z-version-row:hover { border-color: var(--gmm-green); }
-    .z-version-row.current { border-color: var(--gmm-green); background: rgba(94, 193, 50, 0.05); }
+    .z-version-row.current { border-color: var(--gmm-green); background: rgba(94, 193, 50, 0.12); box-shadow: 0 0 0 1px rgba(94, 193, 50, 0.25) inset; }
     .z-v-title { font-size: 0.82rem; font-weight: 700; color: var(--ink-900); display: block; }
+    .z-v-state { font-size: 0.72rem; font-weight: 600; margin-left: 0.3rem; }
+    .z-v-state.pending { color: #B45309; }
+    .z-v-state.legacy { color: var(--ink-500); }
     .z-v-sub { font-size: 0.7rem; color: var(--ink-500); display: block; margin-top: 0.15rem; }
     .z-v-tag { font-size: 0.66rem; font-weight: 700; color: var(--gmm-green-deep); white-space: nowrap; }
+    .z-v-tag.muted { color: var(--ink-500); }
 
     .mob-backdrop {
       display: none;
@@ -1749,7 +1753,7 @@
         </div>
 
         <div>
-          <span class="sb-group-label">ESA &middot; Systems AI</span>
+          <span class="sb-group-label">ESEA &middot; Architecture &amp; AI</span>
           <div class="sb-list">
             <button type="button" class="sb-item active" data-module="ape">
               <span class="sb-item-left">
@@ -2627,7 +2631,7 @@
         <div style="justify-self:start;">
           <button type="button" id="active-build-btn" class="build-trigger" aria-haspopup="dialog" aria-controls="build-z-layer">
             <span class="dot"></span>
-            <span>1213 V26 Flux</span>
+            <span>1217 V28 Entity</span>
           </button>
         </div>
         <div style="justify-self:center;">
@@ -3230,19 +3234,30 @@
       buildLayer.classList.add('open');
       if (buildsLoaded) return;
       buildsLoaded = true;
-      fetch('/versions/versions.json', { cache: 'no-store' })
+      fetch('/versions/versions.json?vchk=' + Date.now(), { cache: 'no-store' })
         .then(r => r.ok ? r.json() : null)
         .then(data => {
           if (!data || !Array.isArray(data.versions)) return;
-          zList.innerHTML = data.versions.map((v, idx) => `
-            <a class="z-version-row ${idx === 0 ? 'current' : ''}" href="${idx === 0 ? '/' : v.url}">
+          const decodedPath = decodeURIComponent(window.location.pathname || '/');
+          const matchedVersion = data.versions.find(v => v.folder && decodedPath.includes('/' + v.folder));
+          const activeFolder = matchedVersion ? matchedVersion.folder : (data.latest || (data.versions[0] && data.versions[0].folder));
+          zList.innerHTML = data.versions.map((v) => {
+            const isCurrent = v.folder === activeFolder;
+            const isDeployed = v.status === 'deployed' || (!v.status && v.folder === data.latest);
+            const isNotDeployed = v.status === 'not_deployed';
+            const isLegacy = v.status === 'legacy' || (!isDeployed && !isNotDeployed);
+            const stateTag = isNotDeployed ? ' <span class="z-v-state pending">(not deployed)</span>' : (isLegacy ? ' <span class="z-v-state legacy">(legacy)</span>' : '');
+            const href = isDeployed ? '/' : v.url;
+            const rightTag = isCurrent ? '<span class="z-v-tag">CURRENT</span>' : '<span class="z-v-tag muted">OPEN \u2192</span>';
+            return `
+            <a class="z-version-row ${isCurrent ? 'current' : ''}" href="${href}">
               <div>
-                <span class="z-v-title">${v.folder}</span>
+                <span class="z-v-title">${v.folder}${stateTag}</span>
                 <span class="z-v-sub">${v.summary || ''}</span>
               </div>
-              <span class="z-v-tag">${idx === 0 ? 'ACTIVE' : 'OPEN \u2192'}</span>
-            </a>
-          `).join('');
+              ${rightTag}
+            </a>`;
+          }).join('');
         })
         .catch(() => {});
     });
@@ -4627,7 +4642,7 @@
   (function(){
     const PING_MS = 180000;
     const KEY = 'gmm_offline_mode';
-    const CACHE_NAME = 'gmm-flux-v26';
+    const CACHE_NAME = 'gmm-entity-v28-1217';
     const SESSION_RELOAD_KEY = 'gmm_auto_reloaded_build';
     const CORE_URLS = ['/','/services/','/demo/','/contact/','/poweredby/subu/','/poweredby/subu/sample_mri_raw.jpg','/poweredby/subu/sample_mri_gradcam.jpg','/poweredby/subu/v62_summary.json','/poweredby/subu/manifest.json','/poweredby/yazem/','/poweredby/yazem/ai4ll-curriculum.js','/poweredby/yazem/assist.html','/assets/gmm-shell.css','/assets/gmm-shell.js','/assets/logo-bare.png','/versions/versions.json'];
     let offlineBackup = localStorage.getItem(KEY) === '1';
