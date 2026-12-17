@@ -45,6 +45,7 @@
       display: flex;
       flex-direction: column;
       height: 100vh;
+      height: 100dvh;
       width: 100vw;
       overflow: hidden;
     }
@@ -174,27 +175,46 @@
       top: 3.45rem;
       left: 0.9rem;
       z-index: 38;
-      width: 274px;
-      background: rgba(9, 14, 26, 0.92);
+      width: 282px;
+      max-height: calc(100% - 5.2rem);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: rgba(9, 14, 26, 0.93);
       border: 1px solid rgba(94, 193, 50, 0.42);
       border-top: 3px solid #5EC132;
       border-radius: 12px;
       padding: 0.68rem 0.78rem;
       color: #F1F5F9;
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       transition: left 0.35s var(--ease), top 0.35s var(--ease), border-color 0.2s;
     }
+    .yazem-poll-dock::-webkit-scrollbar { width: 4px; }
+    .yazem-poll-dock::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 4px; }
     .stage-root.poster-mode .yazem-poll-dock {
       top: 0.75rem;
       left: 326px;
     }
+    .yazem-poll-dock.minimized {
+      width: auto;
+      max-width: 260px;
+      padding: 0.42rem 0.68rem;
+    }
+    .yazem-poll-dock.minimized .yp-body { display: none; }
     .yazem-poll-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.4rem;
+      gap: 0.35rem;
       margin-bottom: 0.35rem;
+    }
+    .yazem-poll-dock.minimized .yazem-poll-head { margin-bottom: 0; }
+    .yazem-poll-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-shrink: 0;
     }
     .yazem-poll-title {
       display: inline-flex;
@@ -205,6 +225,7 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #86EFAC;
+      white-space: nowrap;
     }
     .yazem-poll-dot {
       width: 7px;
@@ -223,7 +244,24 @@
       border: 1px solid rgba(94, 193, 50, 0.35);
       padding: 0.1rem 0.45rem;
       border-radius: 999px;
+      white-space: nowrap;
     }
+    .yp-min-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #E2E8F0;
+      border-radius: 6px;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .yp-min-btn:hover { border-color: #86EFAC; color: #FFFFFF; }
     .yazem-poll-sub {
       font-size: 0.73rem;
       line-height: 1.35;
@@ -233,10 +271,10 @@
     .yazem-poll-bars {
       display: flex;
       flex-direction: column;
-      gap: 0.36rem;
+      gap: 0.44rem;
       margin-bottom: 0.52rem;
     }
-    .yp-row { display: flex; flex-direction: column; gap: 0.16rem; }
+    .yp-row { display: flex; flex-direction: column; gap: 0.18rem; }
     .yp-row-top {
       display: flex;
       justify-content: space-between;
@@ -265,9 +303,44 @@
     .yp-fill.pzt { background: linear-gradient(90deg, #22C55E, #5EC132); }
     .yp-fill.sal { background: linear-gradient(90deg, #3B82F6, #60A5FA); }
     .yp-fill.keep { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+    .yp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.24rem;
+      margin-top: 0.14rem;
+    }
+    .yp-tags:empty { display: none; }
+    .yp-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.66rem;
+      font-weight: 600;
+      line-height: 1.25;
+      padding: 0.12rem 0.44rem;
+      border-radius: 999px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .yp-tag.pzt {
+      background: rgba(94, 193, 50, 0.16);
+      border: 1px solid rgba(94, 193, 50, 0.42);
+      color: #BBF7D0;
+    }
+    .yp-tag.sal {
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.42);
+      color: #BFDBFE;
+    }
+    .yp-tag.keep {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #FDE68A;
+    }
     .yp-toggle-btn {
       width: 100%;
-      padding: 0.38rem 0.65rem;
+      padding: 0.42rem 0.65rem;
       border-radius: 8px;
       border: 1px solid #5EC132;
       background: rgba(94, 193, 50, 0.16);
@@ -281,7 +354,7 @@
     .yp-form {
       display: none;
       flex-direction: column;
-      gap: 0.42rem;
+      gap: 0.45rem;
       margin-top: 0.52rem;
       padding-top: 0.52rem;
       border-top: 1px solid rgba(148, 163, 184, 0.2);
@@ -300,7 +373,7 @@
       border: 1px solid rgba(148, 163, 184, 0.32);
       border-radius: 7px;
       color: #F8FAFC;
-      padding: 0.36rem 0.5rem;
+      padding: 0.4rem 0.52rem;
       font-size: 0.78rem;
       font-family: inherit;
     }
@@ -319,14 +392,14 @@
       cursor: pointer;
       padding: 0.22rem 0;
     }
-    .yp-check-wrap input { accent-color: #F59E0B; width: 14px; height: 14px; cursor: pointer; }
+    .yp-check-wrap input { accent-color: #F59E0B; width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
     .yp-submit {
-      padding: 0.42rem 0.7rem;
+      padding: 0.46rem 0.7rem;
       border-radius: 8px;
       border: none;
       background: #5EC132;
       color: #060911;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
       transition: opacity 0.15s;
@@ -340,14 +413,78 @@
     }
     .yp-msg.ok { color: #86EFAC; }
     .yp-msg.err { color: #FCA5A5; }
+    @media (max-width: 1120px) {
+      .stage-root.poster-mode .yazem-poll-dock { left: 274px; width: 252px; }
+    }
     @media (max-width: 960px) {
+      .space-hud-tl { display: none !important; }
       .stage-root.poster-mode .yazem-poll-dock,
       .yazem-poll-dock {
-        top: 0.65rem;
-        left: 0.65rem;
-        width: calc(100vw - 1.3rem);
-        max-width: 310px;
+        top: 0.55rem;
+        left: 0.55rem;
+        right: 0.55rem;
+        width: auto;
+        max-width: 400px;
+        max-height: calc(100% - 4.75rem);
+        padding: 0.6rem 0.72rem;
       }
+      .yazem-poll-dock.minimized {
+        right: auto;
+        width: auto;
+        max-width: calc(100% - 1.1rem);
+        padding: 0.38rem 0.62rem;
+      }
+      .contact-fab {
+        top: auto !important;
+        bottom: 4.15rem !important;
+        right: 0.55rem !important;
+        padding: 0.32rem 0.65rem !important;
+        font-size: 0.72rem !important;
+      }
+      .finder-shell { z-index: 45; }
+    }
+    @media (max-width: 760px) {
+      .ape-bar {
+        height: 50px;
+        padding: 0 0.55rem;
+        gap: 0.4rem;
+      }
+      .logo-pill { padding: 3px 6px; border-radius: 7px; }
+      .logo-pill img { height: 20px; }
+      .nav-pill-dark { font-size: 0.72rem; padding: 0.28rem 0.55rem; }
+      .thread-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0.3rem 0.55rem;
+        min-height: 38px;
+        gap: 0.35rem;
+      }
+      .thread-bar::-webkit-scrollbar { display: none; }
+      .thread-crumbs, .thread-actions { flex-wrap: nowrap; flex-shrink: 0; }
+      .crumb-btn { font-size: 0.73rem; padding: 0.22rem 0.58rem; white-space: nowrap; }
+      .yp-input, .yp-select, .yp-textarea { font-size: 16px; padding: 0.44rem 0.55rem; }
+      .space-hud-bl {
+        left: 3.7rem;
+        right: 3.5rem;
+        bottom: 0.55rem;
+        gap: 0.25rem;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .space-hud-bl::-webkit-scrollbar { display: none; }
+      .ctrl-btn { font-size: 0.72rem; padding: 0.28rem 0.55rem; white-space: nowrap; flex-shrink: 0; }
+      .instructor-fab { width: 44px !important; height: 44px !important; left: 0.55rem !important; bottom: 0.55rem !important; }
+      .qr-dock { bottom: 52px !important; right: 0.55rem !important; padding: 0.28rem !important; }
+      .qr-thumb { width: 34px !important; height: 34px !important; }
+    }
+    @media (max-width: 640px) {
+      .ape-bar { grid-template-columns: auto auto; justify-content: space-between; }
+      .ape-center { display: none; }
+      .space-footer { padding: 0.32rem 0.5rem; gap: 0.35rem; }
+      .offline-dock { font-size: 0.7rem; }
     }
     .space-hud-bl {
       position: absolute;
@@ -1529,49 +1666,57 @@
       <section id="yazem-poll-dock" class="yazem-poll-dock notranslate" aria-label="YAZEM Ders Saati Anketi">
         <div class="yazem-poll-head">
           <span class="yazem-poll-title"><span class="yazem-poll-dot"></span>Saat Anketi (90 dk)</span>
-          <span id="yp-total-badge" class="yazem-poll-total">0 oy</span>
-        </div>
-        <p class="yazem-poll-sub">
-          Ders &ccedil;ak&#305;&#351;mas&#305; sebebiyle &ccedil;al&#305;&#351;mam&#305;z&#305;n <strong>16:00&ndash;17:30</strong> aral&#305;&#287;&#305;na al&#305;nmas&#305; i&ccedil;in oy verin:
-        </p>
-        <div class="yazem-poll-bars">
-          <div class="yp-row">
-            <div class="yp-row-top"><span>Pazartesi 16:00&ndash;17:30</span><span id="yp-cnt-pzt" class="yp-cnt">0</span></div>
-            <div class="yp-track"><div id="yp-bar-pzt" class="yp-fill pzt"></div></div>
-          </div>
-          <div class="yp-row">
-            <div class="yp-row-top"><span>Sal&#305; 16:00&ndash;17:30</span><span id="yp-cnt-sal" class="yp-cnt">0</span></div>
-            <div class="yp-track"><div id="yp-bar-sal" class="yp-fill sal"></div></div>
-          </div>
-          <div class="yp-row">
-            <div class="yp-row-top"><span>De&#287;i&#351;mesin (Sal&#305; 10&ndash;12)</span><span id="yp-cnt-keep" class="yp-cnt">0</span></div>
-            <div class="yp-track"><div id="yp-bar-keep" class="yp-fill keep"></div></div>
+          <div class="yazem-poll-head-right">
+            <span id="yp-total-badge" class="yazem-poll-total">0 oy</span>
+            <button type="button" id="yp-min-btn" class="yp-min-btn" aria-label="Anketi küçült / büyüt" title="Küçült / Büyüt">&minus;</button>
           </div>
         </div>
-        <button type="button" id="yp-toggle-btn" class="yp-toggle-btn" aria-expanded="false" aria-controls="yp-form">Oy Ver &#9662;</button>
-        <form id="yp-form" class="yp-form" novalidate>
-          <div>
-            <label class="yp-label" for="yp-name">Ad Soyad</label>
-            <input type="text" id="yp-name" class="yp-input" placeholder="&Ouml;rn: Mehmet Bahad&#305;r Ba&#351;ar" maxlength="80" required>
+        <div class="yp-body">
+          <p class="yazem-poll-sub">
+            Ders &ccedil;ak&#305;&#351;mas&#305; sebebiyle &ccedil;al&#305;&#351;mam&#305;z&#305;n <strong>16:00&ndash;17:30</strong> aral&#305;&#287;&#305;na al&#305;nmas&#305; i&ccedil;in oy verin:
+          </p>
+          <div class="yazem-poll-bars">
+            <div class="yp-row">
+              <div class="yp-row-top"><span>Pazartesi 16:00&ndash;17:30</span><span id="yp-cnt-pzt" class="yp-cnt">0</span></div>
+              <div class="yp-track"><div id="yp-bar-pzt" class="yp-fill pzt"></div></div>
+              <div id="yp-tags-pzt" class="yp-tags" aria-label="Pazartesi oy verenler"></div>
+            </div>
+            <div class="yp-row">
+              <div class="yp-row-top"><span>Sal&#305; 16:00&ndash;17:30</span><span id="yp-cnt-sal" class="yp-cnt">0</span></div>
+              <div class="yp-track"><div id="yp-bar-sal" class="yp-fill sal"></div></div>
+              <div id="yp-tags-sal" class="yp-tags" aria-label="Salı oy verenler"></div>
+            </div>
+            <div class="yp-row">
+              <div class="yp-row-top"><span>De&#287;i&#351;mesin (Sal&#305; 10&ndash;12)</span><span id="yp-cnt-keep" class="yp-cnt">0</span></div>
+              <div class="yp-track"><div id="yp-bar-keep" class="yp-fill keep"></div></div>
+              <div id="yp-tags-keep" class="yp-tags" aria-label="Değişmesin oy verenler"></div>
+            </div>
           </div>
-          <div>
-            <label class="yp-label" for="yp-day">16:00&ndash;17:30 G&uuml;n Tercihi</label>
-            <select id="yp-day" class="yp-select">
-              <option value="pzt_1600">Pazartesi (16:00 &ndash; 17:30)</option>
-              <option value="sal_1600">Sal&#305; (16:00 &ndash; 17:30)</option>
-            </select>
-          </div>
-          <label class="yp-check-wrap">
-            <input type="checkbox" id="yp-keep">
-            <span>De&#287;i&#351;mesin (Mevcut: Sal&#305; 10:00&ndash;12:00)</span>
-          </label>
-          <div>
-            <label class="yp-label" for="yp-comment">Serbest Yorum (iste&#287;e ba&#287;l&#305;)</label>
-            <textarea id="yp-comment" class="yp-textarea" maxlength="400" placeholder="Varsa &ccedil;ak&#305;&#351;an dersiniz veya notunuz..."></textarea>
-          </div>
-          <button type="submit" id="yp-submit" class="yp-submit">Oyumu G&ouml;nder</button>
-          <div id="yp-msg" class="yp-msg" role="status" aria-live="polite"></div>
-        </form>
+          <button type="button" id="yp-toggle-btn" class="yp-toggle-btn" aria-expanded="false" aria-controls="yp-form">Oy Ver &#9662;</button>
+          <form id="yp-form" class="yp-form" novalidate>
+            <div>
+              <label class="yp-label" for="yp-name">Ad Soyad</label>
+              <input type="text" id="yp-name" class="yp-input" placeholder="&Ouml;rn: Mehmet Bahad&#305;r Ba&#351;ar" maxlength="80" required>
+            </div>
+            <div>
+              <label class="yp-label" for="yp-day">16:00&ndash;17:30 G&uuml;n Tercihi</label>
+              <select id="yp-day" class="yp-select">
+                <option value="pzt_1600">Pazartesi (16:00 &ndash; 17:30)</option>
+                <option value="sal_1600">Sal&#305; (16:00 &ndash; 17:30)</option>
+              </select>
+            </div>
+            <label class="yp-check-wrap">
+              <input type="checkbox" id="yp-keep">
+              <span>De&#287;i&#351;mesin (Mevcut: Sal&#305; 10:00&ndash;12:00)</span>
+            </label>
+            <div>
+              <label class="yp-label" for="yp-comment">Serbest Yorum (iste&#287;e ba&#287;l&#305;)</label>
+              <textarea id="yp-comment" class="yp-textarea" maxlength="400" placeholder="Varsa &ccedil;ak&#305;&#351;an dersiniz veya notunuz..."></textarea>
+            </div>
+            <button type="submit" id="yp-submit" class="yp-submit">Oyumu G&ouml;nder</button>
+            <div id="yp-msg" class="yp-msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
       </section>
 
       <div class="space-hud-bl">
@@ -3697,6 +3842,7 @@
   // ==========================================================================
   (function () {
     const dock = document.getElementById('yazem-poll-dock');
+    const minBtn = document.getElementById('yp-min-btn');
     const toggleBtn = document.getElementById('yp-toggle-btn');
     const form = document.getElementById('yp-form');
     const nameEl = document.getElementById('yp-name');
@@ -3712,6 +3858,9 @@
     const barPzt = document.getElementById('yp-bar-pzt');
     const barSal = document.getElementById('yp-bar-sal');
     const barKeep = document.getElementById('yp-bar-keep');
+    const tagsPzt = document.getElementById('yp-tags-pzt');
+    const tagsSal = document.getElementById('yp-tags-sal');
+    const tagsKeep = document.getElementById('yp-tags-keep');
     if (!dock || !form) return;
 
     // Prevent clicks/wheel inside poll card from dragging the orbital canvas
@@ -3719,7 +3868,20 @@
       dock.addEventListener(ev, (e) => e.stopPropagation());
     });
 
+    function setMinimized(min) {
+      dock.classList.toggle('minimized', min);
+      if (minBtn) {
+        minBtn.textContent = min ? '+' : '\u2212';
+        minBtn.setAttribute('aria-expanded', String(!min));
+      }
+    }
+
+    if (minBtn) {
+      minBtn.addEventListener('click', () => setMinimized(!dock.classList.contains('minimized')));
+    }
+
     function setOpen(open) {
+      if (open) setMinimized(false);
       form.classList.toggle('open', open);
       toggleBtn.setAttribute('aria-expanded', String(open));
       toggleBtn.textContent = open ? 'Formu Gizle \u25B4' : 'Oy Ver \u25BE';
@@ -3741,20 +3903,34 @@
 
     let prevCounts = { pzt_1600: -1, sal_1600: -1, degismesin: -1 };
 
+    function renderTags(container, names, cls) {
+      if (!container) return;
+      container.textContent = '';
+      if (!Array.isArray(names) || names.length === 0) return;
+      names.forEach((voterName) => {
+        const chip = document.createElement('span');
+        chip.className = 'yp-tag ' + cls;
+        chip.textContent = voterName;
+        chip.title = voterName;
+        container.appendChild(chip);
+      });
+    }
+
     function renderCounts(data) {
       if (!data || !data.counts) return;
       const c = data.counts;
+      const v = data.voters || {};
       const total = Number(data.total) || (c.pzt_1600 + c.sal_1600 + c.degismesin);
       const maxVal = Math.max(total, 1);
 
       totalEl.textContent = total + ' oy';
 
-      const pairs = [
-        ['pzt_1600', cntPzt, barPzt],
-        ['sal_1600', cntSal, barSal],
-        ['degismesin', cntKeep, barKeep]
+      const rows = [
+        ['pzt_1600', cntPzt, barPzt, tagsPzt, 'pzt'],
+        ['sal_1600', cntSal, barSal, tagsSal, 'sal'],
+        ['degismesin', cntKeep, barKeep, tagsKeep, 'keep']
       ];
-      pairs.forEach(([key, numNode, barNode]) => {
+      rows.forEach(([key, numNode, barNode, tagNode, cls]) => {
         const val = Number(c[key]) || 0;
         numNode.textContent = String(val);
         barNode.style.width = Math.round((val / maxVal) * 100) + '%';
@@ -3763,6 +3939,7 @@
           setTimeout(() => numNode.classList.remove('bump'), 450);
         }
         prevCounts[key] = val;
+        renderTags(tagNode, v[key], cls);
       });
     }
 
