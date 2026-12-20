@@ -1,0 +1,220 @@
+{
+  "name": "GMM Engineering — Instagram (@gmm.engineering) -> LinkedIn (/in/gmmengineering/)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "node-schedule-trigger",
+      "name": "Every 15 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 260]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "gmm-ig-to-linkedin",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "node-webhook-trigger",
+      "name": "Manual / Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [180, 440],
+      "webhookId": "gmm-ig-to-linkedin"
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.facebook.com/v22.0/{{ $env.IG_USER_ID }}/media",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "fields",
+              "value": "id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp,children{id,media_type,media_url,thumbnail_url}"
+            },
+            {
+              "name": "limit",
+              "value": "5"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $env.IG_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-fetch-ig-media",
+      "name": "Fetch IG Media (@gmm.engineering)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 340]
+    },
+    {
+      "parameters": {
+        "jsCode": "const staticData = $getWorkflowStaticData('global');\nstaticData.publishedIds = staticData.publishedIds || {};\n\nconst data = ($input.first().json && $input.first().json.data) || [];\nconst fresh = [];\n\nfor (const item of data) {\n  if (!item.id || staticData.publishedIds[item.id]) continue;\n  const caption = (item.caption || '').trim();\n  const footer = item.permalink ? `\\n\\n📸 Instagram (@gmm.engineering): ${item.permalink}` : '';\n  const maxBody = Math.max(100, 2900 - footer.length);\n  const body = caption.length > maxBody ? caption.slice(0, maxBody - 1).trimEnd() + '…' : caption;\n  fresh.push({\n    json: {\n      ig_id: item.id,\n      media_type: item.media_type || 'IMAGE',\n      media_url: item.media_url || item.thumbnail_url || '',\n      permalink: item.permalink || '',\n      commentary: `${body}${footer}`.trim().slice(0, 3000)\n    }\n  });\n}\n\nreturn fresh.reverse();"
+      },
+      "id": "node-filter-format",
+      "name": "Filter Unseen & Format for LinkedIn",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 340]
+    },
+    {
+      "parameters": {
+        "url": "https://api.linkedin.com/v2/userinfo",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.LINKEDIN_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-li-userinfo",
+      "name": "Resolve LinkedIn Author URN",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/rest/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.LINKEDIN_ACCESS_TOKEN }}"
+            },
+            {
+              "name": "Linkedin-Version",
+              "value": "202611"
+            },
+            {
+              "name": "X-Restli-Protocol-Version",
+              "value": "2.0.0"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ author: $env.LINKEDIN_AUTHOR_URN || ('urn:li:person:' + $json.sub), commentary: $('Filter Unseen & Format for LinkedIn').item.json.commentary, visibility: 'PUBLIC', distribution: { feedDistribution: 'MAIN_FEED', targetEntities: [], thirdPartyDistributionChannels: [] }, lifecycleState: 'PUBLISHED', isReshareDisabledByAuthor: false }) }}",
+        "options": {}
+      },
+      "id": "node-li-publish",
+      "name": "Publish to LinkedIn (/in/gmmengineering/)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1180, 340]
+    },
+    {
+      "parameters": {
+        "jsCode": "const staticData = $getWorkflowStaticData('global');\nstaticData.publishedIds = staticData.publishedIds || {};\nconst item = $('Filter Unseen & Format for LinkedIn').item.json;\nif (item && item.ig_id) {\n  staticData.publishedIds[item.ig_id] = new Date().toISOString();\n}\nreturn [{ json: { ok: true, ig_id: item?.ig_id, published_at: new Date().toISOString() } }];"
+      },
+      "id": "node-mark-published",
+      "name": "Mark IG Post Published",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1420, 340]
+    }
+  ],
+  "connections": {
+    "Every 15 Minutes": {
+      "main": [
+        [
+          {
+            "node": "Fetch IG Media (@gmm.engineering)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual / Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch IG Media (@gmm.engineering)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch IG Media (@gmm.engineering)": {
+      "main": [
+        [
+          {
+            "node": "Filter Unseen & Format for LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Unseen & Format for LinkedIn": {
+      "main": [
+        [
+          {
+            "node": "Resolve LinkedIn Author URN",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve LinkedIn Author URN": {
+      "main": [
+        [
+          {
+            "node": "Publish to LinkedIn (/in/gmmengineering/)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish to LinkedIn (/in/gmmengineering/)": {
+      "main": [
+        [
+          {
+            "node": "Mark IG Post Published",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "GMM Engineering"
+    },
+    {
+      "name": "Instagram to LinkedIn"
+    }
+  ]
+}

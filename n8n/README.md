@@ -45,3 +45,10 @@ n8n sunucunuzda aşağıdaki değişkenleri tanımlayın (veya node alanlarına 
    - **Test WhatsApp Ping** butonuna basın → WhatsApp'ınıza test mesajı düşer → o mesaja WhatsApp'tan yanıt verdiğinizde web'deki Echo cevabınızı **sesli olarak okur**.
 
 > **İpucu (Tek Tıkla Paylaşılabilir Link):** URL sonuna `?n8n=https://n8n.alanadiniz.com#voice` eklerseniz köprü otomatik olarak aktif başlar.
+
+---
+
+# Instagram (`@gmm.engineering`) → LinkedIn (`/in/gmmengineering/`) Otomatik Senkron Akışı
+
+`n8n/instagram-to-linkedin-workflow.json` dosyası her 15 dakikada bir (veya webhook ile tetiklendiğinde) Instagram'daki yeni gönderileri kontrol edip LinkedIn'e yayınlar. Görsel, çoklu slayt (MultiImage) ve video/Reels yüklemeli tam hibrit motor için [engines/instagram_to_linkedin/](../engines/instagram_to_linkedin/README.md) paketini kullanın.
+

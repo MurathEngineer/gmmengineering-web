@@ -1,0 +1,67 @@
+name: Instagram (@gmm.engineering) to LinkedIn Sync
+
+on:
+  schedule:
+    # Runs every 30 minutes 24/7
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run only (preview without posting to LinkedIn)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      max_posts:
+        description: 'Max posts to publish in this run'
+        required: false
+        default: '3'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restore local sync state cache
+        uses: actions/cache@v4
+        with:
+          path: engines/instagram_to_linkedin/state
+          key: social-sync-state-${{ github.run_id }}
+          restore-keys: |
+            social-sync-state-
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s engines/instagram_to_linkedin/tests -v
+
+      - name: Run Instagram -> LinkedIn sync
+        env:
+          IG_USERNAME: gmm.engineering
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          LINKEDIN_PROFILE_URL: https://www.linkedin.com/in/gmmengineering/
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_AUTHOR_URN: ${{ secrets.LINKEDIN_AUTHOR_URN }}
+          CF_SYNC_URL: ${{ secrets.CF_SYNC_URL }}
+          CF_SYNC_SECRET: ${{ secrets.CF_SYNC_SECRET }}
+          SOCIAL_DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          SOCIAL_MAX_POSTS_PER_RUN: ${{ inputs.max_posts || '3' }}
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ] || [ -z "$LINKEDIN_ACCESS_TOKEN" ]; then
+            echo "::notice::IG_ACCESS_TOKEN or LINKEDIN_ACCESS_TOKEN secret is not set yet; running status check."
+            python3 engines/instagram_to_linkedin/run.py --status
+            exit 0
+          fi
+          python3 engines/instagram_to_linkedin/run.py --once --json

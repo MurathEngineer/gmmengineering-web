@@ -1,0 +1,8 @@
+.env
+*.env.local
+__pycache__/
+*.pyc
+.wrangler/
+node_modules/
+engines/instagram_to_linkedin/state/
+engines/instagram_to_linkedin/logs/

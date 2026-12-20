@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gmm-social-sync",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "triggers": {
+    "crons": ["*/30 * * * *"]
+  },
+  "vars": {
+    "IG_USERNAME": "gmm.engineering",
+    "LINKEDIN_PROFILE_URL": "https://www.linkedin.com/in/gmmengineering/",
+    "LINKEDIN_API_VERSION": "202611"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SOCIAL_SYNC_KV",
+      "id": "d503bf9db0d947ae9cd210282d750dca"
+    }
+  ]
+  // Secrets (via `wrangler secret put`):
+  //   IG_USER_ID, IG_ACCESS_TOKEN, LINKEDIN_ACCESS_TOKEN, LINKEDIN_AUTHOR_URN, SOCIAL_SYNC_SECRET
+}
