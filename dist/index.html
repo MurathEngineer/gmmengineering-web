@@ -130,6 +130,147 @@
     .triad-jump-body span { display: block; font-size: 0.7rem; color: #94A3B8; margin-top: 0.1rem; }
     .triad-jump-arr { color: #7AA7FF; font-weight: 700; }
 
+    /* ===== SECTION 2: WHAT WE DO — HEADER, BROCHURE & SCOPED REFERENCES ===== */
+    .wwd-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.6rem;
+    }
+    .brochure-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.56rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid rgba(73, 111, 190, 0.34);
+      background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
+      color: #0B1120;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+    .brochure-btn:hover {
+      transform: translateY(-1px);
+      border-color: #5EC132;
+      color: #15803D;
+      box-shadow: 0 6px 18px rgba(94, 193, 50, 0.16);
+    }
+    .brochure-btn .bb-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.14rem 0.42rem;
+      border-radius: 999px;
+      background: rgba(94, 193, 50, 0.14);
+      color: #15803D;
+    }
+    .proof-row-right {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+    .proof-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
+      padding: 0.18rem 0.48rem;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .proof-logo-link:hover {
+      transform: translateY(-1px);
+      border-color: rgba(73, 111, 190, 0.45);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    }
+    .proof-logo-link img {
+      max-height: 18px;
+      max-width: 72px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .proof-row-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    .proof-row-link:hover strong {
+      color: #496FBE;
+    }
+    .track-refs {
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed rgba(15, 23, 42, 0.12);
+    }
+    .track-refs-label {
+      display: block;
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #64748B;
+      margin-bottom: 0.55rem;
+    }
+    .track-refs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+    .track-ref-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0.22rem 0.62rem;
+      border-radius: 7px;
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      text-decoration: none;
+    }
+    .track-ref-chip:hover {
+      transform: translateY(-1px);
+      border-color: rgba(94, 193, 50, 0.5);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    }
+    .track-ref-chip img {
+      max-height: 18px;
+      max-width: 78px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: grayscale(18%);
+      opacity: 0.92;
+      transition: filter 0.18s ease, opacity 0.18s ease;
+    }
+    .track-ref-chip:hover img {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+    .track-refs-nda {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed rgba(200, 170, 110, 0.28);
+      font-size: 0.68rem;
+      color: rgba(240, 223, 179, 0.78);
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 640px) {
+      .wwd-head { align-items: flex-start; }
+      .proof-row { flex-wrap: wrap; gap: 0.45rem; }
+    }
+
     /* ===== SECTION 2: WHAT WE DO — 3 ILLUSTRATED TRACKS ===== */
     .track-stack {
       display: flex;
@@ -668,7 +809,6 @@
       <div class="nav-bar">
         <a href="/" class="nav-brand" aria-label="GMM Engineering Home">
           <img src="/assets/logo-bare.png" alt="GMM Engineering">
-          <span class="nav-parent-tag" title="Enterprise Systems Engineering &amp; Architecture">ESEA &middot; Systems</span>
         </a>
 
         <nav class="nav-links" aria-label="Primary Navigation">
@@ -781,8 +921,17 @@
          ================================================================ -->
     <section id="what-we-do" class="section section-slate">
       <div class="container">
-        <span class="section-kicker">What We Do &middot; ESEA</span>
-        <h2 class="section-title" style="margin-bottom: 1.6rem;">Functional Solutions Built for Reality.</h2>
+        <div class="wwd-head">
+          <div>
+            <span class="section-kicker" style="margin-bottom:0.35rem;">What We Do</span>
+            <h2 class="section-title" style="margin-bottom:0;">Functional Solutions Built for Reality.</h2>
+          </div>
+          <a href="https://drive.google.com/file/d/1hJ-oCGu2yBjMokGODlymvu8Wv_fv7SkV/view" target="_blank" rel="noopener noreferrer" class="brochure-btn" title="Open GMM Engineering Company Brochure (PDF)">
+            <span class="bb-tag">PDF</span>
+            <span>Company Brochure</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
 
         <div class="track-stack">
 
@@ -930,22 +1079,51 @@
               <div class="proof-list">
                 <div class="proof-row green-accent">
                   <div><strong>T&Uuml;B&#304;TAK Capsule Endoscopy RF &middot; Aort Medical</strong></div>
-                  <span class="proof-tag">BIOMED RF</span>
+                  <div class="proof-row-right">
+                    <span class="proof-tag">BIOMED RF</span>
+                    <a class="proof-logo-link" href="https://aort.com.tr/" target="_blank" rel="noopener noreferrer" title="Aort Medical — TÜBİTAK RF R&amp;D"><img src="https://lh3.googleusercontent.com/d/11pQoqjYfqmtU_HL4Q1_6bL4-U0mnTfZm" alt="Aort Medical" loading="lazy"></a>
+                  </div>
                 </div>
                 <div class="proof-row">
-                  <div><strong>KOSGEB VNS Signal Modulation (MSP430) &middot; CBU &times; Lycia UK</strong></div>
-                  <span class="proof-tag">EMBEDDED</span>
+                  <div><a href="/demo/#vns" class="proof-row-link"><strong>KOSGEB VNS Signal Modulation (MSP430) &middot; CBU &times; Lycia UK</strong></a></div>
+                  <div class="proof-row-right">
+                    <span class="proof-tag">DEMO</span>
+                    <a class="proof-logo-link" href="https://www.lycians.com/" target="_blank" rel="noopener noreferrer" title="Lycia Clinics UK R&amp;D"><img src="https://lh3.googleusercontent.com/d/1631JUeVoAuJw3grdv_XS91P37Xz4tUq2" alt="Lycia Clinics" loading="lazy"></a>
+                    <a class="proof-logo-link" href="https://www.mcbu.edu.tr/" target="_blank" rel="noopener noreferrer" title="Manisa Celal Bayar University"><img src="https://lh3.googleusercontent.com/d/1dKA6UQV7P4GildesIPibNWM0zEy9feqG" alt="Celal Bayar University" loading="lazy"></a>
+                  </div>
                 </div>
                 <div class="proof-row">
                   <div><strong>NATO Afghanistan Field Comms &middot; OnAir Media</strong></div>
-                  <span class="proof-tag">DEFENSE</span>
+                  <div class="proof-row-right">
+                    <span class="proof-tag">DEFENSE</span>
+                    <a class="proof-logo-link" href="https://www.nato.int/" target="_blank" rel="noopener noreferrer" title="NATO / OTAN — Kabul Communications"><img src="https://lh3.googleusercontent.com/d/1xSDYJgzmcFv5p07flsOR6vwdh_974SPe" alt="NATO OTAN" loading="lazy"></a>
+                    <a class="proof-logo-link" href="https://www.onair.com.tr/" target="_blank" rel="noopener noreferrer" title="OnAir Media — NATO Communications"><img src="https://lh3.googleusercontent.com/d/1fupsucCLCDa9xOBKmiFO8eq7a79mlngY" alt="OnAir Media" loading="lazy"></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="track-refs" aria-label="Systems &amp; Field Engineering References">
+                <span class="track-refs-label">Verified Career &amp; Field References &middot; Click any logo to visit</span>
+                <div class="track-refs-grid">
+                  <a class="track-ref-chip" href="https://www.eliksiva.com/" target="_blank" rel="noopener noreferrer" title="Eliksiva — Field Ops Platform (Demo available)"><img src="https://lh3.googleusercontent.com/d/1-enJZ6W4rW2FPJtb6PAKU2bMOy-B-RKa" alt="Eliksiva" loading="lazy"></a>
+                  <a class="track-ref-chip" href="https://www.togg.com.tr/" target="_blank" rel="noopener noreferrer" title="TOGG — EV Manufacturing Automation"><img src="https://lh3.googleusercontent.com/d/1HJRBCdS33xCDGS33SyXkAf-4qJue3Mbp" alt="TOGG" loading="lazy"></a>
+                  <a class="track-ref-chip" href="https://www.metro.istanbul/" target="_blank" rel="noopener noreferrer" title="Metro Istanbul — Chief Engineer"><img src="https://lh3.googleusercontent.com/d/1ZVyWzYq46ieeQQCUCNVQg9t8__frQtuW" alt="Metro Istanbul" loading="lazy"></a>
+                  <a class="track-ref-chip" href="https://www.robo.com.tr/" target="_blank" rel="noopener noreferrer" title="ROBO Automation &amp; Engineering"><img src="https://lh3.googleusercontent.com/d/1zjQf8uH34YAZIYPBRtcP2RzamtciQR78" alt="ROBO Automation" loading="lazy"></a>
+                  <a class="track-ref-chip" href="https://www.powerelektronik.com.tr/" target="_blank" rel="noopener noreferrer" title="Power Elektronik"><img src="https://lh3.googleusercontent.com/d/1zrHp8EgtgQDWnUPKYbnFRpLlPfYUMdV3" alt="Power Elektronik" loading="lazy"></a>
+                  <a class="track-ref-chip" href="https://www.makelsan.com.tr/" target="_blank" rel="noopener noreferrer" title="Aytemiz Makelsan UPS"><img src="https://lh3.googleusercontent.com/d/1v0JLP8kKVOQA9OlidpkutKrceCuUMyXk" alt="Aytemiz Makelsan" loading="lazy"></a>
+                  <a class="track-ref-chip" href="https://www.dicleelektrik.com.tr/" target="_blank" rel="noopener noreferrer" title="Dicle Elektrik — Grid Automation"><img src="https://lh3.googleusercontent.com/d/1prTuT2-eQa8PovRGuleWLQNChUhdJv-z" alt="Dicle Elektrik" loading="lazy"></a>
+                  <a class="track-ref-chip" href="https://www.maxionwheels.com/" target="_blank" rel="noopener noreferrer" title="Maxion Wheels (Jantas)"><img src="https://lh3.googleusercontent.com/d/10bhel6-dBHKUqdzzzz-HP3B7iI0Cljcj" alt="Maxion Wheels" loading="lazy"></a>
+                  <a class="track-ref-chip" href="https://www.teleset.com.tr/" target="_blank" rel="noopener noreferrer" title="Teleset Group"><img src="https://lh3.googleusercontent.com/d/1J4k_TSDZ7e7CJHxzMCFmtT_KqsMUuqLG" alt="Teleset Group" loading="lazy"></a>
+                  <a class="track-ref-chip" href="https://www.gama.com.tr/" target="_blank" rel="noopener noreferrer" title="Gama Yapi"><img src="https://lh3.googleusercontent.com/d/1qV9zPCFskFPEmGEy6bp86h8maUTDanRT" alt="Gama Yapi" loading="lazy"></a>
+                  <a class="track-ref-chip" href="https://saremelektromekanik.com/" target="_blank" rel="noopener noreferrer" title="SAREM Electromechanics"><img src="https://lh3.googleusercontent.com/d/1S5GOIQNCuv6suNzm23kUY42lKd8KgQAp" alt="SAREM Electromechanics" loading="lazy"></a>
+                  <a class="track-ref-chip" href="https://mttelektrik.com/" target="_blank" rel="noopener noreferrer" title="MTT Engineering — Systems Admin"><img src="https://lh3.googleusercontent.com/d/1W6r_stwPeK_iLtcE1qw50RpL8sh1a6f1" alt="MTT Engineering" loading="lazy"></a>
                 </div>
               </div>
 
               <div class="track-actions">
-                <a href="/poweredby/subu/" target="_blank" rel="noopener noreferrer" class="action-btn live">Live Demo: Knee MRI Clinical AI &#8599;</a>
-                <a href="/demo/#rsna" class="action-btn">Clinical AI Architecture &rarr;</a>
-                <a href="/services/" class="action-btn">Engineering Services &rarr;</a>
+                <a href="/poweredby/subu/" target="_blank" rel="noopener noreferrer" class="action-btn live">Live Demo: Knee MRI AI &#8599;</a>
+                <a href="/demo/#vns" class="action-btn">VNS Neuromodulation Demo &rarr;</a>
+                <a href="/demo/#eliksiva" class="action-btn">Eliksiva Field Ops &rarr;</a>
               </div>
             </div>
           </article>
@@ -1071,16 +1249,31 @@
               <!-- Reverse Chronological (Active -> Production) -->
               <div class="proof-list">
                 <div class="proof-row green-accent">
-                  <div><strong>SUB&Uuml; YAZEM &mdash; Applied AI Space Academy (81 Lessons)</strong></div>
-                  <span class="proof-tag live">LIVE</span>
+                  <div><a href="/demo/#yazem" class="proof-row-link"><strong>SUB&Uuml; YAZEM &mdash; Applied AI Space Academy (81 Lessons)</strong></a></div>
+                  <div class="proof-row-right">
+                    <span class="proof-tag live">LIVE</span>
+                    <a class="proof-logo-link" href="https://yazem.subu.edu.tr/" target="_blank" rel="noopener noreferrer" title="SUBÜ YAZEM — AI Research &amp; Academy"><img src="https://lh3.googleusercontent.com/d/1R338qkpal2ZJxHL68F4mBdxwRCxznzlK" alt="SUBÜ YAZEM" loading="lazy"></a>
+                  </div>
                 </div>
                 <div class="proof-row">
-                  <div><strong>MedSciDiscovery &mdash; Scientific Publishing &amp; Full-Text Engine</strong></div>
-                  <span class="proof-tag live">PRODUCTION</span>
+                  <div><a href="/demo/#ape" class="proof-row-link"><strong>MedSciDiscovery &mdash; Scientific Publishing &amp; Full-Text Engine</strong></a></div>
+                  <div class="proof-row-right">
+                    <span class="proof-tag live">PRODUCTION</span>
+                    <a class="proof-logo-link" href="https://medscidiscovery.com/" target="_blank" rel="noopener noreferrer" title="MedSciDiscovery — OJS &amp; APE"><img src="https://lh3.googleusercontent.com/d/1-bpFdtmTcypwB9oQn8DIA9o8JxT3AqI8" alt="MedSciDiscovery" loading="lazy"></a>
+                  </div>
                 </div>
                 <div class="proof-row">
-                  <div><strong>Real-Time Voice AI Concierge</strong></div>
+                  <div><a href="/demo/#voice" class="proof-row-link"><strong>Real-Time Voice AI Concierge</strong></a></div>
                   <span class="proof-tag live">VOICE</span>
+                </div>
+              </div>
+
+              <div class="track-refs" aria-label="Academic &amp; Publishing Partners">
+                <span class="track-refs-label">Academic &amp; Publishing Partners</span>
+                <div class="track-refs-grid">
+                  <a class="track-ref-chip" href="https://yazem.subu.edu.tr/" target="_blank" rel="noopener noreferrer" title="SUBÜ YAZEM"><img src="https://lh3.googleusercontent.com/d/1R338qkpal2ZJxHL68F4mBdxwRCxznzlK" alt="SUBÜ YAZEM" loading="lazy"></a>
+                  <a class="track-ref-chip" href="https://medscidiscovery.com/" target="_blank" rel="noopener noreferrer" title="MedSciDiscovery"><img src="https://lh3.googleusercontent.com/d/1-bpFdtmTcypwB9oQn8DIA9o8JxT3AqI8" alt="MedSciDiscovery" loading="lazy"></a>
+                  <a class="track-ref-chip" href="https://www.mcbu.edu.tr/" target="_blank" rel="noopener noreferrer" title="Manisa Celal Bayar University"><img src="https://lh3.googleusercontent.com/d/1dKA6UQV7P4GildesIPibNWM0zEy9feqG" alt="Celal Bayar University" loading="lazy"></a>
                 </div>
               </div>
 
@@ -1359,9 +1552,13 @@
                 </div>
               </div>
 
+              <div class="track-refs-nda">
+                Reference logs &amp; simulation partners for this track remain under active NDA until the scheduled release window.
+              </div>
+
               <div class="track-actions">
                 <button type="button" id="btn-nda-pdf" class="action-btn" onclick="window.downloadGmmNdaPdf && window.downloadGmmNdaPdf(this)">Request NDA Briefing (PDF) &darr;</button>
-                <a href="/demo/" class="action-btn">Explore Public Demos Hub &rarr;</a>
+                <a href="/demo/#catalogue" class="action-btn">View Company Brochure &rarr;</a>
               </div>
             </div>
           </article>
@@ -1370,66 +1567,6 @@
       </div>
     </section>
 
-    <!-- ================================================================
-         SLOW REFERENCE MARQUEE (CV & SGK VERIFIED ORGANIZATIONS)
-         ================================================================ -->
-    <section class="refs-band" aria-label="Verified Engineering References">
-      <div class="container">
-        <div class="refs-head">
-          <div>
-            <span class="section-kicker" style="margin-bottom:0;">Verified Track Record</span>
-            <h3>Organizations, Programs &amp; Engineering Provenance</h3>
-          </div>
-          <span class="refs-sub">Hover to pause &middot; Click any logo to visit &middot; CV &amp; verified career references</span>
-        </div>
-      </div>
-
-      <div class="marquee-viewport">
-        <div class="marquee-track">
-          <!-- SET A -->
-          <a class="ref-card" href="https://www.nato.int/" target="_blank" rel="noopener noreferrer" title="NATO / OTAN — Kabul Communications"><img src="https://lh3.googleusercontent.com/d/1xSDYJgzmcFv5p07flsOR6vwdh_974SPe" alt="NATO OTAN" loading="eager"></a>
-          <a class="ref-card" href="https://www.togg.com.tr/" target="_blank" rel="noopener noreferrer" title="TOGG — EV Manufacturing Automation"><img src="https://lh3.googleusercontent.com/d/1HJRBCdS33xCDGS33SyXkAf-4qJue3Mbp" alt="TOGG" loading="eager"></a>
-          <a class="ref-card" href="https://www.metro.istanbul/" target="_blank" rel="noopener noreferrer" title="Metro Istanbul — Chief Engineer"><img src="https://lh3.googleusercontent.com/d/1ZVyWzYq46ieeQQCUCNVQg9t8__frQtuW" alt="Metro Istanbul" loading="eager"></a>
-          <a class="ref-card" href="https://www.robo.com.tr/" target="_blank" rel="noopener noreferrer" title="ROBO Automation &amp; Engineering"><img src="https://lh3.googleusercontent.com/d/1zjQf8uH34YAZIYPBRtcP2RzamtciQR78" alt="ROBO Automation" loading="eager"></a>
-          <a class="ref-card" href="https://www.powerelektronik.com.tr/" target="_blank" rel="noopener noreferrer" title="Power Elektronik"><img src="https://lh3.googleusercontent.com/d/1zrHp8EgtgQDWnUPKYbnFRpLlPfYUMdV3" alt="Power Elektronik" loading="eager"></a>
-          <a class="ref-card" href="https://www.makelsan.com.tr/" target="_blank" rel="noopener noreferrer" title="Aytemiz Makelsan UPS"><img src="https://lh3.googleusercontent.com/d/1v0JLP8kKVOQA9OlidpkutKrceCuUMyXk" alt="Aytemiz Makelsan" loading="eager"></a>
-          <a class="ref-card" href="https://yazem.subu.edu.tr/" target="_blank" rel="noopener noreferrer" title="SUBÜ YAZEM — AI Research &amp; Academy"><img src="https://lh3.googleusercontent.com/d/1R338qkpal2ZJxHL68F4mBdxwRCxznzlK" alt="SUBU YAZEM" loading="eager"></a>
-          <a class="ref-card" href="https://www.lycians.com/" target="_blank" rel="noopener noreferrer" title="Lycia Clinics UK R&amp;D"><img src="https://lh3.googleusercontent.com/d/1631JUeVoAuJw3grdv_XS91P37Xz4tUq2" alt="Lycia Clinics" loading="eager"></a>
-          <a class="ref-card" href="https://www.mcbu.edu.tr/" target="_blank" rel="noopener noreferrer" title="Manisa Celal Bayar University"><img src="https://lh3.googleusercontent.com/d/1dKA6UQV7P4GildesIPibNWM0zEy9feqG" alt="Celal Bayar University" loading="eager"></a>
-          <a class="ref-card" href="https://www.maxionwheels.com/" target="_blank" rel="noopener noreferrer" title="Maxion Wheels (Jantas)"><img src="https://lh3.googleusercontent.com/d/10bhel6-dBHKUqdzzzz-HP3B7iI0Cljcj" alt="Maxion Wheels" loading="eager"></a>
-          <a class="ref-card" href="https://www.teleset.com.tr/" target="_blank" rel="noopener noreferrer" title="Teleset Group"><img src="https://lh3.googleusercontent.com/d/1J4k_TSDZ7e7CJHxzMCFmtT_KqsMUuqLG" alt="Teleset Group" loading="eager"></a>
-          <a class="ref-card" href="https://www.gama.com.tr/" target="_blank" rel="noopener noreferrer" title="Gama Yapi"><img src="https://lh3.googleusercontent.com/d/1qV9zPCFskFPEmGEy6bp86h8maUTDanRT" alt="Gama Yapi" loading="eager"></a>
-          <a class="ref-card" href="https://aort.com.tr/" target="_blank" rel="noopener noreferrer" title="Aort Medical — TÜBİTAK RF R&amp;D"><img src="https://lh3.googleusercontent.com/d/11pQoqjYfqmtU_HL4Q1_6bL4-U0mnTfZm" alt="Aort Medical" loading="eager"></a>
-          <a class="ref-card" href="https://www.onair.com.tr/" target="_blank" rel="noopener noreferrer" title="OnAir Media — NATO Communications"><img src="https://lh3.googleusercontent.com/d/1fupsucCLCDa9xOBKmiFO8eq7a79mlngY" alt="OnAir Media" loading="eager"></a>
-          <a class="ref-card" href="https://www.dicleelektrik.com.tr/" target="_blank" rel="noopener noreferrer" title="Dicle Elektrik — Grid Automation"><img src="https://lh3.googleusercontent.com/d/1prTuT2-eQa8PovRGuleWLQNChUhdJv-z" alt="Dicle Elektrik" loading="eager"></a>
-          <a class="ref-card" href="https://medscidiscovery.com/" target="_blank" rel="noopener noreferrer" title="MedSciDiscovery — OJS &amp; APE"><img src="https://lh3.googleusercontent.com/d/1-bpFdtmTcypwB9oQn8DIA9o8JxT3AqI8" alt="MedSciDiscovery" loading="eager"></a>
-          <a class="ref-card" href="https://saremelektromekanik.com/" target="_blank" rel="noopener noreferrer" title="SAREM Electromechanics"><img src="https://lh3.googleusercontent.com/d/1S5GOIQNCuv6suNzm23kUY42lKd8KgQAp" alt="SAREM Electromechanics" loading="eager"></a>
-          <a class="ref-card" href="https://mttelektrik.com/" target="_blank" rel="noopener noreferrer" title="MTT Engineering — Systems Admin"><img src="https://lh3.googleusercontent.com/d/1W6r_stwPeK_iLtcE1qw50RpL8sh1a6f1" alt="MTT Engineering" loading="eager"></a>
-          <a class="ref-card" href="https://www.eliksiva.com/" target="_blank" rel="noopener noreferrer" title="Eliksiva — Chief Engineer"><img src="https://lh3.googleusercontent.com/d/1-enJZ6W4rW2FPJtb6PAKU2bMOy-B-RKa" alt="Eliksiva" loading="eager"></a>
-
-          <!-- SET B (Seamless Infinite Loop Clone) -->
-          <a class="ref-card" href="https://www.nato.int/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1xSDYJgzmcFv5p07flsOR6vwdh_974SPe" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://www.togg.com.tr/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1HJRBCdS33xCDGS33SyXkAf-4qJue3Mbp" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://www.metro.istanbul/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1ZVyWzYq46ieeQQCUCNVQg9t8__frQtuW" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://www.robo.com.tr/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1zjQf8uH34YAZIYPBRtcP2RzamtciQR78" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://www.powerelektronik.com.tr/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1zrHp8EgtgQDWnUPKYbnFRpLlPfYUMdV3" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://www.makelsan.com.tr/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1v0JLP8kKVOQA9OlidpkutKrceCuUMyXk" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://yazem.subu.edu.tr/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1R338qkpal2ZJxHL68F4mBdxwRCxznzlK" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://www.lycians.com/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1631JUeVoAuJw3grdv_XS91P37Xz4tUq2" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://www.mcbu.edu.tr/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1dKA6UQV7P4GildesIPibNWM0zEy9feqG" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://www.maxionwheels.com/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/10bhel6-dBHKUqdzzzz-HP3B7iI0Cljcj" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://www.teleset.com.tr/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1J4k_TSDZ7e7CJHxzMCFmtT_KqsMUuqLG" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://www.gama.com.tr/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1qV9zPCFskFPEmGEy6bp86h8maUTDanRT" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://aort.com.tr/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/11pQoqjYfqmtU_HL4Q1_6bL4-U0mnTfZm" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://www.onair.com.tr/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1fupsucCLCDa9xOBKmiFO8eq7a79mlngY" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://www.dicleelektrik.com.tr/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1prTuT2-eQa8PovRGuleWLQNChUhdJv-z" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://medscidiscovery.com/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1-bpFdtmTcypwB9oQn8DIA9o8JxT3AqI8" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://saremelektromekanik.com/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1S5GOIQNCuv6suNzm23kUY42lKd8KgQAp" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://mttelektrik.com/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1W6r_stwPeK_iLtcE1qw50RpL8sh1a6f1" alt="" loading="eager"></a>
-          <a class="ref-card" href="https://www.eliksiva.com/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://lh3.googleusercontent.com/d/1-enJZ6W4rW2FPJtb6PAKU2bMOy-B-RKa" alt="" loading="eager"></a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ================================================================
@@ -1486,7 +1623,7 @@
         <div class="footer-bottom-left">
           <button type="button" id="active-build-btn" class="build-trigger" aria-haspopup="dialog" aria-controls="build-z-layer">
             <span class="dot"></span>
-            <span>1217 V28 Entity</span>
+            <span>1220 V29 Catalyst</span>
           </button>
         </div>
 

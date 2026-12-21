@@ -1718,6 +1718,356 @@
     }
 
       .goog-te-banner-frame,iframe.goog-te-banner-frame,iframe.skiptranslate,.VIpgJd-ZVi9od-ORHb-OEVmcd,#goog-gt-tt,#gmm_gt_hidden{display:none!important;visibility:hidden!important;}body{top:0!important;}
+
+    /* ===== V29: SIDEBAR LOGOS, MAX-3 OVERLAY PICKER, VNS, ELIKSIVA, CATALOGUE ===== */
+    .sb-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+    .sb-logo {
+      height: 15px;
+      max-width: 34px;
+      width: auto;
+      object-fit: contain;
+      background: #FFFFFF;
+      border-radius: 3px;
+      padding: 1px 2px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      display: block;
+    }
+    .sb-more-btn {
+      width: 100%;
+      margin-top: 0.32rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.44rem 0.68rem;
+      border-radius: 8px;
+      border: 1px dashed rgba(73, 111, 190, 0.42);
+      background: rgba(73, 111, 190, 0.05);
+      color: #1D4ED8;
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .sb-more-btn:hover {
+      background: rgba(73, 111, 190, 0.11);
+      border-color: rgba(73, 111, 190, 0.72);
+      transform: translateY(-1px);
+    }
+    .sb-item.sb-hidden-extra { display: none; }
+
+    /* Overlay picker modal */
+    .dp-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(11, 17, 32, 0.62);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .dp-overlay.open { display: flex; }
+    .dp-card {
+      width: 100%;
+      max-width: 780px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 16px;
+      padding: 1.35rem 1.45rem;
+      box-shadow: 0 24px 60px rgba(11, 17, 32, 0.34);
+    }
+    .dp-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .dp-kicker {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #496FBE;
+      margin-bottom: 0.18rem;
+    }
+    .dp-title { font-size: 1.15rem; font-weight: 800; color: #0B1120; margin: 0; }
+    .dp-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .dp-tab {
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #F8FAFC;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.34rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .dp-tab.active {
+      background: #0B1120;
+      border-color: #0B1120;
+      color: #FFFFFF;
+    }
+    .dp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.75rem;
+    }
+    .dp-item {
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 12px;
+      padding: 0.85rem;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .dp-item:hover {
+      background: #FFFFFF;
+      border-color: #5EC132;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .dp-item.active {
+      border-color: #496FBE;
+      background: rgba(73, 111, 190, 0.05);
+    }
+    .dp-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .dp-item-name { font-size: 0.86rem; font-weight: 800; color: #0B1120; margin: 0.18rem 0 0.25rem; }
+    .dp-item-desc { font-size: 0.72rem; color: #475569; line-height: 1.45; margin: 0; }
+    .hc-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 24px;
+      padding: 2px 6px;
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+      margin-left: auto;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .hc-logo-link:hover { transform: translateY(-1px); border-color: #496FBE; }
+    .hc-logo-link img { max-height: 16px; max-width: 68px; width: auto; height: auto; object-fit: contain; display: block; }
+    .hc-top { gap: 0.45rem; flex-wrap: wrap; }
+
+    /* Shared mod hero */
+    .mod-hero-dark {
+      background: linear-gradient(135deg, #0B1120 0%, #111C33 62%, #0F261A 100%);
+      color: #F8FAFC;
+      border-radius: 16px;
+      padding: 1.35rem 1.45rem;
+      border: 1px solid rgba(94, 193, 50, 0.25);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.25rem;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+    .mod-hero-dark h1 { font-size: 1.42rem; font-weight: 800; margin: 0.25rem 0 0.45rem; color: #FFFFFF; line-height: 1.2; }
+    .mod-hero-dark p { font-size: 0.8rem; color: #CBD5E1; line-height: 1.55; margin: 0 0 0.85rem; }
+    .mod-hero-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(73, 111, 190, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      display: block;
+    }
+    .mod-partner-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      border-radius: 12px;
+      padding: 0.68rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .mod-partner-logos { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .mod-partner-logo {
+      display: inline-flex;
+      align-items: center;
+      height: 28px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #FFFFFF;
+    }
+    .mod-partner-logo img { max-height: 18px; max-width: 82px; object-fit: contain; display: block; }
+    .kpi-quad {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .kpi-box {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+    }
+    .kpi-box .k-val { font-size: 1.3rem; font-weight: 800; color: #0B1120; line-height: 1.15; }
+    .kpi-box .k-val.green { color: #15803D; }
+    .kpi-box .k-val.blue { color: #1D4ED8; }
+    .kpi-box .k-lbl { font-size: 0.67rem; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.22rem; }
+    .kpi-box .k-sub { font-size: 0.68rem; color: #475569; margin-top: 0.2rem; }
+
+    /* VNS Figure Explorer */
+    .vns-panel {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .vns-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+    .vns-tab {
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #F8FAFC;
+      color: #334155;
+      cursor: pointer;
+    }
+    .vns-tab.active { background: #0B1120; border-color: #0B1120; color: #FFFFFF; }
+    .vns-fig-frame {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 10px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .vns-fig-frame img { max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
+    .vns-fig-cap { font-size: 0.75rem; color: #475569; line-height: 1.5; margin: 0.65rem 0 0; text-align: left; }
+    .vns-table-wrap { overflow-x: auto; }
+    .vns-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+    .vns-table th, .vns-table td { padding: 0.58rem 0.7rem; border-bottom: 1px solid rgba(15, 23, 42, 0.08); text-align: left; }
+    .vns-table th { background: #F1F5F9; color: #0B1120; font-weight: 800; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .vns-table td.hl { color: #15803D; font-weight: 700; background: rgba(94, 193, 50, 0.06); }
+
+    /* Eliksiva 3-Tier Ops */
+    .elx-period-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem; margin-bottom: 1rem; }
+    .elx-periods { display: inline-flex; background: #E2E8F0; border-radius: 999px; padding: 3px; gap: 2px; }
+    .elx-period-btn {
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: #334155;
+      padding: 0.34rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .elx-period-btn.active { background: #0B1120; color: #FFFFFF; }
+    .elx-flow-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .elx-tier-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.11);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .elx-tier-card.t1 { border-top: 3px solid #0B1120; }
+    .elx-tier-card.t2 { border-top: 3px solid #496FBE; }
+    .elx-tier-card.t3 { border-top: 3px solid #5EC132; }
+    .elx-tier-head { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+    .elx-tier-tag { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.18rem 0.5rem; border-radius: 999px; background: #F1F5F9; color: #334155; }
+    .elx-tier-title { font-size: 0.9rem; font-weight: 800; color: #0B1120; margin: 0; }
+    .elx-form { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 0.5rem; align-items: center; background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 12px; padding: 0.75rem 0.9rem; margin-bottom: 1rem; }
+    .elx-input, .elx-select {
+      font-family: inherit;
+      font-size: 0.76rem;
+      padding: 0.46rem 0.65rem;
+      border: 1px solid rgba(15, 23, 42, 0.18);
+      border-radius: 8px;
+      background: #F8FAFC;
+      color: #0B1120;
+    }
+    .elx-job-box {
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      border-radius: 10px;
+      padding: 0.68rem 0.75rem;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+    .elx-job-top { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; font-size: 0.76rem; font-weight: 700; color: #0B1120; }
+    .elx-prog-track { width: 100%; height: 6px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
+    .elx-prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #496FBE, #5EC132); transition: width 0.25s ease; }
+    .elx-mini-btn {
+      font-family: inherit;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 0.24rem 0.56rem;
+      border-radius: 6px;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      background: #FFFFFF;
+      color: #0B1120;
+      cursor: pointer;
+    }
+    .elx-mini-btn:hover { border-color: #5EC132; color: #15803D; }
+    .elx-mini-btn.done { background: rgba(94, 193, 50, 0.15); border-color: #5EC132; color: #15803D; }
+    .elx-mini-btn.prog { background: rgba(73, 111, 190, 0.14); border-color: #496FBE; color: #1D4ED8; }
+    .elx-meta { font-size: 0.66rem; color: #64748B; display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+
+    /* Catalogue viewer */
+    .cat-frame-wrap {
+      background: #0B1120;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(73, 111, 190, 0.35);
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+    }
+    .cat-iframe { width: 100%; height: 680px; border: 0; background: #0B1120; }
+
+    @media (max-width: 960px) {
+      .mod-hero-dark { grid-template-columns: 1fr; }
+      .kpi-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .elx-flow-strip { grid-template-columns: 1fr; }
+      .elx-form { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1747,13 +2097,13 @@
                   <span class="sb-item-sub">Ecosystem Overview</span>
                 </span>
               </span>
-              <span class="sb-badge">5</span>
+              <span class="sb-badge">8</span>
             </button>
           </div>
         </div>
 
         <div>
-          <span class="sb-group-label">ESEA &middot; Architecture &amp; AI</span>
+          <span class="sb-group-label">Biomedical &amp; Systems (4)</span>
           <div class="sb-list">
             <button type="button" class="sb-item active" data-module="ape">
               <span class="sb-item-left">
@@ -1763,7 +2113,10 @@
                   <span class="sb-item-sub">Academic Paper Extractor</span>
                 </span>
               </span>
-              <span class="sb-badge">88%</span>
+              <span class="sb-right">
+                <img class="sb-logo" src="https://lh3.googleusercontent.com/d/1-bpFdtmTcypwB9oQn8DIA9o8JxT3AqI8" alt="MSD" loading="lazy">
+                <span class="sb-badge">88%</span>
+              </span>
             </button>
             <button type="button" class="sb-item" data-module="rsna">
               <span class="sb-item-left">
@@ -1773,13 +2126,46 @@
                   <span class="sb-item-sub">W13 V61.5&rarr;V62.0 &middot; Jubilee</span>
                 </span>
               </span>
-              <span class="sb-badge">MR4I</span>
+              <span class="sb-right">
+                <img class="sb-logo" src="https://lh3.googleusercontent.com/d/1R338qkpal2ZJxHL68F4mBdxwRCxznzlK" alt="SUBU" loading="lazy">
+                <span class="sb-badge">MR4I</span>
+              </span>
+            </button>
+            <button type="button" class="sb-item" data-module="vns">
+              <span class="sb-item-left">
+                <span class="sb-dot green"></span>
+                <span class="sb-item-text">
+                  <span class="sb-item-name">VNS Neuromodulation</span>
+                  <span class="sb-item-sub">Closed-Loop &amp; Simulation</span>
+                </span>
+              </span>
+              <span class="sb-right">
+                <img class="sb-logo" src="https://lh3.googleusercontent.com/d/1631JUeVoAuJw3grdv_XS91P37Xz4tUq2" alt="Lycia" loading="lazy">
+                <span class="sb-badge" style="color:#15803D;background:rgba(94,193,50,0.14);">NEW</span>
+              </span>
+            </button>
+            <button type="button" class="sb-item sb-hidden-extra" data-module="eliksiva">
+              <span class="sb-item-left">
+                <span class="sb-dot blue"></span>
+                <span class="sb-item-text">
+                  <span class="sb-item-name">Eliksiva Field Ops</span>
+                  <span class="sb-item-sub">3-Tier Reporting</span>
+                </span>
+              </span>
+              <span class="sb-right">
+                <img class="sb-logo" src="https://lh3.googleusercontent.com/d/1-enJZ6W4rW2FPJtb6PAKU2bMOy-B-RKa" alt="Eliksiva" loading="lazy">
+                <span class="sb-badge">OPS</span>
+              </span>
             </button>
           </div>
+          <button type="button" class="sb-more-btn" data-open-picker="systems">
+            <span>+1 more &middot; View all (4)</span>
+            <span aria-hidden="true">&#8599;</span>
+          </button>
         </div>
 
         <div>
-          <span class="sb-group-label">IVcademy &middot; Academy &amp; Publishing</span>
+          <span class="sb-group-label">IVcademy &amp; Catalogue (4)</span>
           <div class="sb-list">
             <button type="button" class="sb-item" data-module="yazem">
               <span class="sb-item-left">
@@ -1789,7 +2175,10 @@
                   <span class="sb-item-sub">Space AI Curriculum</span>
                 </span>
               </span>
-              <span class="sb-badge" style="color:#15803D;background:rgba(94,193,50,0.14);">SPACE</span>
+              <span class="sb-right">
+                <img class="sb-logo" src="https://lh3.googleusercontent.com/d/1R338qkpal2ZJxHL68F4mBdxwRCxznzlK" alt="YAZEM" loading="lazy">
+                <span class="sb-badge" style="color:#15803D;background:rgba(94,193,50,0.14);">SPACE</span>
+              </span>
             </button>
             <button type="button" class="sb-item" data-module="medscidiscovery">
               <span class="sb-item-left">
@@ -1799,7 +2188,10 @@
                   <span class="sb-item-sub">OJS Academic Publishing</span>
                 </span>
               </span>
-              <span class="sb-badge">LIVE</span>
+              <span class="sb-right">
+                <img class="sb-logo" src="https://lh3.googleusercontent.com/d/1-bpFdtmTcypwB9oQn8DIA9o8JxT3AqI8" alt="MSD" loading="lazy">
+                <span class="sb-badge">LIVE</span>
+              </span>
             </button>
             <button type="button" class="sb-item" data-module="voice">
               <span class="sb-item-left">
@@ -1811,7 +2203,21 @@
               </span>
               <span class="sb-badge">VOICE</span>
             </button>
+            <button type="button" class="sb-item sb-hidden-extra" data-module="catalogue">
+              <span class="sb-item-left">
+                <span class="sb-dot slate"></span>
+                <span class="sb-item-text">
+                  <span class="sb-item-name">Company Brochure</span>
+                  <span class="sb-item-sub">27 Catalogue PDF</span>
+                </span>
+              </span>
+              <span class="sb-badge">PDF</span>
+            </button>
           </div>
+          <button type="button" class="sb-more-btn" data-open-picker="ivcademy">
+            <span>+1 more &middot; View all (4)</span>
+            <span aria-hidden="true">&#8599;</span>
+          </button>
         </div>
       </nav>
     </div>
@@ -1961,6 +2367,55 @@
             <div class="hc-actions">
               <button type="button" class="btn-solid" data-go-module="yazem">Open Space Curriculum &rarr;</button>
               <a href="/poweredby/yazem/" target="_blank" rel="noopener noreferrer" class="btn-soft">Full-Screen Space &#8599;</a>
+            </div>
+          </article>
+
+          <article class="hub-card">
+            <div>
+              <div class="hc-top">
+                <span class="hc-tag" style="background:rgba(94,193,50,0.14);color:#15803D;">Biomedical &middot; VNS</span>
+                <a class="hc-logo-link" href="https://www.lycians.com/" target="_blank" rel="noopener noreferrer" title="Lycia Clinics"><img src="https://lh3.googleusercontent.com/d/1631JUeVoAuJw3grdv_XS91P37Xz4tUq2" alt="Lycia Clinics" loading="lazy"></a>
+              </div>
+              <h2 class="hc-title">VNS &mdash; Intelligent Neuromodulation</h2>
+              <p class="hc-desc">
+                Closed-loop multi-node Vagus Nerve Stimulation concept built on our 2026 MSD paper: adaptive <strong>Ladder envelope</strong>, Cosine triangulation beamforming, Class 2 <strong>Hardware Push</strong> safety lock, and <strong>43.8% lower peak SAR</strong> simulation results.
+              </p>
+            </div>
+            <div class="hc-actions">
+              <button type="button" class="btn-solid" data-go-module="vns">Explore VNS &amp; Results &rarr;</button>
+            </div>
+          </article>
+
+          <article class="hub-card">
+            <div>
+              <div class="hc-top">
+                <span class="hc-tag blue">Operations &middot; 3-Tier</span>
+                <a class="hc-logo-link" href="https://www.eliksiva.com/" target="_blank" rel="noopener noreferrer" title="Eliksiva"><img src="https://lh3.googleusercontent.com/d/1-enJZ6W4rW2FPJtb6PAKU2bMOy-B-RKa" alt="Eliksiva" loading="lazy"></a>
+              </div>
+              <h2 class="hc-title">Eliksiva Field Ops &mdash; 3-Tier Reporting</h2>
+              <p class="hc-desc">
+                Simple, bottom-up English reporting demo: <strong>Management</strong> creates jobs &rarr; <strong>Office</strong> splits into tasks &rarr; <strong>Field</strong> executes or assigns directly to <strong>Teams</strong>, with live <strong>Daily / Weekly / Monthly / Yearly</strong> progress rollups.
+              </p>
+            </div>
+            <div class="hc-actions">
+              <button type="button" class="btn-solid" data-go-module="eliksiva">Launch Ops Demo &rarr;</button>
+            </div>
+          </article>
+
+          <article class="hub-card">
+            <div>
+              <div class="hc-top">
+                <span class="hc-tag">Catalogue &middot; 27 PDF</span>
+                <span style="font-size:0.68rem;color:var(--ink-400);">GMM Engineering</span>
+              </div>
+              <h2 class="hc-title">Company Brochure &amp; Catalogue</h2>
+              <p class="hc-desc">
+                Embedded viewer for the official GMM Engineering introductory brochure PDF &mdash; overview of ESEA systems architecture, Biomedical AI, modeling &amp; simulation capabilities, and contact channels.
+              </p>
+            </div>
+            <div class="hc-actions">
+              <button type="button" class="btn-solid" data-go-module="catalogue">Preview Brochure &rarr;</button>
+              <a href="https://drive.google.com/file/d/1hJ-oCGu2yBjMokGODlymvu8Wv_fv7SkV/view" target="_blank" rel="noopener noreferrer" class="btn-soft">Open in Drive &#8599;</a>
             </div>
           </article>
         </div>
@@ -2624,6 +3079,231 @@
           <iframe id="yazem-iframe" src="/poweredby/yazem/" title="SUBÜ YAZEM × GMM Engineering AI4LL Orbital Space Explorer" loading="lazy"></iframe>
         </div>
       </section>
+
+      <!-- =============================================================
+           MODULE 6: BIOMEDICAL VNS — INTELLIGENT NEUROMODULATION
+           ============================================================= -->
+      <section id="pane-vns" class="view-pane" aria-label="VNS Neuromodulation Demo">
+        <div class="mod-hero-dark">
+          <div>
+            <span class="hub-kicker" style="color:#86EFAC;">Biomedical AI &middot; MSD 2026 Research &amp; Simulation</span>
+            <h1>From Open-Loop to Intelligent Closed-Loop VNS</h1>
+            <p>
+              Next-generation multi-node Vagus Nerve Stimulation architecture uniting <strong>adaptive Ladder envelope modulation</strong>, trigonometric <strong>RSSI &amp; Cosine beamforming</strong>, and a hard-wired Class 2 <strong>Hardware Push</strong> fail-safe interlock &mdash; grounded in legacy MSP430 signal modulation work and 2026 biophysical simulation studies.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <span class="hc-tag" style="background:rgba(94,193,50,0.2);color:#86EFAC;">-43.8% Peak SAR</span>
+              <span class="hc-tag" style="background:rgba(73,111,190,0.25);color:#BFDBFE;">27.1 Hz Biphasic</span>
+              <span class="hc-tag" style="background:rgba(255,255,255,0.12);color:#F1F5F9;">&lt;1.2 ms Latency</span>
+            </div>
+          </div>
+          <div>
+            <img class="mod-hero-img" src="/assets/vns/vns-concept-hero.jpg" alt="Closed-loop multi-node Vagus Nerve Stimulation concept array">
+          </div>
+        </div>
+
+        <div class="mod-partner-strip">
+          <div style="font-size:0.74rem;color:#334155;">
+            <strong>Research &amp; Legacy Provenance:</strong> KOSGEB VNS Signal Modulation (MSP430) &middot; Manuscript: <em>From Open-Loop to Intelligent Neuromodulation</em> (e-ISSN 2148-6832)
+          </div>
+          <div class="mod-partner-logos">
+            <a class="mod-partner-logo" href="https://www.lycians.com/" target="_blank" rel="noopener noreferrer" title="Lycia Clinics UK R&amp;D"><img src="https://lh3.googleusercontent.com/d/1631JUeVoAuJw3grdv_XS91P37Xz4tUq2" alt="Lycia Clinics"></a>
+            <a class="mod-partner-logo" href="https://www.mcbu.edu.tr/" target="_blank" rel="noopener noreferrer" title="Manisa Celal Bayar University"><img src="https://lh3.googleusercontent.com/d/1dKA6UQV7P4GildesIPibNWM0zEy9feqG" alt="Celal Bayar University"></a>
+            <a class="mod-partner-logo" href="https://medscidiscovery.com/" target="_blank" rel="noopener noreferrer" title="Medical Science and Discovery"><img src="https://lh3.googleusercontent.com/d/1-bpFdtmTcypwB9oQn8DIA9o8JxT3AqI8" alt="MedSciDiscovery"></a>
+          </div>
+        </div>
+
+        <div class="kpi-quad">
+          <div class="kpi-box">
+            <div class="k-val green">2.7 W/kg</div>
+            <div class="k-lbl">Peak Superficial SAR</div>
+            <div class="k-sub">vs 4.8 W/kg open-loop (-43.8%)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="k-val green">+0.82 &deg;C</div>
+            <div class="k-lbl">60-Min Thermal Rise</div>
+            <div class="k-sub">Strictly &le; 1.0 &deg;C clinical limit</div>
+          </div>
+          <div class="kpi-box">
+            <div class="k-val blue">&plusmn;0.4 mm</div>
+            <div class="k-lbl">Beamforming Tracking</div>
+            <div class="k-sub">RSSI + Cosine triangulation</div>
+          </div>
+          <div class="kpi-box">
+            <div class="k-val blue">&lt;1.2 ms</div>
+            <div class="k-lbl">Edge Feedback Latency</div>
+            <div class="k-sub">Decentralized multi-node sync</div>
+          </div>
+        </div>
+
+        <div class="vns-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <h2 style="font-size:1rem;font-weight:800;margin:0;color:#0B1120;">Simulation Figures &amp; Concept Drawings (Paper v1.8)</h2>
+            <span style="font-size:0.68rem;color:#64748B;">Click any figure tab to inspect</span>
+          </div>
+          <div class="vns-tabs" id="vns-fig-tabs">
+            <button type="button" class="vns-tab active" data-vns-fig="0">Fig 1 &middot; Biphasic Waveform</button>
+            <button type="button" class="vns-tab" data-vns-fig="1">Fig 2 &middot; Ladder Envelope</button>
+            <button type="button" class="vns-tab" data-vns-fig="2">Fig 3 &middot; Beamforming</button>
+            <button type="button" class="vns-tab" data-vns-fig="3">Fig 4 &middot; Hardware Push Lock</button>
+            <button type="button" class="vns-tab" data-vns-fig="4">Fig 5 &middot; SAR &amp; Thermal Results</button>
+          </div>
+          <div class="vns-fig-frame">
+            <img id="vns-fig-img" src="/assets/vns/vns-fig1-waveform.jpg" alt="VNS Biophysical pulse waveform timing">
+            <p id="vns-fig-cap" class="vns-fig-cap">
+              <strong>Figure 1.</strong> Symmetrical charge-balanced biphasic current pulse (-2.0 mA cathodic 400 &micro;s, 100 &micro;s interphase delay, +2.0 mA anodic 400 &micro;s) achieving net zero Faradaic charge accumulation across a repetitive 27.1 Hz afferent vagal recruitment train (T<sub>p</sub> = 36.9 ms).
+            </p>
+          </div>
+        </div>
+
+        <div class="vns-panel">
+          <h2 style="font-size:1rem;font-weight:800;margin:0 0 0.7rem;color:#0B1120;">Biophysical Comparison &mdash; Open-Loop vs Closed-Loop Models</h2>
+          <div class="vns-table-wrap">
+            <table class="vns-table">
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Conventional Open-Loop VNS</th>
+                  <th>First-Gen Closed-Loop DBS</th>
+                  <th>Proposed Multi-Node Model</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Stimulation Paradigm</strong></td>
+                  <td>Fixed duty cycle (unmodulated)</td>
+                  <td>Threshold-triggered (single marker)</td>
+                  <td class="hl">Distributed multi-variable closed-loop</td>
+                </tr>
+                <tr>
+                  <td><strong>Targeting Precision</strong></td>
+                  <td>Cervical cuff (broad spread)</td>
+                  <td>Centralized lead (rigid coordinates)</td>
+                  <td class="hl">Dynamic beamforming (&plusmn;0.4 mm)</td>
+                </tr>
+                <tr>
+                  <td><strong>System Architecture</strong></td>
+                  <td>Monolithic IPG + cervical lead</td>
+                  <td>Single processor + dual leads</td>
+                  <td class="hl">Decentralized consensus network</td>
+                </tr>
+                <tr>
+                  <td><strong>Peak Superficial SAR</strong></td>
+                  <td>4.8 W/kg (high tissue heating)</td>
+                  <td>3.9 W/kg (moderate heating)</td>
+                  <td class="hl">2.7 W/kg (-43.8%; p &lt; 0.001)</td>
+                </tr>
+                <tr>
+                  <td><strong>Thermal Rise (60 min)</strong></td>
+                  <td>+1.85 &deg;C (exceeds safety limit)</td>
+                  <td>+1.20 &deg;C (near guideline limit)</td>
+                  <td class="hl">+0.82 &deg;C (homeostasis preserved)</td>
+                </tr>
+                <tr>
+                  <td><strong>Safety Fail-Safe</strong></td>
+                  <td>Software interrupt / magnet</td>
+                  <td>Software reset / programmer</td>
+                  <td class="hl">Class 2 &ldquo;Hardware Push&rdquo; analog lock</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================
+           MODULE 7: ELIKSIVA FIELD OPS — 3-TIER REPORTING DEMO
+           ============================================================= -->
+      <section id="pane-eliksiva" class="view-pane" aria-label="Eliksiva Field Ops 3-Tier Reporting Demo">
+        <div class="mod-partner-strip" style="background:linear-gradient(135deg,#0B1120 0%,#13203A 100%);color:#FFFFFF;border-color:rgba(73,111,190,0.4);">
+          <div>
+            <span class="hub-kicker" style="color:#86EFAC;margin-bottom:0.2rem;">Field Service Operations &middot; 3-Tier Reporting Demo</span>
+            <h1 style="font-size:1.3rem;font-weight:800;margin:0;color:#FFFFFF;">Eliksiva &mdash; Management &rarr; Office &rarr; Field &rarr; Teams</h1>
+            <p style="font-size:0.77rem;color:#CBD5E1;margin:0.3rem 0 0;">
+              Simple top-down delegation with bottom-up feedback rollups across Daily, Weekly, Monthly, and Yearly tracking periods.
+            </p>
+          </div>
+          <a class="mod-partner-logo" href="https://www.eliksiva.com/" target="_blank" rel="noopener noreferrer" title="Eliksiva" style="height:36px;padding:4px 10px;">
+            <img src="https://lh3.googleusercontent.com/d/1-enJZ6W4rW2FPJtb6PAKU2bMOy-B-RKa" alt="Eliksiva" style="max-height:24px;max-width:110px;">
+          </a>
+        </div>
+
+        <div class="elx-period-bar">
+          <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+            <span style="font-size:0.72rem;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:0.06em;">Reporting Period:</span>
+            <div class="elx-periods" id="elx-periods">
+              <button type="button" class="elx-period-btn" data-period="daily">Daily</button>
+              <button type="button" class="elx-period-btn active" data-period="weekly">Weekly</button>
+              <button type="button" class="elx-period-btn" data-period="monthly">Monthly</button>
+              <button type="button" class="elx-period-btn" data-period="yearly">Yearly</button>
+            </div>
+          </div>
+          <div id="elx-summary-badge" style="font-size:0.74rem;font-weight:700;color:#0B1120;background:#FFFFFF;border:1px solid rgba(15,23,42,0.12);padding:0.36rem 0.8rem;border-radius:999px;">
+            Overall Rollup: <strong id="elx-overall-pct">0%</strong>
+          </div>
+        </div>
+
+        <!-- Tier 1: Management creates a job -->
+        <form id="elx-create-form" class="elx-form" aria-label="Create Management Job">
+          <input id="elx-job-title" class="elx-input" type="text" placeholder="Create a new job (e.g. Elevator Modernization — Tower C)..." required>
+          <select id="elx-job-period" class="elx-select" aria-label="Job Period">
+            <option value="daily">Daily Cycle</option>
+            <option value="weekly" selected>Weekly Cycle</option>
+            <option value="monthly">Monthly Cycle</option>
+            <option value="yearly">Yearly Cycle</option>
+          </select>
+          <button type="submit" class="btn-solid" style="white-space:nowrap;">+ Create &amp; Send to Office</button>
+        </form>
+
+        <!-- 3-Tier Interactive Board -->
+        <div class="elx-flow-strip">
+          <div class="elx-tier-card t1">
+            <div class="elx-tier-head">
+              <h2 class="elx-tier-title">1. Management</h2>
+              <span class="elx-tier-tag">Jobs &amp; Rollup</span>
+            </div>
+            <p style="font-size:0.72rem;color:#64748B;margin:0;">Creates high-level jobs and monitors bottom-up completion percentages automatically rolled up from field teams.</p>
+            <div id="elx-col-mgmt" style="display:flex;flex-direction:column;gap:0.55rem;"></div>
+          </div>
+
+          <div class="elx-tier-card t2">
+            <div class="elx-tier-head">
+              <h2 class="elx-tier-title">2. Office</h2>
+              <span class="elx-tier-tag">Split &amp; Dispatch</span>
+            </div>
+            <p style="font-size:0.72rem;color:#64748B;margin:0;">Splits management jobs into concrete work orders and dispatches them to field supervisors.</p>
+            <div id="elx-col-office" style="display:flex;flex-direction:column;gap:0.55rem;"></div>
+          </div>
+
+          <div class="elx-tier-card t3">
+            <div class="elx-tier-head">
+              <h2 class="elx-tier-title">3. Field &amp; Teams</h2>
+              <span class="elx-tier-tag">Execute &amp; Feedback</span>
+            </div>
+            <p style="font-size:0.72rem;color:#64748B;margin:0;">Assigns directly to teams and records bottom-up feedback. Click status buttons to roll progress upward live.</p>
+            <div id="elx-col-field" style="display:flex;flex-direction:column;gap:0.55rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================
+           MODULE 8: COMPANY BROCHURE / CATALOGUE (27 PDF)
+           ============================================================= -->
+      <section id="pane-catalogue" class="view-pane" aria-label="GMM Engineering Company Brochure PDF">
+        <div class="mod-partner-strip">
+          <div>
+            <span class="hub-kicker" style="margin-bottom:0.15rem;">27 Catalogue &middot; Official Introduction</span>
+            <h1 style="font-size:1.25rem;font-weight:800;margin:0;color:#0B1120;">GMM Engineering &mdash; Company Brochure (PDF)</h1>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://drive.google.com/file/d/1hJ-oCGu2yBjMokGODlymvu8Wv_fv7SkV/view" target="_blank" rel="noopener noreferrer" class="btn-solid">Open in Drive &#8599;</a>
+            <a href="https://drive.google.com/uc?export=download&amp;id=1hJ-oCGu2yBjMokGODlymvu8Wv_fv7SkV" target="_blank" rel="noopener noreferrer" class="btn-soft">Download PDF &darr;</a>
+          </div>
+        </div>
+        <div class="cat-frame-wrap">
+          <iframe id="catalogue-iframe" class="cat-iframe" title="GMM Engineering Company Brochure PDF" allow="autoplay"></iframe>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -2631,7 +3311,7 @@
         <div style="justify-self:start;">
           <button type="button" id="active-build-btn" class="build-trigger" aria-haspopup="dialog" aria-controls="build-z-layer">
             <span class="dot"></span>
-            <span>1217 V28 Entity</span>
+            <span>1220 V29 Catalyst</span>
           </button>
         </div>
         <div style="justify-self:center;">
@@ -2659,6 +3339,25 @@
       <div id="z-version-list" class="z-version-list">
         <p style="font-size:0.78rem;color:var(--ink-500);">Loading builds...</p>
       </div>
+    </div>
+  </div>
+
+  <!-- FRONT OVERLAY: ALL DEMOS PICKER PANEL (WHEN GROUP > 3) -->
+  <div id="demo-picker-modal" class="dp-overlay" role="dialog" aria-modal="true" aria-labelledby="dp-title">
+    <div class="dp-card">
+      <div class="dp-head">
+        <div>
+          <span class="dp-kicker">GMM Engineering &middot; Demo Directory</span>
+          <h3 id="dp-title" class="dp-title">Select a Demo</h3>
+        </div>
+        <button type="button" id="dp-close" class="z-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="dp-tabs" id="dp-tabs">
+        <button type="button" class="dp-tab active" data-dp-filter="all">All (8)</button>
+        <button type="button" class="dp-tab" data-dp-filter="systems">Biomedical &amp; Systems (4)</button>
+        <button type="button" class="dp-tab" data-dp-filter="ivcademy">IVcademy &amp; Catalogue (4)</button>
+      </div>
+      <div id="dp-grid" class="dp-grid"></div>
     </div>
   </div>
 
@@ -2715,12 +3414,38 @@
       },
       yazem: {
         label: 'GMM × YAZEM (AI4LL) Space Academy',
-        group: 'PoweredBy Academy',
+        group: 'IVcademy',
         hint: '1 Central Star · 9 Planets · 81 Moons · Click any orbit for cited lectures & papers',
         alive: {
           url: '/poweredby/yazem/',
           label: 'Full-Screen Space',
           title: 'Open full-screen SUBÜ GMM × YAZEM (AI4LL) Orbital Space Explorer at /poweredby/yazem/'
+        }
+      },
+      vns: {
+        label: 'VNS — Intelligent Neuromodulation',
+        group: 'Biomedical & Systems',
+        hint: 'Closed-loop VNS concept, 5 paper figures (v1.8), and SAR/thermal simulations',
+        alive: null
+      },
+      eliksiva: {
+        label: 'Eliksiva Field Ops (3-Tier Reporting)',
+        group: 'Biomedical & Systems',
+        hint: 'Management → Office → Field → Teams with Daily/Weekly/Monthly/Yearly feedback rollups',
+        alive: {
+          url: 'https://www.eliksiva.com/',
+          label: 'Visit Eliksiva',
+          title: 'Open Eliksiva official website'
+        }
+      },
+      catalogue: {
+        label: 'Company Brochure (27 Catalogue PDF)',
+        group: 'IVcademy & Catalogue',
+        hint: 'Official GMM Engineering introductory brochure PDF viewer',
+        alive: {
+          url: 'https://drive.google.com/file/d/1hJ-oCGu2yBjMokGODlymvu8Wv_fv7SkV/view',
+          label: 'Open Brochure PDF',
+          title: 'Open GMM Engineering brochure in Google Drive'
         }
       }
     };
@@ -2774,6 +3499,10 @@
       if (modId === 'medscidiscovery' && !msdLoaded) {
         msdLoaded = true;
         document.getElementById('msd-iframe').src = '/poweredby/medscidiscovery/';
+      }
+      if (modId === 'catalogue') {
+        const cf = document.getElementById('catalogue-iframe');
+        if (cf && !cf.src) cf.src = 'https://drive.google.com/file/d/1hJ-oCGu2yBjMokGODlymvu8Wv_fv7SkV/preview';
       }
 
       document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
@@ -4819,6 +5548,274 @@
       document.body.appendChild(sc);
     })();
   })();
+
+    // =====================================================================
+    // V29: OVERLAY DEMO PICKER, VNS FIGURE SWITCHER & ELIKSIVA 3-TIER ENGINE
+    // =====================================================================
+    const DEMO_CATALOG = [
+      { id: 'ape', cat: 'systems', name: 'APE Pipeline', badge: '88%', logo: 'https://lh3.googleusercontent.com/d/1-bpFdtmTcypwB9oQn8DIA9o8JxT3AqI8', desc: 'Academic Paper Extractor parallel-track program flow & governance.' },
+      { id: 'rsna', cat: 'systems', name: 'RSNA Knee MRI · MR4I', badge: 'MR4I', logo: 'https://lh3.googleusercontent.com/d/1R338qkpal2ZJxHL68F4mBdxwRCxznzlK', desc: 'SUBÜ BMM 517 biomedical AI jubilee & in-browser DICOM lab.' },
+      { id: 'vns', cat: 'systems', name: 'VNS Neuromodulation', badge: 'NEW', logo: 'https://lh3.googleusercontent.com/d/1631JUeVoAuJw3grdv_XS91P37Xz4tUq2', desc: 'Closed-loop VNS paper figures (v1.8), beamforming & SAR/thermal results.' },
+      { id: 'eliksiva', cat: 'systems', name: 'Eliksiva Field Ops', badge: 'OPS', logo: 'https://lh3.googleusercontent.com/d/1-enJZ6W4rW2FPJtb6PAKU2bMOy-B-RKa', desc: '3-tier reporting: Management → Office → Field → Teams with periodic rollups.' },
+      { id: 'yazem', cat: 'ivcademy', name: 'GMM × YAZEM (AI4LL)', badge: 'SPACE', logo: 'https://lh3.googleusercontent.com/d/1R338qkpal2ZJxHL68F4mBdxwRCxznzlK', desc: 'Interactive orbital AI curriculum explorer with 81 verified lessons.' },
+      { id: 'medscidiscovery', cat: 'ivcademy', name: 'MedSciDiscovery', badge: 'LIVE', logo: 'https://lh3.googleusercontent.com/d/1-bpFdtmTcypwB9oQn8DIA9o8JxT3AqI8', desc: 'Live OJS scientific publishing portal with automated HTML5 galleys.' },
+      { id: 'voice', cat: 'ivcademy', name: 'B2B Voice Agent', badge: 'VOICE', logo: null, desc: 'Zero-cost in-browser Web Speech API booking concierge (EN / TR).' },
+      { id: 'catalogue', cat: 'ivcademy', name: 'Company Brochure', badge: 'PDF', logo: null, desc: 'Official GMM Engineering 27 Catalogue PDF preview & download.' }
+    ];
+
+    const dpModal = document.getElementById('demo-picker-modal');
+    const dpGrid = document.getElementById('dp-grid');
+    let dpFilter = 'all';
+
+    function renderDemoPicker(filter) {
+      dpFilter = filter || 'all';
+      document.querySelectorAll('#dp-tabs .dp-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.dpFilter === dpFilter);
+      });
+      const list = dpFilter === 'all' ? DEMO_CATALOG : DEMO_CATALOG.filter(d => d.cat === dpFilter);
+      dpGrid.innerHTML = list.map(d => `
+        <button type="button" class="dp-item ${activeModule === d.id ? 'active' : ''}" data-dp-pick="${d.id}">
+          <div>
+            <div class="dp-item-top">
+              <span class="sb-badge">${d.badge}</span>
+              ${d.logo ? `<img class="sb-logo" src="${d.logo}" alt="${d.name}" style="height:18px;max-width:56px;">` : ''}
+            </div>
+            <div class="dp-item-name">${d.name}</div>
+            <p class="dp-item-desc">${d.desc}</p>
+          </div>
+          <span style="font-size:0.7rem;font-weight:700;color:#1D4ED8;">Open module &rarr;</span>
+        </button>
+      `).join('');
+      dpGrid.querySelectorAll('[data-dp-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          dpModal.classList.remove('open');
+          setModule(btn.dataset.dpPick);
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-open-picker]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        renderDemoPicker(btn.dataset.openPicker || 'all');
+        dpModal.classList.add('open');
+      });
+    });
+    document.querySelectorAll('#dp-tabs .dp-tab').forEach(tab => {
+      tab.addEventListener('click', () => renderDemoPicker(tab.dataset.dpFilter));
+    });
+    const dpClose = document.getElementById('dp-close');
+    if (dpClose) dpClose.addEventListener('click', () => dpModal.classList.remove('open'));
+    if (dpModal) dpModal.addEventListener('click', e => { if (e.target === dpModal) dpModal.classList.remove('open'); });
+
+    // VNS Figure Explorer
+    const VNS_FIGS = [
+      {
+        src: '/assets/vns/vns-fig1-waveform.jpg',
+        cap: '<strong>Figure 1.</strong> Symmetrical charge-balanced biphasic current pulse (-2.0 mA cathodic 400 &micro;s, 100 &micro;s interphase delay, +2.0 mA anodic 400 &micro;s) achieving net zero Faradaic charge accumulation across a repetitive 27.1 Hz afferent vagal recruitment train (T<sub>p</sub> = 36.9 ms).'
+      },
+      {
+        src: '/assets/vns/vns-fig2-ladder.png',
+        cap: '<strong>Figure 2.</strong> Adaptive &ldquo;Ladder&rdquo; staircase envelope modulation (0.5 &rarr; 1.0 &rarr; 1.5 &rarr; 2.0 mA ramp-up/down) compared to abrupt conventional bursts, selectively recruiting visceral B-fibers while minimizing acute sensory discomfort.'
+      },
+      {
+        src: '/assets/vns/vns-fig3-beamforming.png',
+        cap: '<strong>Figure 3.</strong> Three-node distributed triangulation geometry using the Law of Cosines (c&sup2; = a&sup2; + b&sup2; &minus; 2ab cos(&theta;)) paired with a biological tissue RSSI path-loss model (n = 3.2) for &plusmn;0.4 mm targeting precision.'
+      },
+      {
+        src: '/assets/vns/vns-fig4-safety.png',
+        cap: '<strong>Figure 4.</strong> Class 2 &ldquo;Hardware Push&rdquo; autonomous analog fail-safe interlock that physically decouples stimulation output from the power stage, bypassing all firmware states during fault conditions.'
+      },
+      {
+        src: '/assets/vns/vns-fig5-sar-thermal.png',
+        cap: '<strong>Figure 5.</strong> Biophysical simulation results: (A) 43.8% reduction in peak superficial SAR (2.7 W/kg vs 4.8 W/kg) with focal convergence at 5.0 mm depth, and (B) 60-minute thermal rise stabilized at &Delta;T = +0.82 &deg;C (&le; 1.0 &deg;C limit).'
+      }
+    ];
+    document.querySelectorAll('#vns-fig-tabs .vns-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const fig = VNS_FIGS[Number(tab.dataset.vnsFig)];
+        if (!fig) return;
+        document.querySelectorAll('#vns-fig-tabs .vns-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('vns-fig-img').src = fig.src;
+        document.getElementById('vns-fig-cap').innerHTML = fig.cap;
+      });
+    });
+
+    // Eliksiva 3-Tier Interactive Reporting Engine
+    const ELX_TEAMS = ['Team Alpha', 'Team Bravo', 'Team Charlie'];
+    let elxPeriod = 'weekly';
+    let elxJobs = [
+      {
+        id: 1, title: 'Tower A — Preventive Elevator Service', period: 'daily',
+        tasks: [
+          { id: 101, name: 'Inspect door interlocks & sensors', team: 'Team Alpha', status: 'done' },
+          { id: 102, name: 'Lubricate guide rails & cables', team: 'Team Bravo', status: 'prog' }
+        ]
+      },
+      {
+        id: 2, title: 'Central Hospital — Emergency Brake Audit', period: 'weekly',
+        tasks: [
+          { id: 201, name: 'Governor overspeed calibration', team: 'Team Alpha', status: 'done' },
+          { id: 202, name: 'Safety gear load test', team: 'Team Charlie', status: 'done' },
+          { id: 203, name: 'Sign-off & compliance report', team: 'Team Bravo', status: 'prog' }
+        ]
+      },
+      {
+        id: 3, title: 'Metro Plaza — Drive Controller Upgrade', period: 'monthly',
+        tasks: [
+          { id: 301, name: 'Backup PLC parameters', team: 'Team Alpha', status: 'done' },
+          { id: 302, name: 'Install VVVF drive unit', team: 'Team Charlie', status: 'pending' }
+        ]
+      },
+      {
+        id: 4, title: 'Annual Portfolio Safety Certification', period: 'yearly',
+        tasks: [
+          { id: 401, name: 'Zone 1–3 statutory inspection', team: 'Team Bravo', status: 'prog' },
+          { id: 402, name: 'Archive signed maintenance logs', team: 'Team Alpha', status: 'pending' }
+        ]
+      }
+    ];
+    let elxNextId = 5;
+    let elxTaskId = 500;
+
+    function taskPct(status) {
+      return status === 'done' ? 100 : (status === 'prog' ? 50 : 0);
+    }
+    function jobPct(job) {
+      if (!job.tasks.length) return 0;
+      return Math.round(job.tasks.reduce((sum, t) => sum + taskPct(t.status), 0) / job.tasks.length);
+    }
+
+    function renderEliksiva() {
+      const colM = document.getElementById('elx-col-mgmt');
+      const colO = document.getElementById('elx-col-office');
+      const colF = document.getElementById('elx-col-field');
+      if (!colM || !colO || !colF) return;
+
+      const visible = elxJobs.filter(j => j.period === elxPeriod);
+      const overall = visible.length ? Math.round(visible.reduce((a, j) => a + jobPct(j), 0) / visible.length) : 0;
+      const pctEl = document.getElementById('elx-overall-pct');
+      if (pctEl) pctEl.textContent = overall + '%';
+
+      if (!visible.length) {
+        const empty = '<div style="font-size:0.74rem;color:#94A3B8;padding:0.5rem;">No jobs in this period yet. Create one above.</div>';
+        colM.innerHTML = empty; colO.innerHTML = empty; colF.innerHTML = empty;
+        return;
+      }
+
+      colM.innerHTML = visible.map(j => {
+        const pct = jobPct(j);
+        return `
+          <div class="elx-job-box">
+            <div class="elx-job-top">
+              <span>${j.title}</span>
+              <span style="color:${pct===100?'#15803D':'#1D4ED8'};">${pct}%</span>
+            </div>
+            <div class="elx-prog-track"><div class="elx-prog-fill" style="width:${pct}%"></div></div>
+            <div class="elx-meta">
+              <span>Period: ${j.period.toUpperCase()}</span>
+              <span>${j.tasks.length} task(s) rolled up</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      colO.innerHTML = visible.map(j => `
+        <div class="elx-job-box">
+          <div class="elx-job-top">
+            <span>${j.title}</span>
+            <button type="button" class="elx-mini-btn" data-elx-split="${j.id}">+ Split Task</button>
+          </div>
+          ${j.tasks.map(t => `<div class="elx-meta"><span>&bull; ${t.name}</span><span style="font-weight:700;">${t.team}</span></div>`).join('')}
+        </div>`).join('');
+
+      colF.innerHTML = visible.flatMap(j => j.tasks.map(t => {
+        const cls = t.status === 'done' ? 'done' : (t.status === 'prog' ? 'prog' : '');
+        const lbl = t.status === 'done' ? 'Verified Done' : (t.status === 'prog' ? 'In Progress' : 'Pending');
+        return `
+          <div class="elx-job-box">
+            <div class="elx-job-top">
+              <span>${t.name}</span>
+              <button type="button" class="elx-mini-btn ${cls}" data-elx-toggle="${j.id}:${t.id}">${lbl}</button>
+            </div>
+            <div class="elx-meta">
+              <span>Assigned:</span>
+              <select class="elx-select" style="padding:2px 6px;font-size:0.66rem;" data-elx-team="${j.id}:${t.id}">
+                ${ELX_TEAMS.map(tm => `<option value="${tm}" ${tm===t.team?'selected':''}>${tm}</option>`).join('')}
+              </select>
+            </div>
+          </div>`;
+      })).join('');
+
+      colO.querySelectorAll('[data-elx-split]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const job = elxJobs.find(x => x.id === Number(btn.dataset.elxSplit));
+          if (!job) return;
+          const idx = job.tasks.length + 1;
+          job.tasks.push({ id: ++elxTaskId, name: `Field check & report #${idx}`, team: ELX_TEAMS[idx % ELX_TEAMS.length], status: 'pending' });
+          renderEliksiva();
+        });
+      });
+
+      colF.querySelectorAll('[data-elx-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [jid, tid] = btn.dataset.elxToggle.split(':').map(Number);
+          const job = elxJobs.find(x => x.id === jid);
+          const task = job && job.tasks.find(x => x.id === tid);
+          if (!task) return;
+          task.status = task.status === 'pending' ? 'prog' : (task.status === 'prog' ? 'done' : 'pending');
+          renderEliksiva();
+        });
+      });
+
+      colF.querySelectorAll('[data-elx-team]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const [jid, tid] = sel.dataset.elxTeam.split(':').map(Number);
+          const job = elxJobs.find(x => x.id === jid);
+          const task = job && job.tasks.find(x => x.id === tid);
+          if (!task) return;
+          task.team = sel.value;
+          renderEliksiva();
+        });
+      });
+    }
+
+    document.querySelectorAll('#elx-periods .elx-period-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        elxPeriod = btn.dataset.period;
+        document.querySelectorAll('#elx-periods .elx-period-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderEliksiva();
+      });
+    });
+
+    const elxForm = document.getElementById('elx-create-form');
+    if (elxForm) {
+      elxForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const titleEl = document.getElementById('elx-job-title');
+        const periodEl = document.getElementById('elx-job-period');
+        const title = (titleEl.value || '').trim();
+        if (!title) return;
+        const per = periodEl.value || 'weekly';
+        elxJobs.unshift({
+          id: elxNextId++,
+          title,
+          period: per,
+          tasks: [
+            { id: ++elxTaskId, name: 'Initial site assessment', team: 'Team Alpha', status: 'pending' },
+            { id: ++elxTaskId, name: 'Execution & team feedback', team: 'Team Bravo', status: 'pending' }
+          ]
+        });
+        elxPeriod = per;
+        document.querySelectorAll('#elx-periods .elx-period-btn').forEach(b => b.classList.toggle('active', b.dataset.period === elxPeriod));
+        titleEl.value = '';
+        renderEliksiva();
+      });
+    }
+    renderEliksiva();
+    window.addEventListener('hashchange', () => {
+      const h = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (h && MODULES[h]) setModule(h, false);
+    });
   </script>
 </body>
 </html>

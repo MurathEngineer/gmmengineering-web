@@ -6,5 +6,6 @@ Disallow: /versions/
 Disallow: /1213%20V26%20Flux/
 Disallow: /1214%20V27%20Minimal/
 Disallow: /1217%20V28%20Entity/
+Disallow: /1220%20V29%20Catalyst/
 
 Sitemap: https://gmmengineering.com/sitemap.xml

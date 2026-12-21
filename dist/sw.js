@@ -1,12 +1,12 @@
 /* ==========================================================================
-   GMM Engineering — 1217 V28 Entity
+   GMM Engineering — 1220 V29 Catalyst
    Service Worker: Online-First Always + Auto-Synced Offline Backup Cache
    - Never blocks live hosting updates when internet is available
    - When Offline Backup Mode is ON: runs online when reachable AND keeps
      a continuously synced local backup ready for instant offline fallback
    - Supports PURGE_AND_REFRESH for instant version-mismatch self-healing
    ========================================================================== */
-const CACHE_NAME = 'gmm-entity-v28-1217';
+const CACHE_NAME = 'gmm-catalyst-v29-1220';
 const CORE_ASSETS = [
   '/',
   '/services/',

@@ -1,14 +1,23 @@
 {
-  "latest": "1217 V28 Entity",
+  "latest": "1220 V29 Catalyst",
   "max_retained": 10,
-  "updated_utc": "2026-12-17T08:15:00Z",
+  "updated_utc": "2026-12-20T20:55:00Z",
   "versions": [
+    {
+      "folder": "1220 V29 Catalyst",
+      "version": "V29",
+      "codename": "Catalyst",
+      "date": "2026-12-20",
+      "status": "deployed",
+      "url": "/1220%20V29%20Catalyst/",
+      "summary": "Scoped reference logos into their corresponding work tracks with right-aligned partner logos on demo-linked rows, removed nav-parent-tag header clutter, replaced WHAT WE DO ESEA eyebrow with right-aligned Company Brochure (PDF) CTA, added 3 new /demo/ modules (VNS Closed-Loop Neuromodulation with 5 paper v1.8 figures & concept art, Eliksiva 3-tier Management->Office->Field->Teams reporting demo, and embedded 27 Catalogue PDF viewer), and enforced max-3 sidebar items per group with an overlay picker panel."
+    },
     {
       "folder": "1217 V28 Entity",
       "version": "V28",
       "codename": "Entity",
       "date": "2026-12-17",
-      "status": "deployed",
+      "status": "legacy",
       "url": "/1217%20V28%20Entity/",
       "summary": "Aligned entire site architecture and copy to the 1217 Enterprise Entity Charter: Mehmet Murat Güneş · Engineering Systems Architect (ESA) · Department ESEA (Enterprise Systems Engineering & Architecture), Vision (Mission-Critical Systems) & Mission (Architected for Reality — functional solutions serving real human needs beyond screen visuals) across Biomedical AI, System Architecture, Modeling & Simulation."
     },
@@ -117,5 +126,5 @@
       "updated": "2026-12-09"
     }
   ],
-  "updated": "2026-12-14"
+  "updated": "2026-12-20"
 }
