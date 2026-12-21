@@ -130,6 +130,30 @@
     .triad-jump-body span { display: block; font-size: 0.7rem; color: #94A3B8; margin-top: 0.1rem; }
     .triad-jump-arr { color: #7AA7FF; font-weight: 700; }
 
+    /* ===== V29.1: ESA -> 4 -> AI -> A MEDALLION ANIMATIC ===== */
+    .esa-morph-glyph {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: esaGlyphCycle 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: opacity, transform;
+    }
+    .esa-morph-1 { animation-delay: 0s; }
+    .esa-morph-2 { animation-delay: 3s; }
+    .esa-morph-3 { animation-delay: 6s; }
+    .esa-morph-4 { animation-delay: 9s; }
+    @keyframes esaGlyphCycle {
+      0%   { opacity: 0; transform: translateY(7px) scale(0.92); filter: blur(1.5px); }
+      6%   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      20%  { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      26%  { opacity: 0; transform: translateY(-7px) scale(1.06); filter: blur(1.5px); }
+      100% { opacity: 0; transform: translateY(-7px) scale(1.06); filter: blur(1.5px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .esa-morph-glyph { animation: none !important; opacity: 0; }
+      .esa-morph-1 { opacity: 1; }
+    }
+
     /* ===== SECTION 2: WHAT WE DO — HEADER, BROCHURE & SCOPED REFERENCES ===== */
     .wwd-head {
       display: flex;
@@ -1043,7 +1067,7 @@
                 <path class="anim-quantum" d="M 16 158 Q 92 126 170 158 T 324 158" fill="none" stroke="url(#esaGrad)" stroke-width="1.35" opacity="0.68"/>
                 <path class="anim-quantum" d="M 16 164 Q 92 184 170 164 T 324 164" fill="none" stroke="rgba(200,170,110,0.4)" stroke-width="0.95"/>
 
-                <!-- Sculpted Octagonal Hextech-Engineering Medallion: ESEA -->
+                <!-- Sculpted Octagonal Hextech-Engineering Medallion: ESA -> 4 -> AI -> A Animatic -->
                 <g>
                   <polygon points="104,68 236,68 252,84 252,132 236,148 104,148 88,132 88,84"
                            fill="url(#esaMetal)" stroke="url(#esaGold)" stroke-width="2"/>
@@ -1052,7 +1076,10 @@
                   <line x1="108" y1="70" x2="232" y2="70" stroke="#FEF3C7" stroke-width="1.1" opacity="0.65"/>
                   <circle cx="101" cy="108" r="2.2" fill="#5EC132" class="anim-pulse"/>
                   <circle cx="239" cy="108" r="2.2" fill="#7AA7FF" class="anim-pulse"/>
-                  <text x="170" y="120" text-anchor="middle" fill="#FFFFFF" font-size="33" font-weight="800" letter-spacing="5.5">ESEA</text>
+                  <text class="esa-morph-glyph esa-morph-1" x="170" y="120" text-anchor="middle" fill="#FFFFFF" font-size="34" font-weight="800" letter-spacing="6">ESA</text>
+                  <text class="esa-morph-glyph esa-morph-2" x="170" y="121" text-anchor="middle" fill="#7AA7FF" font-size="38" font-weight="800" letter-spacing="1">4</text>
+                  <text class="esa-morph-glyph esa-morph-3" x="170" y="120" text-anchor="middle" fill="#5EC132" font-size="36" font-weight="800" letter-spacing="5">AI</text>
+                  <text class="esa-morph-glyph esa-morph-4" x="170" y="120" text-anchor="middle" fill="#F0DFB3" font-size="38" font-weight="800" letter-spacing="1">A</text>
                 </g>
 
                 <!-- Clean Architectural Typography Below Medallion -->
@@ -1069,7 +1096,7 @@
 
             <div class="track-content">
               <div class="track-head">
-                <span class="track-num">ESEA &middot; ESA</span>
+                <span class="track-num">ESA</span>
                 <span class="track-kicker">Enterprise Systems Engineering &amp; Architecture</span>
               </div>
               <h2>Biomedical AI &amp; Mission-Critical System Architecture</h2>
