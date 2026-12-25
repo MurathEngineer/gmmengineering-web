@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotdog — İnteraktif 3B Yoldaş Dron Görev Simülatörü</title>
+  <meta name="description" content="Hotdog kompakt kapsül yoldaş dron sistemi için 3B interaktif model, GSM/4G-LTE + ELRS simülasyonu, SafetyValidator ve 4 tanımlı görev icra konsolu (SHGM İHA-0).">
+  <meta name="theme-color" content="#0b1220">
+  <style>
+    :root {
+      --bg: #08101c;
+      --bg-elev: #0f1a2d;
+      --card: #122036;
+      --card-soft: #172742;
+      --border: #253858;
+      --border-strong: #35507c;
+      --text: #e6edf7;
+      --muted: #93a7c4;
+      --subtle: #6981a3;
+      --green: #5ec132;
+      --green-soft: rgba(94, 193, 50, 0.16);
+      --blue: #496fbe;
+      --blue-bright: #5e90ff;
+      --blue-soft: rgba(94, 144, 255, 0.16);
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.18);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 15px; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at 18% 10%, #132542 0%, var(--bg) 52%, #050b14 100%);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font-family: inherit; }
+    a { color: #7dd3fc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, .mono { font-family: var(--mono); }
+    .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1rem;
+      background: rgba(8, 16, 28, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .pill.ok { background: var(--green-soft); border-color: rgba(94, 193, 50, 0.4); color: #9be870; }
+    .pill.warn { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+    .pill.err { background: var(--red-soft); border-color: rgba(244, 63, 94, 0.5); color: #fda4af; }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+    .nav-link-btn, .lang-btn {
+      padding: 0.32rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-link-btn:hover, .lang-btn:hover { background: var(--card-soft); text-decoration: none; }
+    .btn-red {
+      padding: 0.36rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid #fb7185;
+      background: #be123c;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .btn-red:hover { background: #e11d48; }
+    .btn-red:active { transform: scale(0.97); }
+    .btn-red:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* Main Responsive Shell */
+    .shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 0.85rem 1rem 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
+      gap: 0.9rem;
+      align-items: start;
+    }
+    @media (max-width: 1040px) {
+      .shell { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    /* Left Column: 3D Stage + Telemetry Strip + Mission Cards */
+    .left-col { display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+    }
+    .view-switch {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    .view-switch::-webkit-scrollbar { display: none; }
+    .view-btn {
+      flex: none;
+      padding: 0.34rem 0.68rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .view-btn[aria-pressed="true"] {
+      background: var(--blue-soft);
+      border-color: var(--blue-bright);
+      color: #dbeafe;
+    }
+    .stage-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #060d18;
+    }
+    #sim-canvas {
+      display: block;
+      width: 100%;
+      height: 440px;
+      cursor: grab;
+      touch-action: none;
+    }
+    #sim-canvas:active { cursor: grabbing; }
+    @media (max-width: 640px) {
+      #sim-canvas { height: 320px; }
+    }
+
+    .canvas-overlay-top {
+      position: absolute;
+      top: 0.6rem;
+      left: 0.65rem;
+      right: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.4rem;
+      pointer-events: none;
+    }
+    .hud-chip {
+      background: rgba(8, 16, 28, 0.82);
+      border: 1px solid rgba(53, 80, 124, 0.75);
+      border-radius: 8px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.75rem;
+      color: var(--text);
+      font-family: var(--mono);
+      backdrop-filter: blur(6px);
+    }
+    .hud-chip strong { color: #9be870; }
+    .canvas-overlay-bottom {
+      position: absolute;
+      bottom: 0.55rem;
+      left: 0.65rem;
+      right: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      pointer-events: none;
+    }
+    .canvas-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      pointer-events: auto;
+    }
+    .mini-btn {
+      padding: 0.24rem 0.52rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: rgba(15, 26, 45, 0.9);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: var(--card-soft); }
+    .mini-btn[aria-pressed="true"] { border-color: var(--green); color: #9be870; }
+
+    /* Telemetry Ribbon */
+    .telem-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 780px) {
+      .telem-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 460px) {
+      .telem-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .telem-cell {
+      background: var(--bg-elev);
+      padding: 0.5rem 0.65rem;
+      min-width: 0;
+    }
+    .telem-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .telem-val {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .telem-sub {
+      font-size: 0.7rem;
+      color: var(--subtle);
+      font-family: var(--mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 4 Mission Cards */
+    .mission-section { padding: 0.8rem; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.65rem;
+    }
+    .section-head h2 { margin: 0; font-size: 0.95rem; font-weight: 700; }
+    .section-head span { font-size: 0.76rem; color: var(--muted); }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    @media (max-width: 640px) {
+      .mission-grid { grid-template-columns: 1fr; }
+    }
+    .mission-card {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 0.72rem 0.78rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .mission-card.active {
+      border-color: var(--green);
+      background: linear-gradient(180deg, rgba(94, 193, 50, 0.12) 0%, var(--bg-elev) 100%);
+    }
+    .m-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.73rem;
+    }
+    .m-badge {
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-family: var(--mono);
+      background: var(--blue-soft);
+      color: #93c5fd;
+    }
+    .m-badge.med { background: var(--red-soft); color: #fda4af; }
+    .m-badge.rec { background: rgba(34, 211, 238, 0.16); color: #67e8f9; }
+    .m-badge.rel { background: var(--amber-soft); color: #fcd34d; }
+    .m-title { font-size: 0.88rem; font-weight: 700; margin: 0; }
+    .m-desc { font-size: 0.78rem; color: var(--muted); margin: 0; }
+    .m-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(37, 56, 88, 0.7);
+      padding-top: 0.4rem;
+    }
+    .m-actions { display: flex; gap: 0.4rem; }
+    .btn-primary {
+      flex: 1;
+      padding: 0.42rem 0.68rem;
+      border-radius: 7px;
+      border: 1px solid rgba(94, 193, 50, 0.6);
+      background: #2f7d18;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #3b961e; }
+    .btn-secondary {
+      padding: 0.42rem 0.65rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--card-soft); }
+
+    /* Right Column: Command Console + Tabs */
+    .right-col { display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
+    .cmd-box { padding: 0.8rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .cmd-form { display: flex; gap: 0.4rem; }
+    .cmd-input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.48rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+    .cmd-input::placeholder { color: var(--subtle); }
+    .ptt-btn {
+      padding: 0.46rem 0.68rem;
+      border-radius: 8px;
+      border: 1px solid var(--blue-bright);
+      background: var(--blue-soft);
+      color: #dbeafe;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ptt-btn[aria-pressed="true"] {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: #fda4af;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .chip {
+      padding: 0.24rem 0.52rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--blue-bright); color: var(--text); }
+    .chip.danger:hover { border-color: var(--red); color: #fda4af; }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--border);
+    }
+    .ctrl-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .ctrl-line label { display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; }
+    .ctrl-line input[type="range"] { width: 120px; accent-color: var(--blue-bright); }
+    .speed-group { display: inline-flex; gap: 0.25rem; }
+    .speed-btn {
+      padding: 0.2rem 0.48rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .speed-btn[aria-pressed="true"] { border-color: var(--cyan); color: #67e8f9; background: rgba(34, 211, 238, 0.14); }
+
+    .validator-banner {
+      padding: 0.48rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.77rem;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+    }
+    .validator-banner.ok { border-color: rgba(94, 193, 50, 0.45); background: var(--green-soft); color: #bbf7d0; }
+    .validator-banner.err { border-color: rgba(244, 63, 94, 0.55); background: var(--red-soft); color: #fecdd3; }
+    .validator-banner.warn { border-color: rgba(245, 158, 11, 0.5); background: var(--amber-soft); color: #fde68a; }
+
+    /* Modern Accessible Tabs (per Modern Web Guidance) */
+    .tabs-panel { overflow: hidden; }
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+      scroll-snap-type: inline proximity;
+    }
+    .tablist::-webkit-scrollbar { display: none; }
+    .tablist [role="tab"] {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      padding: 0.62rem 0.85rem;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tablist [role="tab"]:hover { color: var(--text); }
+    .tablist [role="tab"][aria-selected="true"] {
+      color: #dbeafe;
+    }
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--green);
+    }
+    /* No padding/border/bg on [role="tabpanel"] itself (hidden="until-found" requirement) */
+    .tab-body {
+      padding: 0.78rem;
+      font-size: 0.8rem;
+    }
+
+    /* State Machine Grid */
+    .sm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+    @media (max-width: 480px) {
+      .sm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .sm-node {
+      padding: 0.42rem 0.45rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      text-align: center;
+      color: var(--muted);
+      word-break: break-word;
+    }
+    .sm-node.active {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: #dcfce7;
+      font-weight: 700;
+    }
+    .sm-node.failsafe.active {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: #ffe4e6;
+    }
+
+    /* Progress Bar */
+    .bar-row { margin-top: 0.55rem; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); margin-bottom: 0.22rem; font-family: var(--mono); }
+    .bar-track {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.25s ease, background 0.25s ease; }
+
+    /* Log Feed */
+    .log-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .log-item {
+      padding: 0.38rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid rgba(37, 56, 88, 0.7);
+      background: var(--bg-elev);
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      display: flex;
+      gap: 0.45rem;
+      align-items: flex-start;
+    }
+    .log-item.ok { border-color: rgba(94, 193, 50, 0.38); }
+    .log-item.warn { border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+    .log-item.err { border-color: rgba(244, 63, 94, 0.5); color: #fecdd3; }
+    .log-t { color: var(--subtle); flex-shrink: 0; }
+
+    /* Spec table */
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+    .spec-table th, .spec-table td {
+      padding: 0.38rem 0.45rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .spec-table th { color: var(--muted); font-weight: 600; }
+    .spec-table td:last-child { font-family: var(--mono); text-align: right; color: #dbeafe; }
+
+    /* Native Modal Dialog (per Modern Web Guidance) */
+    dialog:modal {
+      overscroll-behavior: contain;
+      max-width: 440px;
+      width: calc(100% - 2rem);
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(4, 9, 18, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .dlg-inner { padding: 1.15rem 1.2rem; }
+    .dlg-title { margin: 0 0 0.4rem; font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .dlg-desc { margin: 0 0 0.8rem; font-size: 0.84rem; color: var(--muted); }
+    .dlg-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .dlg-metric {
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+    .dlg-metric span { display: block; color: var(--muted); font-size: 0.7rem; }
+    .dlg-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.55rem;
+    }
+
+    footer {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 0 1rem 1.5rem;
+      font-size: 0.75rem;
+      color: var(--subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
+          <rect x="11" y="13" width="14" height="10" rx="5" fill="#496FBE" stroke="#93C5FD" stroke-width="1.5"/>
+          <rect x="14" y="19" width="8" height="4" rx="2" fill="#5EC132"/>
+          <circle cx="7" cy="10" r="4.5" stroke="#5EC132" stroke-width="1.8"/>
+          <circle cx="29" cy="10" r="4.5" stroke="#5EC132" stroke-width="1.8"/>
+          <circle cx="7" cy="26" r="4.5" stroke="#5EC132" stroke-width="1.8"/>
+          <circle cx="29" cy="26" r="4.5" stroke="#5EC132" stroke-width="1.8"/>
+          <path d="M11 15L9.5 13M25 15L26.5 13M11 21L9.5 23M25 21L26.5 23" stroke="#93A7C4" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-title">
+        <h1 data-i18n="appTitle">Hotdog — İnteraktif 3B Yoldaş Dron Simülatörü</h1>
+        <span class="brand-sub" data-i18n="appSub">Kompakt Kapsül Platform · SHGM İHA-0 (&lt; 4000 g) · GSM/4G-LTE + Tailscale + ELRS</span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <span id="status-pill" class="pill ok"><span class="dot"></span><span id="status-pill-text">IDLE_DISARMED</span></span>
+      <span id="link-pill" class="pill ok"><span class="dot"></span><span id="link-pill-text">GSM 4G · -78 dBm</span></span>
+      <a href="/demo/" class="nav-link-btn" aria-label="Back to Demos Hub">&#8592; Demos Hub</a>
+      <a href="/" class="nav-link-btn">gmmengineering.com</a>
+      <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">TR | EN</button>
+      <button type="button" id="btn-abort" class="btn-red" data-i18n="redButton">KIRMIZI DÜĞME (RTL)</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- LEFT COLUMN: 3D VIEWPORT + TELEMETRY + 4 MISSIONS -->
+    <div class="left-col">
+      <section class="panel" aria-label="3B Dron ve Saha Görünümü">
+        <div class="stage-header">
+          <div class="view-switch" role="group" aria-label="Görünüm Modları">
+            <button type="button" class="view-btn" data-view="field" aria-pressed="true" data-i18n="viewField">3B Taktik Saha</button>
+            <button type="button" class="view-btn" data-view="cad" aria-pressed="false" data-i18n="viewCad">Kapsül Model (CAD Kesit)</button>
+            <button type="button" class="view-btn" data-view="fpv" aria-pressed="false" data-i18n="viewFpv">Keşif Kamerası / ToF HUD</button>
+          </div>
+          <div class="stage-meta">
+            <span id="stage-hint" data-i18n="stageHint">Sürükle: Döndür · Tekerlek: Yakınlaş · Tıkla: Hedef/Operatör A</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="sim-canvas" aria-label="Hotdog 3B interaktif simülasyon sahnesi"></canvas>
+          <div class="canvas-overlay-top">
+            <div class="hud-chip" id="hud-mission">MODE: <strong>STANDBY</strong> · TOW: 1580 g</div>
+            <div class="hud-chip" id="hud-abr">ABR: <strong>2500 kbps</strong> (1080p) · SD: 0</div>
+          </div>
+          <div class="canvas-overlay-bottom">
+            <div class="hud-chip" id="hud-coords">AGL: 0.0 m · ToF: 0.05 m · RÜZGAR: 3.0 m/s</div>
+            <div class="canvas-tools">
+              <button type="button" class="mini-btn" id="btn-fold" aria-pressed="true" data-i18n="btnFold">Kolları Aç</button>
+              <button type="button" class="mini-btn" id="btn-latch" data-i18n="btnLatch">Mandal Test</button>
+              <button type="button" class="mini-btn" id="btn-reset-cam" data-i18n="btnResetCam">Kamerayı Sıfırla</button>
+              <button type="button" class="mini-btn" id="btn-reset-sim" data-i18n="btnResetSim">Simülasyonu Sıfırla</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="telem-strip" aria-live="polite">
+          <div class="telem-cell">
+            <div class="telem-label" data-i18n="tTow">TOW / SHGM İHA-0</div>
+            <div class="telem-val" id="tel-tow">1580 g</div>
+            <div class="telem-sub" id="tel-twr">TWR 4.43 · 4000 g max</div>
+          </div>
+          <div class="telem-cell">
+            <div class="telem-label" data-i18n="tBatt">Batarya (6S Li-Ion)</div>
+            <div class="telem-val" id="tel-batt">100.0%</div>
+            <div class="telem-sub" id="tel-wh">82.6 / 82.6 Wh</div>
+          </div>
+          <div class="telem-cell">
+            <div class="telem-label" data-i18n="tPower">Güç &amp; Hover Gazı</div>
+            <div class="telem-val" id="tel-power">10.0 W</div>
+            <div class="telem-sub" id="tel-hover">THR: 0% (Disarm)</div>
+          </div>
+          <div class="telem-cell">
+            <div class="telem-label" data-i18n="tAlt">İrtifa &amp; Hız</div>
+            <div class="telem-val" id="tel-alt">0.0 m</div>
+            <div class="telem-sub" id="tel-spd">SPD: 0.0 m/s · ToF 0.05m</div>
+          </div>
+          <div class="telem-cell">
+            <div class="telem-label" data-i18n="tLink">GSM / ELRS Link</div>
+            <div class="telem-val" id="tel-rsrp">-78 dBm</div>
+            <div class="telem-sub" id="tel-elrs">ELRS 868: OK · RTT 42ms</div>
+          </div>
+          <div class="telem-cell">
+            <div class="telem-label" data-i18n="tUbec">İzole GSM UBEC</div>
+            <div class="telem-val" id="tel-ubec">5.20 V</div>
+            <div class="telem-sub" id="tel-ubec-sub">5.0A · Marj %42.9</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Defined Missions -->
+      <section class="panel mission-section" aria-label="Tanımlı 4 Görev">
+        <div class="section-head">
+          <h2 data-i18n="missionsHeading">Tanımlı 4 Görev (MVP Sistem Spesifikasyonundan)</h2>
+          <span data-i18n="missionsSub">Bir görev seçip doğrudan icra edin veya sağ panelden sesli/metin komutu verin</span>
+        </div>
+
+        <div class="mission-grid">
+          <article class="mission-card" data-mission-card="recon_empty">
+            <div>
+              <div class="m-top">
+                <span class="m-badge rec">CASE 3 · RECON</span>
+                <span class="num">0 g · 1580 g TOW</span>
+              </div>
+              <h3 class="m-title" data-i18n="m1Title">1. Saf Keşif Modu</h3>
+              <p class="m-desc" data-i18n="m1Desc">25 m AGL'de 4 noktalı enkaz/yapı taraması. GSM kör noktasında ABR düşüşü, SD Store-and-Forward ve dönüşte otomatik Tailscale senkronizasyonu.</p>
+            </div>
+            <div class="m-stats">
+              <span>TWR 4.43</span><span>35.5 dk</span><span>8.81 km</span>
+            </div>
+            <div class="m-actions">
+              <button type="button" class="btn-primary" data-run-mission="recon_empty" data-i18n="btnRun">Görevi İcra Et</button>
+              <button type="button" class="btn-secondary" data-preview-pod="0" data-i18n="btnInspect">Pod</button>
+            </div>
+          </article>
+
+          <article class="mission-card" data-mission-card="companion_courier">
+            <div>
+              <div class="m-top">
+                <span class="m-badge">CASE 1 · FOLLOW</span>
+                <span class="num">500 g · 2080 g TOW</span>
+              </div>
+              <h3 class="m-title" data-i18n="m2Title">2. Yoldaş Takip &amp; Saha Kuryesi</h3>
+              <p class="m-desc" data-i18n="m2Desc">3.5 m AGL'de prop-guard korumalı Operatör A takibi. Ekip B noktasına 500 g ekipman/su götürür, Hover-Drop sonrası yoldaşa döner.</p>
+            </div>
+            <div class="m-stats">
+              <span>TWR 3.37</span><span>24.1 dk</span><span>5.99 km</span>
+            </div>
+            <div class="m-actions">
+              <button type="button" class="btn-primary" data-run-mission="companion_courier" data-i18n="btnRun">Görevi İcra Et</button>
+              <button type="button" class="btn-secondary" data-preview-pod="500" data-i18n="btnInspect">Pod</button>
+            </div>
+          </article>
+
+          <article class="mission-card" data-mission-card="mvp_medical_delivery">
+            <div>
+              <div class="m-top">
+                <span class="m-badge med">CASE 2 · MVP VİTRİN</span>
+                <span class="num">800 g · 2380 g TOW</span>
+              </div>
+              <h3 class="m-title" data-i18n="m3Title">3. MVP Medikal Kritik Teslimat</h3>
+              <p class="m-desc" data-i18n="m3Desc">2.0 km GSM BVLOS intikal (35 m AGL), 1.5 m ToF kontrollü Hover-Drop, OPERATOR_CONFIRM kilidi ve PID/gaz adaptasyonu ile üsse dönüş.</p>
+            </div>
+            <div class="m-stats">
+              <span>TWR 2.94</span><span>19.9 dk</span><span>25.8 Wh (%31.2)</span>
+            </div>
+            <div class="m-actions">
+              <button type="button" class="btn-primary" data-run-mission="mvp_medical_delivery" data-i18n="btnRun">Görevi İcra Et</button>
+              <button type="button" class="btn-secondary" data-preview-pod="800" data-i18n="btnInspect">Pod</button>
+            </div>
+          </article>
+
+          <article class="mission-card" data-mission-card="max_critical_payload">
+            <div>
+              <div class="m-top">
+                <span class="m-badge rel">MAX LOAD · RÖLE</span>
+                <span class="num">1500 g · 3080 g TOW</span>
+              </div>
+              <h3 class="m-title" data-i18n="m4Title">4. Maksimum Hayati Yük / Röle</h3>
+              <p class="m-desc" data-i18n="m4Desc">1500 g acil GSM mesh rölesini 40 m AGL'den tepeye bırakıp kör nokta kapsamasını genişletir. SHGM İHA-0 (&lt;4000 g) güvenli bandında.</p>
+            </div>
+            <div class="m-stats">
+              <span>TWR 2.27</span><span>13.7 dk</span><span>3.41 km</span>
+            </div>
+            <div class="m-actions">
+              <button type="button" class="btn-primary" data-run-mission="max_critical_payload" data-i18n="btnRun">Görevi İcra Et</button>
+              <button type="button" class="btn-secondary" data-preview-pod="1500" data-i18n="btnInspect">Pod</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: COMMAND CONSOLE + ACCESSIBLE TABS -->
+    <div class="right-col">
+      <section class="panel cmd-box" aria-label="Komut Konsolu ve SafetyValidator">
+        <div class="section-head" style="margin-bottom:0;">
+          <h2 data-i18n="cmdHeading">VOICE_QUICK_TASK &amp; Komut Konsolu</h2>
+          <span class="num">Zero-Trust</span>
+        </div>
+
+        <form id="cmd-form" class="cmd-form">
+          <input id="cmd-input" class="cmd-input" type="text" placeholder="Örn: Tıbbi kapsülü gönder veya 180m çık..." aria-label="Dron görevi komutu" data-i18n-placeholder="cmdPlaceholder">
+          <button type="button" id="btn-ptt" class="ptt-btn" aria-pressed="false" data-i18n="btnPtt">PTT Ses</button>
+          <button type="submit" class="btn-secondary" data-i18n="btnSend">Gönder</button>
+        </form>
+
+        <div class="chip-row">
+          <button type="button" class="chip" data-cmd="Kuzeydoğu enkaz bölgesini keşfe çık" data-i18n="chip1">Keşfe çık</button>
+          <button type="button" class="chip" data-cmd="Beni takip et ve ekipmana eşlik et" data-i18n="chip2">Follow-Me + Kurye</button>
+          <button type="button" class="chip" data-cmd="Acil tıbbi kapsülü kritik noktaya teslim et" data-i18n="chip3">Medikal kapsül</button>
+          <button type="button" class="chip" data-cmd="Tepeye haberleşme rölesi bırak" data-i18n="chip4">Röle bırak</button>
+          <button type="button" class="chip danger" data-cmd="180m irtifaya çık" data-i18n="chipReject1">Red Testi: 180m</button>
+          <button type="button" class="chip danger" data-cmd="4500g yükle kalk" data-i18n="chipReject2">Red Testi: 4500g</button>
+        </div>
+
+        <div id="validator-banner" class="validator-banner" role="status" aria-live="polite" data-i18n="validatorIdle">
+          SafetyValidator hazır. Tüm sesli/metin komutları Geofence (≤120 m AGL), SHGM İHA-0 (&lt;4000 g) ve batarya rezervi (≥%15) denetiminden geçer.
+        </div>
+
+        <div class="controls-row">
+          <div class="ctrl-line">
+            <label for="chk-gsm-out"><input type="checkbox" id="chk-gsm-out"> <span data-i18n="lblGsmOut">GSM Kesintisi Simüle Et</span></label>
+            <label for="chk-preauth"><input type="checkbox" id="chk-preauth"> <span data-i18n="lblPreauth">Ön-İmzalı Acil Zarf</span></label>
+          </div>
+          <div class="ctrl-line">
+            <label for="rng-wind"><span data-i18n="lblWind">Karşı Rüzgâr</span>: <strong id="val-wind" class="num">3.0 m/s</strong></label>
+            <input id="rng-wind" type="range" min="0" max="12" step="0.5" value="3">
+          </div>
+          <div class="ctrl-line">
+            <span data-i18n="lblSpeed">Simülasyon Hızı</span>
+            <div class="speed-group" role="group" aria-label="Simülasyon hız çarpanı">
+              <button type="button" class="speed-btn" data-speed="1" aria-pressed="false">1×</button>
+              <button type="button" class="speed-btn" data-speed="2" aria-pressed="true">2×</button>
+              <button type="button" class="speed-btn" data-speed="4" aria-pressed="false">4×</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCESSIBLE TABS PANEL -->
+      <section class="panel tabs-panel" aria-label="Durum Makinesi, Günlük ve Teknik Spesifikasyon">
+        <div class="tablist" role="tablist" aria-label="Denetim Sekmeleri">
+          <button type="button" role="tab" id="tab-sm" aria-selected="true" data-i18n="tabSm">Durum Makinesi</button>
+          <button type="button" role="tab" id="tab-log" aria-selected="false" data-i18n="tabLog">Görev Günlüğü</button>
+          <button type="button" role="tab" id="tab-spec" aria-selected="false" data-i18n="tabSpec">Donanım &amp; MSR</button>
+        </div>
+
+        <div role="tabpanel" id="panel-sm" aria-labelledby="tab-sm" tabindex="0">
+          <div class="tab-body">
+            <div class="sm-grid" id="sm-grid">
+              <div class="sm-node" data-state="BOOT_CHECK">BOOT_CHECK</div>
+              <div class="sm-node active" data-state="IDLE_DISARMED">IDLE_DISARMED</div>
+              <div class="sm-node" data-state="COMPANION_FOLLOW">COMPANION_FOLLOW</div>
+              <div class="sm-node" data-state="VOICE_QUICK_TASK">VOICE_QUICK_TASK</div>
+              <div class="sm-node" data-state="RECON_SCOUT">RECON_SCOUT</div>
+              <div class="sm-node" data-state="CRITICAL_DELIVERY">CRITICAL_DELIVERY</div>
+              <div class="sm-node" data-state="HOVER_DROP_CONFIRM">HOVER_DROP_CONFIRM</div>
+              <div class="sm-node" data-state="PAYLOAD_RELEASE">PAYLOAD_RELEASE</div>
+              <div class="sm-node failsafe" data-state="FAILSAFE_GUARD">FAILSAFE_GUARD</div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta"><span data-i18n="lblShgmBar">SHGM İHA-0 Kütle Bütçesi</span><span id="shgm-bar-txt">1580 / 4000 g</span></div>
+              <div class="bar-track"><div class="bar-fill" id="shgm-bar-fill" style="width:39.5%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span data-i18n="lblMissionBar">Görev İlerlemesi</span><span id="mission-bar-txt">0%</span></div>
+              <div class="bar-track"><div class="bar-fill" id="mission-bar-fill" style="width:0%; background:#22d3ee"></div></div>
+            </div>
+            <p id="relay-status" style="margin:0.65rem 0 0; font-size:0.75rem; color:var(--muted);" data-i18n="relayOff">
+              Yerel Mesh Röle: Pasif (Görev 4 icra edildiğinde GSM kör noktası kapsaması açılır).
+            </p>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-log" aria-labelledby="tab-log" hidden="until-found">
+          <div class="tab-body">
+            <ul id="log-list" class="log-list" aria-live="polite"></ul>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-spec" aria-labelledby="tab-spec" hidden="until-found">
+          <div class="tab-body">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th data-i18n="specParam">Parametre</th>
+                  <th data-i18n="specVal">Değer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Boş Gövde + Aviyonik</td><td>1150 g (≤ 1250 g)</td></tr>
+                <tr><td>Batarya (6S1P 4500 mAh 21700)</td><td>430 g · 97.2 Wh (82.62 Wh)</td></tr>
+                <tr><td>Motor / Pervane (4× 2806.5 1300KV)</td><td>8" · 7000 g maks. itki</td></tr>
+                <tr><td>Birincil Link (CGNAT Aşımı)</td><td>LTE Cat-4 + Tailscale</td></tr>
+                <tr><td>İkincil Yedek Link</td><td>ExpressLRS 868/915 MHz</td></tr>
+                <tr><td>GSM/SBC İzole UBEC</td><td>5.2 V / 5.0 A + 2000 µF</td></tr>
+                <tr><td>Hover-Drop ToF Bandı</td><td>1.2 – 2.0 m (hedef 1.5 m)</td></tr>
+                <tr><td>LTE Optimal Görev İrtifası</td><td>15 – 60 m (yasal ≤ 120 m)</td></tr>
+                <tr><td>Yasal Sınıf</td><td>SHGM İHA-0 (&lt; 4000 g)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Native Modal Dialog for OPERATOR_CONFIRM (no role="dialog" / aria-modal) -->
+  <dialog id="drop-confirm-dialog" aria-labelledby="drop-confirm-title">
+    <div class="dlg-inner">
+      <h1 id="drop-confirm-title" class="dlg-title" data-i18n="dlgTitle">OPERATOR_CONFIRM — Yük Bırakma Onayı</h1>
+      <p class="dlg-desc" id="dlg-desc" data-i18n="dlgDesc">
+        Hotdog hedef üzerinde ToF kontrollü 1.5 m alçak askıda bekliyor. Zemin engeli temiz. Faydalı yük kapsülü bırakılsın mı?
+      </p>
+      <div class="dlg-metrics">
+        <div class="dlg-metric"><span>ToF LiDAR AGL</span><strong id="dlg-tof">1.50 m</strong></div>
+        <div class="dlg-metric"><span data-i18n="dlgPayloadLbl">Kapsül Kütlesi</span><strong id="dlg-payload">800 g</strong></div>
+        <div class="dlg-metric"><span data-i18n="dlgPostTowLbl">Bırakma Sonrası TOW</span><strong id="dlg-post-tow">1580 g</strong></div>
+        <div class="dlg-metric"><span>SafetyValidator</span><strong style="color:#9be870">CLEAR ✓</strong></div>
+      </div>
+      <form method="dialog" class="dlg-actions">
+        <button type="submit" value="hold" class="btn-secondary" autofocus data-i18n="dlgHold">Bekle / Askıda Kal</button>
+        <button type="submit" value="abort" class="btn-red" data-i18n="dlgAbort">İptal &amp; RTL</button>
+        <button type="submit" value="release" class="btn-primary" style="flex:0 0 auto;" data-i18n="dlgRelease">Kapsülü Bırak ✓</button>
+      </form>
+    </div>
+  </dialog>
+
+  <footer>
+    <span>Hotdog Companion Drone · Faz 3 İnteraktif Dijital İkiz · Parametre Kaynağı: <code>specs/mvp_system_spec.json</code></span>
+    <span><a href="/demo/">Demos Hub</a> · <a href="https://github.com/MurathEngineer/hotdog" target="_blank" rel="noopener noreferrer">GitHub: MurathEngineer/hotdog ↗</a></span>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =====================================================================
+      // 1. EXACT ENGINEERING CONSTANTS (from specs/mvp_system_spec.json)
+      // =====================================================================
+      const SPEC = {
+        emptyMassG: 1150,
+        batteryMassG: 430,
+        baseTowG: 1580,
+        usableEnergyWh: 82.62,
+        totalEnergyWh: 97.2,
+        maxThrustG: 7000,
+        refEffGPerW: 12.2,
+        refMassG: 1580,
+        avionicsW: 10.0,
+        cruiseLiftFactor: 0.9,
+        mtowLimitG: 4000,
+        legalMaxAglM: 120,
+        ubecV: 5.2,
+        ubecA: 5.0,
+        ubecMarginPct: 42.9
+      };
+
+      const MISSIONS = {
+        recon_empty: {
+          id: 'recon_empty',
+          code: 'CASE 3',
+          labelTR: 'Saf Keşif Modu',
+          labelEN: 'Pure Recon Mode',
+          payloadG: 0,
+          cruiseAlt: 25,
+          color: '#22d3ee',
+          podColor: null,
+          expectedWh: 18.4,
+          waypoints: [
+            { x: -18, y: -32, z: 25, tag: 'R1' },
+            { x: 26, y: -42, z: 25, tag: 'R2 (GSM DEAD ZONE)', deadCheck: true },
+            { x: 46, y: -22, z: 25, tag: 'R3 (THERMAL HIT)', target: true },
+            { x: 18, y: -6, z: 25, tag: 'R4 (SYNC)' }
+          ],
+          hasDrop: false
+        },
+        companion_courier: {
+          id: 'companion_courier',
+          code: 'CASE 1',
+          labelTR: 'Yoldaş Takip & Saha Kuryesi',
+          labelEN: 'Companion Follow & Courier',
+          payloadG: 500,
+          cruiseAlt: 3.5,
+          color: '#5ec132',
+          podColor: '#38bdf8',
+          expectedWh: 14.2,
+          hasDrop: true,
+          followFirst: true
+        },
+        mvp_medical_delivery: {
+          id: 'mvp_medical_delivery',
+          code: 'CASE 2',
+          labelTR: 'MVP Medikal Kritik Teslimat',
+          labelEN: 'MVP Medical Critical Delivery',
+          payloadG: 800,
+          cruiseAlt: 35,
+          color: '#f43f5e',
+          podColor: '#f43f5e',
+          expectedWh: 25.8,
+          hasDrop: true,
+          destKey: 'medical'
+        },
+        max_critical_payload: {
+          id: 'max_critical_payload',
+          code: 'MAX LOAD',
+          labelTR: 'Maksimum Hayati Yük / Röle',
+          labelEN: 'Max Critical Payload / Relay',
+          payloadG: 1500,
+          cruiseAlt: 40,
+          color: '#f59e0b',
+          podColor: '#f59e0b',
+          expectedWh: 34.5,
+          hasDrop: true,
+          destKey: 'relay',
+          deploysRelay: true
+        }
+      };
+
+      const I18N = {
+        tr: {
+          appTitle: 'Hotdog — İnteraktif 3B Yoldaş Dron Simülatörü',
+          appSub: 'Kompakt Kapsül Platform · SHGM İHA-0 (< 4000 g) · GSM/4G-LTE + Tailscale + ELRS',
+          redButton: 'KIRMIZI DÜĞME (RTL)',
+          viewField: '3B Taktik Saha',
+          viewCad: 'Kapsül Model (CAD Kesit)',
+          viewFpv: 'Keşif Kamerası / ToF HUD',
+          stageHint: 'Sürükle: Döndür · Tekerlek: Yakınlaş · Tıkla: Hedef/Operatör A',
+          btnFold: 'Kolları Aç',
+          btnFoldOpen: 'Kolları Katla',
+          btnLatch: 'Mandal Test',
+          btnResetCam: 'Kamerayı Sıfırla',
+          btnResetSim: 'Simülasyonu Sıfırla',
+          tTow: 'TOW / SHGM İHA-0',
+          tBatt: 'Batarya (6S Li-Ion)',
+          tPower: 'Güç & Hover Gazı',
+          tAlt: 'İrtifa & Hız',
+          tLink: 'GSM / ELRS Link',
+          tUbec: 'İzole GSM UBEC',
+          missionsHeading: 'Tanımlı 4 Görev (MVP Sistem Spesifikasyonundan)',
+          missionsSub: 'Bir görev seçip doğrudan icra edin veya sağ panelden sesli/metin komutu verin',
+          m1Title: '1. Saf Keşif Modu',
+          m1Desc: '25 m AGL\'de 4 noktalı enkaz/yapı taraması. GSM kör noktasında ABR düşüşü, SD Store-and-Forward ve dönüşte otomatik Tailscale senkronizasyonu.',
+          m2Title: '2. Yoldaş Takip & Saha Kuryesi',
+          m2Desc: '3.5 m AGL\'de prop-guard korumalı Operatör A takibi. Ekip B noktasına 500 g ekipman/su götürür, Hover-Drop sonrası yoldaşa döner.',
+          m3Title: '3. MVP Medikal Kritik Teslimat',
+          m3Desc: '2.0 km GSM BVLOS intikal (35 m AGL), 1.5 m ToF kontrollü Hover-Drop, OPERATOR_CONFIRM kilidi ve PID/gaz adaptasyonu ile üsse dönüş.',
+          m4Title: '4. Maksimum Hayati Yük / Röle',
+          m4Desc: '1500 g acil GSM mesh rölesini 40 m AGL\'den tepeye bırakıp kör nokta kapsamasını genişletir. SHGM İHA-0 (<4000 g) güvenli bandında.',
+          btnRun: 'Görevi İcra Et',
+          btnInspect: 'Pod',
+          cmdHeading: 'VOICE_QUICK_TASK & Komut Konsolu',
+          cmdPlaceholder: 'Örn: Tıbbi kapsülü gönder veya 180m çık...',
+          btnPtt: 'PTT Ses',
+          btnPttListening: 'Dinleniyor…',
+          btnSend: 'Gönder',
+          chip1: 'Keşfe çık',
+          chip2: 'Follow-Me + Kurye',
+          chip3: 'Medikal kapsül',
+          chip4: 'Röle bırak',
+          chipReject1: 'Red Testi: 180m',
+          chipReject2: 'Red Testi: 4500g',
+          validatorIdle: 'SafetyValidator hazır. Tüm sesli/metin komutları Geofence (≤120 m AGL), SHGM İHA-0 (<4000 g) ve batarya rezervi (≥%15) denetiminden geçer.',
+          lblGsmOut: 'GSM Kesintisi Simüle Et',
+          lblPreauth: 'Ön-İmzalı Acil Zarf',
+          lblWind: 'Karşı Rüzgâr',
+          lblSpeed: 'Simülasyon Hızı',
+          tabSm: 'Durum Makinesi',
+          tabLog: 'Görev Günlüğü',
+          tabSpec: 'Donanım & MSR',
+          lblShgmBar: 'SHGM İHA-0 Kütle Bütçesi',
+          lblMissionBar: 'Görev İlerlemesi',
+          relayOff: 'Yerel Mesh Röle: Pasif (Görev 4 icra edildiğinde GSM kör noktası kapsaması açılır).',
+          relayOn: 'Yerel Mesh Röle: AKTİF — Kuzeydoğu kör noktasında LTE/Mesh kapsama sağlandı!',
+          specParam: 'Parametre',
+          specVal: 'Değer',
+          dlgTitle: 'OPERATOR_CONFIRM — Yük Bırakma Onayı',
+          dlgDesc: 'Hotdog hedef üzerinde ToF kontrollü 1.5 m alçak askıda bekliyor. Zemin engeli temiz. Faydalı yük kapsülü bırakılsın mı?',
+          dlgPayloadLbl: 'Kapsül Kütlesi',
+          dlgPostTowLbl: 'Bırakma Sonrası TOW',
+          dlgHold: 'Bekle / Askıda Kal',
+          dlgAbort: 'İptal & RTL',
+          dlgRelease: 'Kapsülü Bırak ✓'
+        },
+        en: {
+          appTitle: 'Hotdog — Interactive 3D Companion Drone Simulator',
+          appSub: 'Compact Capsule Platform · SHGM IHA-0 (< 4000 g) · GSM/4G-LTE + Tailscale + ELRS',
+          redButton: 'RED BUTTON (RTL)',
+          viewField: '3D Tactical Field',
+          viewCad: 'Capsule Model (CAD)',
+          viewFpv: 'Recon Cam / ToF HUD',
+          stageHint: 'Drag: Orbit · Wheel: Zoom · Click: Move Target / Operator A',
+          btnFold: 'Unfold Arms',
+          btnFoldOpen: 'Fold Arms',
+          btnLatch: 'Test Latch',
+          btnResetCam: 'Reset View',
+          btnResetSim: 'Reset Sim',
+          tTow: 'TOW / SHGM IHA-0',
+          tBatt: 'Battery (6S Li-Ion)',
+          tPower: 'Power & Hover Thr',
+          tAlt: 'Altitude & Speed',
+          tLink: 'GSM / ELRS Link',
+          tUbec: 'Isolated GSM UBEC',
+          missionsHeading: '4 Defined Missions (From MVP System Spec)',
+          missionsSub: 'Select a mission to execute directly or issue a voice/text command',
+          m1Title: '1. Pure Recon Mode',
+          m1Desc: '4-point debris/structure sweep at 25 m AGL. ABR fallback, SD Store-and-Forward in GSM dead zone, and auto Tailscale sync on exit.',
+          m2Title: '2. Companion Follow & Courier',
+          m2Desc: 'Prop-guarded Operator A follow at 3.5 m AGL. Delivers 500 g gear/water to Team B and returns to escort Operator A.',
+          m3Title: '3. MVP Medical Critical Delivery',
+          m3Desc: '2.0 km GSM BVLOS transit (35 m AGL), 1.5 m ToF Hover-Drop, OPERATOR_CONFIRM lock, and PID/throttle re-adaptation on return.',
+          m4Title: '4. Max Critical Payload / Relay',
+          m4Desc: 'Deploys a 1500 g emergency GSM mesh relay at 40 m AGL to light up the dead zone. Within SHGM IHA-0 (<4000 g) safety band.',
+          btnRun: 'Execute Mission',
+          btnInspect: 'Pod',
+          cmdHeading: 'VOICE_QUICK_TASK & Command Console',
+          cmdPlaceholder: 'E.g.: Send medical capsule or climb to 180m...',
+          btnPtt: 'PTT Voice',
+          btnPttListening: 'Listening…',
+          btnSend: 'Send',
+          chip1: 'Run Recon',
+          chip2: 'Follow-Me + Courier',
+          chip3: 'Medical Pod',
+          chip4: 'Deploy Relay',
+          chipReject1: 'Reject Test: 180m',
+          chipReject2: 'Reject Test: 4500g',
+          validatorIdle: 'SafetyValidator ready. All voice/text intents pass Geofence (≤120 m AGL), SHGM IHA-0 (<4000 g), and reserve (≥15%) checks.',
+          lblGsmOut: 'Simulate GSM Outage',
+          lblPreauth: 'Pre-Signed Emergency Envelope',
+          lblWind: 'Headwind',
+          lblSpeed: 'Simulation Speed',
+          tabSm: 'State Machine',
+          tabLog: 'Mission Log',
+          tabSpec: 'Hardware & MSR',
+          lblShgmBar: 'SHGM IHA-0 Mass Budget',
+          lblMissionBar: 'Mission Progress',
+          relayOff: 'Local Mesh Relay: Inactive (Execute Mission 4 to illuminate the GSM dead zone).',
+          relayOn: 'Local Mesh Relay: ACTIVE — Northeast dead zone LTE/Mesh coverage restored!',
+          specParam: 'Parameter',
+          specVal: 'Value',
+          dlgTitle: 'OPERATOR_CONFIRM — Payload Release Lock',
+          dlgDesc: 'Hotdog is holding a ToF-stabilized 1.5 m hover over the target. Ground zone is clear. Release payload capsule?',
+          dlgPayloadLbl: 'Capsule Mass',
+          dlgPostTowLbl: 'Post-Drop TOW',
+          dlgHold: 'Hold Position',
+          dlgAbort: 'Abort & RTL',
+          dlgRelease: 'Release Pod ✓'
+        }
+      };
+
+      // =====================================================================
+      // 2. WORLD COORDINATES & SIMULATION STATE
+      // =====================================================================
+      const WORLD = {
+        base: { x: -42, y: 24, z: 0, label: 'BASE / HQ' },
+        tower: { x: -38, y: -32, z: 0, label: '4G/LTE TOWER' },
+        operatorA: { x: -16, y: 26, z: 0, label: 'OPERATOR A' },
+        teamB: { x: 18, y: 28, z: 0, label: 'TEAM B' },
+        medical: { x: 42, y: 12, z: 0, label: 'MEDICAL DROP (2.0 km)' },
+        relay: { x: 34, y: -32, z: 0, label: 'RELAY HILL' },
+        deadZone: { x: 28, y: -34, r: 22 }
+      };
+
+      let lang = 'tr';
+      let viewMode = 'field';
+      let simSpeed = 2;
+      let gsmForcedOut = false;
+      let preauthEnvelope = false;
+      let windMps = 3.0;
+
+      // Camera orbit state
+      let cam = { yaw: -0.68, pitch: 0.56, zoom: 1.0, targetYaw: -0.68, targetPitch: 0.56 };
+      let isDragging = false;
+      let dragMoved = false;
+      let lastPtr = { x: 0, y: 0 };
+
+      // Drone physics & state
+      const state = {
+        fsm: 'IDLE_DISARMED',
+        activeMissionId: null,
+        pos: { x: WORLD.base.x, y: WORLD.base.y, z: 0 },
+        vel: { x: 0, y: 0, z: 0 },
+        yaw: 0,
+        pitchDeg: 0,
+        rollDeg: 0,
+        armFold: 0.0, // 0 = folded, 1 = unfolded
+        rotorPhase: 0,
+        payloadG: 0,
+        attachedPayload: false,
+        podColor: null,
+        dropAnim: null, // {x,y,z,vz,color,landed,mass}
+        droppedPods: [],
+        latchPulse: 0,
+        batteryWh: SPEC.usableEnergyWh,
+        powerW: SPEC.avionicsW,
+        rsrp: -78,
+        rttMs: 42,
+        abrLabel: '2500 kbps (1080p)',
+        abrLevel: 0,
+        sdBuffered: 0,
+        relayActive: false,
+        trail: [],
+        route: [],
+        routeIdx: 0,
+        missionTime: 0,
+        missionProgress: 0,
+        holdTimer: 0,
+        pendingConfirm: false,
+        confirmShown: false,
+        pidKick: 0,
+        detectedTargets: []
+      };
+
+      const logs = [];
+      let recognition = null;
+      let listening = false;
+
+      // =====================================================================
+      // 3. PHYSICS HELPERS (Exact mirror of mvp_feasibility_check.py)
+      // =====================================================================
+      function calcHoverPowerW(towG) {
+        const eff = SPEC.refEffGPerW * Math.sqrt(SPEC.refMassG / towG);
+        return (towG / eff) + SPEC.avionicsW;
+      }
+
+      function currentTowG() {
+        return SPEC.baseTowG + (state.attachedPayload ? state.payloadG : 0);
+      }
+
+      function calcTwr(towG) {
+        return SPEC.maxThrustG / towG;
+      }
+
+      function logEvent(msg, level = 'info') {
+        const d = new Date();
+        const ts = d.toTimeString().slice(0, 8);
+        logs.unshift({ ts, msg, level });
+        if (logs.length > 36) logs.pop();
+        renderLogs();
+      }
+
+      function renderLogs() {
+        const ul = document.getElementById('log-list');
+        ul.innerHTML = logs.map((l) =>
+          `<li class="log-item ${l.level}"><span class="log-t">${l.ts}</span><span>${escapeHtml(l.msg)}</span></li>`
+        ).join('');
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function setFsm(next) {
+        if (state.fsm === next) return;
+        const prev = state.fsm;
+        state.fsm = next;
+        document.querySelectorAll('.sm-node').forEach((n) => {
+          n.classList.toggle('active', n.dataset.state === next);
+        });
+        const pill = document.getElementById('status-pill');
+        document.getElementById('status-pill-text').textContent = next;
+        pill.className = 'pill ' + (next === 'FAILSAFE_GUARD' ? 'err' : next === 'HOVER_DROP_CONFIRM' ? 'warn' : 'ok');
+        logEvent(`FSM: ${prev} → ${next}`, next === 'FAILSAFE_GUARD' ? 'err' : 'ok');
+      }
+
+      function setValidatorBanner(text, kind = '') {
+        const el = document.getElementById('validator-banner');
+        el.textContent = text;
+        el.className = 'validator-banner' + (kind ? ' ' + kind : '');
+      }
+
+      // =====================================================================
+      // 4. DETERMINISTIC SAFETY VALIDATOR & MISSION DISPATCHER
+      // =====================================================================
+      function validateAndRunMission(missionId, sourceText) {
+        const m = MISSIONS[missionId];
+        if (!m) return;
+        const tow = SPEC.baseTowG + m.payloadG;
+        const twr = calcTwr(tow);
+        const battPct = (state.batteryWh / SPEC.usableEnergyWh) * 100;
+
+        if (tow >= SPEC.mtowLimitG) {
+          setValidatorBanner(`RED [MSR-REG-01]: TOW ${tow} g >= 4000 g SHGM İHA-0 sınırı!`, 'err');
+          logEvent(`SafetyValidator RED: ${tow} g >= 4000 g`, 'err');
+          return;
+        }
+        if (twr < 2.0) {
+          setValidatorBanner(`RED [MSR-PROP-01]: TWR ${twr.toFixed(2)} < 2.00 güvenli limit!`, 'err');
+          logEvent(`SafetyValidator RED: TWR ${twr.toFixed(2)}`, 'err');
+          return;
+        }
+        if (battPct < 20) {
+          state.batteryWh = SPEC.usableEnergyWh;
+          logEvent('Batarya simülasyon için %100 hızlı değiştirildi (6S Li-Ion swap).', 'warn');
+        }
+        if (windMps > 11.5 && m.payloadG >= 1500) {
+          setValidatorBanner(`UYARI [RÜZGÂR]: ${windMps.toFixed(1)} m/s karşı rüzgârda 1500 g yük yüksek güç çekecek — onaylandı, rezerv izleniyor.`, 'warn');
+        } else {
+          setValidatorBanner(`ONAY [SafetyValidator]: ${m.labelTR} (${tow} g, TWR ${twr.toFixed(2)}, ${m.cruiseAlt} m AGL ≤ 120 m) güvenli zarf içinde.`, 'ok');
+        }
+
+        // Start mission cleanly
+        document.querySelectorAll('.mission-card').forEach((c) => {
+          c.classList.toggle('active', c.dataset.missionCard === missionId);
+        });
+
+        state.activeMissionId = missionId;
+        state.payloadG = m.payloadG;
+        state.attachedPayload = m.payloadG > 0;
+        state.podColor = m.podColor;
+        state.armFold = 1.0;
+        state.dropAnim = null;
+        state.trail = [{ ...state.pos }];
+        state.routeIdx = 0;
+        state.missionTime = 0;
+        state.missionProgress = 0;
+        state.pendingConfirm = false;
+        state.confirmShown = false;
+        state.detectedTargets = [];
+
+        if (missionId === 'recon_empty') {
+          state.route = [
+            { x: WORLD.base.x, y: WORLD.base.y, z: m.cruiseAlt, phase: 'CLIMB' },
+            ...m.waypoints.map((w) => ({ ...w, phase: 'RECON' })),
+            { x: WORLD.base.x, y: WORLD.base.y, z: m.cruiseAlt, phase: 'RTL' },
+            { x: WORLD.base.x, y: WORLD.base.y, z: 0, phase: 'LAND' }
+          ];
+          setFsm('RECON_SCOUT');
+        } else if (missionId === 'companion_courier') {
+          state.route = [
+            { x: WORLD.operatorA.x, y: WORLD.operatorA.y, z: 3.5, phase: 'FOLLOW', holdSec: 3.2 },
+            { x: WORLD.teamB.x, y: WORLD.teamB.y, z: 3.5, phase: 'TRANSIT' },
+            { x: WORLD.teamB.x, y: WORLD.teamB.y, z: 1.5, phase: 'HOVER_DROP' },
+            { x: WORLD.teamB.x, y: WORLD.teamB.y, z: 4.5, phase: 'POST_DROP_CLIMB' },
+            { x: WORLD.operatorA.x, y: WORLD.operatorA.y, z: 3.5, phase: 'ESCORT', holdSec: 2.0 },
+            { x: WORLD.base.x, y: WORLD.base.y, z: 3.5, phase: 'RTL' },
+            { x: WORLD.base.x, y: WORLD.base.y, z: 0, phase: 'LAND' }
+          ];
+          setFsm('COMPANION_FOLLOW');
+        } else if (missionId === 'mvp_medical_delivery') {
+          state.route = [
+            { x: WORLD.base.x, y: WORLD.base.y, z: m.cruiseAlt, phase: 'CLIMB' },
+            { x: WORLD.medical.x, y: WORLD.medical.y, z: m.cruiseAlt, phase: 'TRANSIT' },
+            { x: WORLD.medical.x, y: WORLD.medical.y, z: 1.5, phase: 'HOVER_DROP' },
+            { x: WORLD.medical.x, y: WORLD.medical.y, z: m.cruiseAlt, phase: 'POST_DROP_CLIMB' },
+            { x: WORLD.base.x, y: WORLD.base.y, z: m.cruiseAlt, phase: 'RTL' },
+            { x: WORLD.base.x, y: WORLD.base.y, z: 0, phase: 'LAND' }
+          ];
+          setFsm('CRITICAL_DELIVERY');
+        } else if (missionId === 'max_critical_payload') {
+          state.route = [
+            { x: WORLD.base.x, y: WORLD.base.y, z: m.cruiseAlt, phase: 'CLIMB' },
+            { x: WORLD.relay.x, y: WORLD.relay.y, z: m.cruiseAlt, phase: 'TRANSIT' },
+            { x: WORLD.relay.x, y: WORLD.relay.y, z: 1.5, phase: 'HOVER_DROP' },
+            { x: WORLD.relay.x, y: WORLD.relay.y, z: m.cruiseAlt, phase: 'POST_DROP_CLIMB' },
+            { x: WORLD.base.x, y: WORLD.base.y, z: m.cruiseAlt, phase: 'RTL' },
+            { x: WORLD.base.x, y: WORLD.base.y, z: 0, phase: 'LAND' }
+          ];
+          setFsm('CRITICAL_DELIVERY');
+        }
+
+        updateFoldBtn();
+        logEvent(`Görev başladı [${m.code}]: ${sourceText || m.labelTR} (${tow} g TOW, ${m.cruiseAlt} m AGL)`, 'ok');
+      }
+
+      function parseVoiceOrTextCommand(raw) {
+        const text = raw.trim();
+        if (!text) return;
+        const low = text.toLowerCase();
+        setFsm('VOICE_QUICK_TASK');
+        logEvent(`VOICE_QUICK_TASK niyet alındı: "${text}"`);
+
+        // Zero-Trust deterministic checks FIRST
+        const altMatch = low.match(/(\d{2,4})\s*(m|metre|meter)/);
+        if (altMatch && Number(altMatch[1]) > SPEC.legalMaxAglM) {
+          setValidatorBanner(`RED [MSR-SAFE-05]: İstenen irtifa ${altMatch[1]} m AGL > 120 m yasal sınırı aşıyor!`, 'err');
+          logEvent(`SafetyValidator RED: ${altMatch[1]} m > 120 m AGL (Geofence engeli)`, 'err');
+          setTimeout(() => { if (state.fsm === 'VOICE_QUICK_TASK') setFsm('IDLE_DISARMED'); }, 900);
+          return;
+        }
+        const massMatch = low.match(/(\d{3,5})\s*(g|gr|gram)/);
+        if (massMatch && (SPEC.baseTowG + Number(massMatch[1])) >= SPEC.mtowLimitG) {
+          const calc = SPEC.baseTowG + Number(massMatch[1]);
+          setValidatorBanner(`RED [MSR-REG-01]: ${massMatch[1]} g yük → TOW ${calc} g >= 4000 g SHGM İHA-0 sınırı!`, 'err');
+          logEvent(`SafetyValidator RED: ${calc} g >= 4000 g SHGM İHA-0`, 'err');
+          setTimeout(() => { if (state.fsm === 'VOICE_QUICK_TASK') setFsm('IDLE_DISARMED'); }, 900);
+          return;
+        }
+        if (/(iptal|abort|geri\s*dön|rtl|dur|kırmızı|stop|return)/.test(low)) {
+          triggerFailsafe('Sesli/metin acil dönüş komutu');
+          return;
+        }
+        if (/(keşif|kesif|tara|enkaz|recon|scout|scan|survey)/.test(low)) {
+          validateAndRunMission('recon_empty', text);
+          return;
+        }
+        if (/(takip|beni|yoldaş|yoldas|kurye|ekipman|su\s*götür|follow|escort|courier|gear)/.test(low)) {
+          validateAndRunMission('companion_courier', text);
+          return;
+        }
+        if (/(tıbbi|tibbi|medikal|acil|ilaç|ilac|kapsül|kapsul|medical|first\s*aid|delivery)/.test(low)) {
+          validateAndRunMission('mvp_medical_delivery', text);
+          return;
+        }
+        if (/(röle|role|1500|ağır|agir|maks|max|relay|mesh|heavy)/.test(low)) {
+          validateAndRunMission('max_critical_payload', text);
+          return;
+        }
+
+        setValidatorBanner(`Anlaşılamadı: "${text}". Örnek: "keşfe çık", "beni takip et", "tıbbi kapsül gönder", "röle bırak".`, 'warn');
+        logEvent(`Niyet eşleşmedi: "${text}"`, 'warn');
+        setTimeout(() => { if (state.fsm === 'VOICE_QUICK_TASK') setFsm('IDLE_DISARMED'); }, 900);
+      }
+
+      function triggerFailsafe(reason) {
+        if (state.pendingConfirm) {
+          const dlg = document.getElementById('drop-confirm-dialog');
+          if (dlg.open) dlg.close('abort');
+        }
+        state.pendingConfirm = false;
+        const safeZ = Math.max(state.pos.z, 22);
+        state.route = [
+          { x: state.pos.x, y: state.pos.y, z: safeZ, phase: 'FS_CLIMB' },
+          { x: WORLD.base.x, y: WORLD.base.y, z: safeZ, phase: 'RTL' },
+          { x: WORLD.base.x, y: WORLD.base.y, z: 0, phase: 'LAND' }
+        ];
+        state.routeIdx = 0;
+        setFsm('FAILSAFE_GUARD');
+        setValidatorBanner(`FAILSAFE_GUARD AKTİF: ${reason}. Otonom RTL başlatıldı.`, 'err');
+        logEvent(`KIRMIZI DÜĞME / FAILSAFE: ${reason}`, 'err');
+      }
+
+      function releasePayloadNow() {
+        if (!state.attachedPayload) return;
+        const droppedMass = state.payloadG;
+        const color = state.podColor || '#f43f5e';
+        state.dropAnim = {
+          x: state.pos.x,
+          y: state.pos.y,
+          z: Math.max(0.25, state.pos.z - 0.15),
+          vz: 0,
+          color,
+          mass: droppedMass,
+          isRelay: state.activeMissionId === 'max_critical_payload'
+        };
+        state.attachedPayload = false;
+        state.payloadG = 0;
+        state.pidKick = 1.0; // Shows MOT_THST_HOVER re-adaptation bounce
+        state.latchPulse = 1.0;
+        state.pendingConfirm = false;
+        setFsm('PAYLOAD_RELEASE');
+        logEvent(`PAYLOAD_RELEASE: ${droppedMass} g kapsül bırakıldı → TOW ${SPEC.baseTowG} g, PID/MOT_THST_HOVER adapte ediliyor.`, 'ok');
+
+        if (state.activeMissionId === 'max_critical_payload') {
+          state.relayActive = true;
+          updateRelayText();
+          logEvent('Yerel 1500 g Mesh Röle aktifleşti! Kuzeydoğu GSM kör noktası aydınlatıldı.', 'ok');
+        }
+        state.routeIdx += 1;
+        setTimeout(() => {
+          if (state.fsm === 'PAYLOAD_RELEASE') {
+            setFsm(state.activeMissionId === 'companion_courier' ? 'COMPANION_FOLLOW' : 'CRITICAL_DELIVERY');
+          }
+        }, 1200);
+      }
+
+      function openDropConfirmModal() {
+        const dlg = document.getElementById('drop-confirm-dialog');
+        document.getElementById('dlg-tof').textContent = `${state.pos.z.toFixed(2)} m`;
+        document.getElementById('dlg-payload').textContent = `${state.payloadG} g`;
+        document.getElementById('dlg-post-tow').textContent = `${SPEC.baseTowG} g`;
+        if (!dlg.open) dlg.showModal();
+      }
+
+      function updateRelayText() {
+        const el = document.getElementById('relay-status');
+        el.textContent = state.relayActive ? I18N[lang].relayOn : I18N[lang].relayOff;
+        el.style.color = state.relayActive ? '#9be870' : 'var(--muted)';
+      }
+
+      function resetSim() {
+        const dlg = document.getElementById('drop-confirm-dialog');
+        if (dlg.open) dlg.close('');
+        state.activeMissionId = null;
+        state.pos = { x: WORLD.base.x, y: WORLD.base.y, z: 0 };
+        state.vel = { x: 0, y: 0, z: 0 };
+        state.pitchDeg = 0;
+        state.rollDeg = 0;
+        state.armFold = 0;
+        state.attachedPayload = false;
+        state.payloadG = 0;
+        state.podColor = null;
+        state.dropAnim = null;
+        state.droppedPods = [];
+        state.batteryWh = SPEC.usableEnergyWh;
+        state.powerW = SPEC.avionicsW;
+        state.sdBuffered = 0;
+        state.relayActive = false;
+        state.trail = [];
+        state.route = [];
+        state.routeIdx = 0;
+        state.missionProgress = 0;
+        state.pendingConfirm = false;
+        state.confirmShown = false;
+        state.pidKick = 0;
+        state.detectedTargets = [];
+        document.querySelectorAll('.mission-card').forEach((c) => c.classList.remove('active'));
+        updateFoldBtn();
+        updateRelayText();
+        setFsm('IDLE_DISARMED');
+        setValidatorBanner(I18N[lang].validatorIdle, '');
+        logEvent('Simülasyon sıfırlandı (IDLE_DISARMED, batarya %100).');
+      }
+
+      // =====================================================================
+      // 5. SIMULATION TICK (Physics, Comms ABR, Dead Zone, Store-and-Forward)
+      // =====================================================================
+      function stepSim(rawDt) {
+        const dt = Math.min(rawDt, 0.05) * simSpeed;
+        state.latchPulse = Math.max(0, state.latchPulse - rawDt * 2.2);
+        state.pidKick = Math.max(0, state.pidKick - rawDt * 1.4);
+
+        // Smooth camera orbit
+        if (viewMode === 'cad' && !isDragging) {
+          cam.targetYaw += rawDt * 0.25;
+        }
+        cam.yaw += (cam.targetYaw - cam.yaw) * 0.14;
+        cam.pitch += (cam.targetPitch - cam.pitch) * 0.14;
+
+        // Spin rotors if armed/airborne
+        const airborne = state.pos.z > 0.12 || state.route.length > 0;
+        if (airborne) {
+          const tow = currentTowG();
+          state.rotorPhase += rawDt * (18 + (tow / 400));
+        }
+
+        // Falling dropped pod animation
+        if (state.dropAnim) {
+          state.dropAnim.vz += 9.8 * dt * 0.55;
+          state.dropAnim.z -= state.dropAnim.vz * dt;
+          if (state.dropAnim.z <= 0) {
+            state.dropAnim.z = 0;
+            state.droppedPods.push({ ...state.dropAnim });
+            if (state.droppedPods.length > 8) state.droppedPods.shift();
+            state.dropAnim = null;
+          }
+        }
+
+        // Route execution
+        if (state.route.length > 0 && state.routeIdx < state.route.length) {
+          state.missionTime += dt;
+          const wp = state.route[state.routeIdx];
+          // Dynamic target tracking for Operator A during FOLLOW/ESCORT
+          if (wp.phase === 'FOLLOW' || wp.phase === 'ESCORT') {
+            wp.x = WORLD.operatorA.x;
+            wp.y = WORLD.operatorA.y;
+          }
+
+          if (wp.phase === 'HOVER_DROP' && !state.pendingConfirm) {
+            // Approach hover-drop point
+          }
+
+          const dx = wp.x - state.pos.x;
+          const dy = wp.y - state.pos.y;
+          const dz = wp.z - state.pos.z;
+          const distXY = Math.hypot(dx, dy);
+          const dist3D = Math.hypot(dx, dy, dz);
+
+          const maxHorizSpeed = Math.max(4.5, 11.5 - windMps * 0.28);
+          const maxVertSpeed = 4.2;
+
+          if (state.pendingConfirm) {
+            // Hold steady at 1.5m AGL
+            state.vel = { x: 0, y: 0, z: 0 };
+            state.pitchDeg = 0;
+            state.rollDeg = 0;
+          } else if (dist3D > 0.65) {
+            const vx = distXY > 0.15 ? (dx / distXY) * Math.min(maxHorizSpeed, distXY * 1.4) : 0;
+            const vy = distXY > 0.15 ? (dy / distXY) * Math.min(maxHorizSpeed, distXY * 1.4) : 0;
+            const vz = Math.abs(dz) > 0.12 ? Math.sign(dz) * Math.min(maxVertSpeed, Math.abs(dz) * 1.5) : 0;
+            state.vel = { x: vx, y: vy, z: vz };
+            state.pos.x += vx * dt;
+            state.pos.y += vy * dt;
+            state.pos.z = Math.max(0, state.pos.z + vz * dt);
+            if (distXY > 1.2) state.yaw = Math.atan2(vy, vx);
+            state.pitchDeg = Math.min(18, Math.hypot(vx, vy) * 1.25);
+            state.rollDeg = (wp.phase === 'FOLLOW') ? Math.sin(performance.now() * 0.002) * 3 : 0;
+          } else {
+            state.pos.x = wp.x;
+            state.pos.y = wp.y;
+            state.pos.z = wp.z;
+            state.vel = { x: 0, y: 0, z: 0 };
+            state.pitchDeg = 0;
+
+            if (wp.holdSec && state.holdTimer < wp.holdSec) {
+              state.holdTimer += dt;
+            } else if (wp.phase === 'HOVER_DROP' && state.attachedPayload) {
+              if (preauthEnvelope) {
+                logEvent('Ön-imzalı acil görev zarfı doğrulandı → otomatik Hover-Drop!', 'warn');
+                releasePayloadNow();
+              } else if (!state.confirmShown) {
+                state.confirmShown = true;
+                state.pendingConfirm = true;
+                setFsm('HOVER_DROP_CONFIRM');
+                openDropConfirmModal();
+              }
+            } else {
+              state.holdTimer = 0;
+              if (wp.target && state.detectedTargets.length < 2) {
+                state.detectedTargets.push({ x: wp.x, y: wp.y, label: 'THERMAL HIT #1' });
+                logEvent('Keşif hedefi işaretlendi: Termal/insan izi tespit edildi (konum etiketli).', 'ok');
+              }
+              if (wp.deadCheck && !state.relayActive && state.detectedTargets.length < 2) {
+                state.detectedTargets.push({ x: wp.x - 4, y: wp.y + 3, label: 'STRUCT GAP' });
+              }
+              state.routeIdx += 1;
+              if (state.routeIdx >= state.route.length) {
+                state.route = [];
+                state.pos.z = 0;
+                state.missionProgress = 100;
+                logEvent('Görev tamamlandı — güvenli iniş ve Disarm.', 'ok');
+                setFsm('IDLE_DISARMED');
+              } else if (state.route[state.routeIdx].phase === 'RTL' && state.fsm !== 'FAILSAFE_GUARD') {
+                logEvent('Görev bitti, eve dönüş (RTL) başladı.');
+              }
+            }
+          }
+
+          if (state.route.length > 0) {
+            state.missionProgress = Math.min(99, Math.round((state.routeIdx / state.route.length) * 100));
+            const last = state.trail[state.trail.length - 1];
+            if (!last || Math.hypot(last.x - state.pos.x, last.y - state.pos.y, last.z - state.pos.z) > 1.8) {
+              state.trail.push({ ...state.pos });
+              if (state.trail.length > 180) state.trail.shift();
+            }
+          }
+        } else if (airborne && state.route.length === 0) {
+          state.pos.z = Math.max(0, state.pos.z - dt * 2);
+        }
+
+        // Power & Battery consumption
+        const tow = currentTowG();
+        if (state.pos.z > 0.1 || state.route.length > 0) {
+          const hoverW = calcHoverPowerW(tow);
+          const speedXY = Math.hypot(state.vel.x, state.vel.y);
+          const windPenalty = 1 + (windMps * windMps) * 0.0022;
+          const baseW = speedXY > 2 ? ((hoverW - SPEC.avionicsW) * SPEC.cruiseLiftFactor + SPEC.avionicsW) : hoverW;
+          state.powerW = baseW * windPenalty;
+          // Accelerated visual energy burn so users see realistic drop during short demo
+          const demoTimeScale = 12;
+          state.batteryWh = Math.max(0, state.batteryWh - (state.powerW * (dt * demoTimeScale / 3600)));
+        } else {
+          state.powerW = SPEC.avionicsW;
+        }
+
+        // GSM / 4G-LTE Signal, Dead Zone & Store-and-Forward ABR logic
+        const distTower = Math.hypot(state.pos.x - WORLD.tower.x, state.pos.y - WORLD.tower.y);
+        const distDead = Math.hypot(state.pos.x - WORLD.deadZone.x, state.pos.y - WORLD.deadZone.y);
+        const inDeadZone = !state.relayActive && distDead < WORLD.deadZone.r;
+
+        if (gsmForcedOut || inDeadZone) {
+          state.rsrp = -121;
+          state.rttMs = 999;
+          state.abrLevel = 3;
+          state.abrLabel = 'SD STORE-AND-FWD (0 kbps)';
+          if (state.route.length > 0 && Math.random() < 0.14) {
+            state.sdBuffered += 1;
+          }
+        } else {
+          const altBonus = (state.pos.z >= 15 && state.pos.z <= 60) ? 4 : -3;
+          const rawRsrp = -72 - (distTower * 0.38) + altBonus + (state.relayActive && distDead < WORLD.deadZone.r ? 12 : 0);
+          state.rsrp = Math.round(Math.max(-114, Math.min(-66, rawRsrp)));
+          if (state.rsrp >= -90) {
+            state.abrLevel = 0; state.abrLabel = '2500 kbps (1080p)'; state.rttMs = 42;
+          } else if (state.rsrp >= -105) {
+            state.abrLevel = 1; state.abrLabel = '600 kbps (480p)'; state.rttMs = 96;
+          } else {
+            state.abrLevel = 2; state.abrLabel = '200 kbps (360p)'; state.rttMs = 178;
+          }
+          // Flush buffered SD frames upon returning to coverage
+          if (state.sdBuffered > 0 && Math.random() < 0.35) {
+            state.sdBuffered = Math.max(0, state.sdBuffered - 1);
+            if (state.sdBuffered === 0) {
+              logEvent('GSM geri geldi: SD Store-and-Forward kareleri Tailscale üzerinden senkronize edildi!', 'ok');
+            }
+          }
+        }
+      }
+
+      // =====================================================================
+      // 6. 3D PROJECTION & CANVAS RENDERER (Field, CAD, FPV)
+      // =====================================================================
+      const canvas = document.getElementById('sim-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth || 640;
+        const h = canvas.clientHeight || 420;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function project3D(x, y, z, w, h, scaleBase) {
+        const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+        const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+        const rx = x * cy - y * sy;
+        const ry = x * sy + y * cy;
+        const rz = z;
+        const py = ry * sp - rz * cp;
+        const depth = ry * cp + rz * sp + 150;
+        const persp = (260 * cam.zoom) / Math.max(40, depth);
+        return {
+          x: w * 0.5 + rx * persp * scaleBase,
+          y: h * 0.56 + py * persp * scaleBase,
+          scale: persp * scaleBase,
+          depth
+        };
+      }
+
+      function drawCapsuleDrone3D(cx, cy, cz, scaleFactor, w, h, scaleBase, detailed) {
+        const p = (lx, ly, lz) => project3D(cx + lx * scaleFactor, cy + ly * scaleFactor, cz + lz * scaleFactor, w, h, scaleBase);
+        const bodyLen = detailed ? 22 : 6.2;
+        const bodyWid = detailed ? 8.5 : 2.5;
+        const bodyHgt = detailed ? 6.2 : 1.9;
+        const foldAngle = state.armFold; // 0 folded, 1 unfolded
+        const pidBounce = Math.sin(state.pidKick * Math.PI * 3) * state.pidKick * (detailed ? 2.2 : 0.9);
+
+        // Arm tips
+        const armAngles = [
+          { sx: 1, sy: 1 },
+          { sx: 1, sy: -1 },
+          { sx: -1, sy: 1 },
+          { sx: -1, sy: -1 }
+        ];
+        const rotorCoords = armAngles.map(({ sx, sy }) => {
+          const restX = sx * (detailed ? 26 : 7.8);
+          const restY = sy * (detailed ? 24 : 7.2);
+          const foldX = sx * (detailed ? 11 : 3.2);
+          const foldY = sy * (detailed ? 6.8 : 2.0);
+          const lx = foldX + (restX - foldX) * foldAngle;
+          const ly = foldY + (restY - foldY) * foldAngle;
+          return { sx, sy, lx, ly, lz: (detailed ? 3.5 : 1.0) + pidBounce };
+        });
+
+        // Arms & Prop Guards (360 shrouded)
+        rotorCoords.forEach((rc, idx) => {
+          const anchor = p(rc.sx * bodyLen * 0.35, rc.sy * bodyWid * 0.65, pidBounce);
+          const hub = p(rc.lx, rc.ly, rc.lz);
+          ctx.strokeStyle = '#64748b';
+          ctx.lineWidth = detailed ? 5 : 2.2;
+          ctx.beginPath();
+          ctx.moveTo(anchor.x, anchor.y);
+          ctx.lineTo(hub.x, hub.y);
+          ctx.stroke();
+
+          // Prop guard circle
+          const guardR = (detailed ? 11.5 : 3.4) * hub.scale;
+          ctx.strokeStyle = state.fsm === 'FAILSAFE_GUARD' ? '#f43f5e' : '#5ec132';
+          ctx.lineWidth = detailed ? 2.6 : 1.5;
+          ctx.beginPath();
+          ctx.ellipse(hub.x, hub.y, guardR, guardR * 0.56, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Spinning blades
+          const bladeAng = state.rotorPhase + idx * 1.1;
+          ctx.strokeStyle = 'rgba(226, 232, 240, 0.85)';
+          ctx.lineWidth = detailed ? 2 : 1.2;
+          for (let b = 0; b < 2; b++) {
+            const a = bladeAng + b * Math.PI;
+            const bx = Math.cos(a) * guardR * 0.82;
+            const by = Math.sin(a) * guardR * 0.45;
+            ctx.beginPath();
+            ctx.moveTo(hub.x - bx, hub.y - by);
+            ctx.lineTo(hub.x + bx, hub.y + by);
+            ctx.stroke();
+          }
+
+          // Hub LED
+          ctx.fillStyle = rc.sx > 0 ? '#22d3ee' : '#f43f5e';
+          ctx.beginPath();
+          ctx.arc(hub.x, hub.y, detailed ? 3.8 : 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Sausage Belly Pod (CG-neutral payload under fuselage)
+        if (state.attachedPayload || (detailed && state.payloadG > 0)) {
+          const podTop = p(0, 0, -bodyHgt * 0.7 + pidBounce);
+          const podR = (detailed ? 9.5 : 2.6) * podTop.scale;
+          ctx.fillStyle = state.podColor || '#f43f5e';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = detailed ? 1.8 : 1;
+          ctx.beginPath();
+          ctx.ellipse(podTop.x, podTop.y + podR * 0.25, podR * 1.15, podR * 0.62, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          if (detailed) {
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 11px ui-monospace, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(`${state.payloadG}g POD`, podTop.x, podTop.y + podR * 0.35);
+          }
+        }
+
+        // Top Bun (Capsule Fuselage)
+        const nose = p(bodyLen * 0.52, 0, pidBounce);
+        const tail = p(-bodyLen * 0.52, 0, pidBounce);
+        const mid = p(0, 0, pidBounce);
+        const capH = bodyHgt * 1.35 * mid.scale;
+        ctx.strokeStyle = '#496fbe';
+        ctx.lineCap = 'round';
+        ctx.lineWidth = capH * 1.85;
+        ctx.beginPath();
+        ctx.moveTo(tail.x, tail.y);
+        ctx.lineTo(nose.x, nose.y);
+        ctx.stroke();
+
+        // Highlight strip ("Top Bun" shell)
+        const topShift = p(0, 0, bodyHgt * 0.55 + pidBounce);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = capH * 0.65;
+        ctx.beginPath();
+        ctx.moveTo(tail.x, tail.y + (topShift.y - mid.y));
+        ctx.lineTo(nose.x, nose.y + (topShift.y - mid.y));
+        ctx.stroke();
+
+        // Camera dome at nose
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = detailed ? 2 : 1;
+        ctx.beginPath();
+        ctx.arc(nose.x, nose.y, detailed ? 7.5 : 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // M10 GNSS mast + dual LTE diversity antennas
+        const mastBase = p(-bodyLen * 0.3, 0, bodyHgt * 0.9 + pidBounce);
+        const mastTop = p(-bodyLen * 0.3, 0, bodyHgt * 2.5 + pidBounce);
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = detailed ? 2.4 : 1.1;
+        ctx.beginPath();
+        ctx.moveTo(mastBase.x, mastBase.y);
+        ctx.lineTo(mastTop.x, mastTop.y);
+        ctx.stroke();
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.arc(mastTop.x, mastTop.y, detailed ? 4.5 : 1.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (detailed) {
+          // Draw CAD callout labels in inspector mode
+          const callouts = [
+            { pt: p(0, 0, bodyHgt * 1.45), txt: '6S1P 4500 mAh Li-Ion (430 g / 97.2 Wh)', dx: 0, dy: -56, color: '#9be870' },
+            { pt: p(-bodyLen * 0.3, 0, bodyHgt * 2.6), txt: 'M10 GNSS + Dual LTE Diversity', dx: -115, dy: -28, color: '#7dd3fc' },
+            { pt: p(bodyLen * 0.55, 0, 0), txt: 'MIPI CSI + Ön ToF Sensörü', dx: 115, dy: -10, color: '#22d3ee' },
+            { pt: p(0, 0, -bodyHgt * 1.55), txt: 'Sausage Belly Pod (CG-Nötr Mandal) + Downward ToF', dx: 0, dy: 58, color: '#fda4af' },
+            { pt: p(-bodyLen * 0.12, -bodyWid * 0.7, 0), txt: 'İzole 5.2V/5A UBEC + 2000µF Low-ESR', dx: -135, dy: 30, color: '#fcd34d' }
+          ];
+          callouts.forEach((c) => {
+            const tx = c.pt.x + c.dx;
+            const ty = c.pt.y + c.dy;
+            ctx.strokeStyle = c.color;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(c.pt.x, c.pt.y);
+            ctx.lineTo(tx, ty);
+            ctx.stroke();
+            ctx.fillStyle = 'rgba(8, 16, 28, 0.88)';
+            const tw = ctx.measureText(c.txt).width + 14;
+            ctx.fillRect(tx - tw / 2, ty - 11, tw, 20);
+            ctx.strokeRect(tx - tw / 2, ty - 11, tw, 20);
+            ctx.fillStyle = c.color;
+            ctx.font = 'bold 11px ui-monospace, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(c.txt, tx, ty + 3);
+          });
+        }
+      }
+
+      function renderField(w, h) {
+        const scaleBase = Math.min(w, h) / 205;
+        ctx.clearRect(0, 0, w, h);
+
+        // Background gradient
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#071224');
+        grad.addColorStop(1, '#050b15');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Grid
+        ctx.strokeStyle = 'rgba(53, 80, 124, 0.35)';
+        ctx.lineWidth = 1;
+        for (let g = -60; g <= 60; g += 15) {
+          const a = project3D(g, -60, 0, w, h, scaleBase);
+          const b = project3D(g, 60, 0, w, h, scaleBase);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          const c = project3D(-60, g, 0, w, h, scaleBase);
+          const d = project3D(60, g, 0, w, h, scaleBase);
+          ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+        }
+
+        // GSM Dead Zone (turns green when relayActive)
+        const dz = project3D(WORLD.deadZone.x, WORLD.deadZone.y, 0, w, h, scaleBase);
+        const dzR = WORLD.deadZone.r * dz.scale;
+        ctx.fillStyle = state.relayActive ? 'rgba(94, 193, 50, 0.14)' : 'rgba(244, 63, 94, 0.12)';
+        ctx.strokeStyle = state.relayActive ? 'rgba(94, 193, 50, 0.65)' : 'rgba(244, 63, 94, 0.65)';
+        ctx.setLineDash([6, 5]);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(dz.x, dz.y, dzR, dzR * 0.56, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = state.relayActive ? '#9be870' : '#fda4af';
+        ctx.font = 'bold 11px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(state.relayActive ? 'RELAY COVERAGE OK' : 'GSM DEAD ZONE', dz.x, dz.y - dzR * 0.35);
+
+        // LTE Tower
+        const twBase = project3D(WORLD.tower.x, WORLD.tower.y, 0, w, h, scaleBase);
+        const twTop = project3D(WORLD.tower.x, WORLD.tower.y, 24, w, h, scaleBase);
+        ctx.strokeStyle = '#60a5fa';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(twBase.x, twBase.y); ctx.lineTo(twTop.x, twTop.y); ctx.stroke();
+        ctx.fillStyle = gsmForcedOut ? '#f43f5e' : '#38bdf8';
+        ctx.beginPath(); ctx.arc(twTop.x, twTop.y, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#93c5fd';
+        ctx.font = '11px ui-monospace, monospace';
+        ctx.fillText('4G/LTE BAZ', twTop.x, twTop.y - 9);
+
+        // Signal arc to drone
+        const drP = project3D(state.pos.x, state.pos.y, state.pos.z, w, h, scaleBase);
+        ctx.strokeStyle = (state.abrLevel === 3) ? 'rgba(244,63,94,0.55)' : 'rgba(34,211,238,0.42)';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(twTop.x, twTop.y); ctx.lineTo(drP.x, drP.y); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Named field nodes
+        const nodes = [
+          { ...WORLD.base, col: '#5ec132' },
+          { ...WORLD.operatorA, col: '#60a5fa' },
+          { ...WORLD.teamB, col: '#38bdf8' },
+          { ...WORLD.medical, col: '#f43f5e' },
+          { ...WORLD.relay, col: '#f59e0b' }
+        ];
+        nodes.forEach((n) => {
+          const pt = project3D(n.x, n.y, 0, w, h, scaleBase);
+          ctx.fillStyle = n.col;
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, 5.2, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = 'bold 11px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(n.label, pt.x, pt.y + 16);
+        });
+
+        // Dropped pods
+        state.droppedPods.forEach((pod) => {
+          const pp = project3D(pod.x, pod.y, 0, w, h, scaleBase);
+          ctx.fillStyle = pod.color;
+          ctx.beginPath(); ctx.arc(pp.x, pp.y, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+          if (pod.isRelay) {
+            ctx.strokeStyle = 'rgba(94,193,50,0.8)';
+            const pulse = ((performance.now() * 0.04) % 18) + 8;
+            ctx.beginPath(); ctx.ellipse(pp.x, pp.y, pulse, pulse * 0.56, 0, 0, Math.PI * 2); ctx.stroke();
+          }
+        });
+
+        // Thermal hits (recon)
+        state.detectedTargets.forEach((t) => {
+          const tp = project3D(t.x, t.y, 0, w, h, scaleBase);
+          ctx.strokeStyle = '#22d3ee';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(tp.x - 8, tp.y - 8, 16, 16);
+          ctx.fillStyle = '#67e8f9';
+          ctx.font = '11px ui-monospace, monospace';
+          ctx.fillText(t.label, tp.x, tp.y - 12);
+        });
+
+        // Flight trail
+        if (state.trail.length > 1) {
+          ctx.strokeStyle = state.activeMissionId ? MISSIONS[state.activeMissionId].color : '#5ec132';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          state.trail.forEach((pt, i) => {
+            const sp = project3D(pt.x, pt.y, pt.z, w, h, scaleBase);
+            if (i === 0) ctx.moveTo(sp.x, sp.y); else ctx.lineTo(sp.x, sp.y);
+          });
+          ctx.stroke();
+        }
+
+        // Ground shadow + ToF LiDAR cone
+        const shadow = project3D(state.pos.x, state.pos.y, 0, w, h, scaleBase);
+        if (state.pos.z > 0.2) {
+          ctx.fillStyle = 'rgba(0,0,0,0.45)';
+          ctx.beginPath(); ctx.ellipse(shadow.x, shadow.y, 9, 5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = state.pos.z <= 2.2 ? 'rgba(94, 193, 50, 0.28)' : 'rgba(34, 211, 238, 0.14)';
+          ctx.beginPath();
+          ctx.moveTo(drP.x, drP.y);
+          ctx.lineTo(shadow.x - 14, shadow.y);
+          ctx.lineTo(shadow.x + 14, shadow.y);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Falling pod
+        if (state.dropAnim) {
+          const fp = project3D(state.dropAnim.x, state.dropAnim.y, state.dropAnim.z, w, h, scaleBase);
+          ctx.fillStyle = state.dropAnim.color;
+          ctx.beginPath(); ctx.arc(fp.x, fp.y, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
+        }
+
+        // Hotdog 3D Drone
+        drawCapsuleDrone3D(state.pos.x, state.pos.y, state.pos.z, 1.0, w, h, scaleBase, false);
+      }
+
+      function renderCad(w, h) {
+        const scaleBase = Math.min(w, h) / 215;
+        ctx.clearRect(0, 0, w, h);
+        const bg = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
+        bg.addColorStop(0, '#142744');
+        bg.addColorStop(1, '#060d18');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // CAD turntable ring
+        const ctr = project3D(0, 0, -14, w, h, scaleBase);
+        ctx.strokeStyle = 'rgba(73,111,190,0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(ctr.x, ctr.y, 38 * ctr.scale, 22 * ctr.scale, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // CG vertical axis
+        const cgTop = project3D(0, 0, 22, w, h, scaleBase);
+        const cgBot = project3D(0, 0, -18, w, h, scaleBase);
+        ctx.strokeStyle = 'rgba(245,158,11,0.5)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(cgTop.x, cgTop.y); ctx.lineTo(cgBot.x, cgBot.y); ctx.stroke();
+        ctx.setLineDash([]);
+
+        drawCapsuleDrone3D(0, 0, 0, 1.25, w, h, scaleBase, true);
+      }
+
+      function renderFpv(w, h) {
+        ctx.clearRect(0, 0, w, h);
+        // Synthetic camera background degrades gently with ABR level
+        const bg = ctx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, state.abrLevel === 3 ? '#1e1018' : '#0b1e33');
+        bg.addColorStop(0.55, '#11293d');
+        bg.addColorStop(1, '#0d1a26');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Artificial horizon
+        const cx = w * 0.5, cy = h * 0.52 + state.pitchDeg * 2.5;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((state.rollDeg * Math.PI) / 180);
+        ctx.strokeStyle = 'rgba(94, 193, 50, 0.78)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-140, 0); ctx.lineTo(-42, 0);
+        ctx.moveTo(42, 0); ctx.lineTo(140, 0);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1;
+        [-40, 40].forEach((dy) => {
+          ctx.beginPath(); ctx.moveTo(-55, dy); ctx.lineTo(55, dy); ctx.stroke();
+        });
+        ctx.restore();
+
+        // Crosshair
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.52, 16, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Simulated target detection box
+        if (state.activeMissionId) {
+          const bw = 110, bh = 74;
+          const bx = w * 0.5 - bw / 2 + Math.sin(performance.now() * 0.0014) * 32;
+          const by = h * 0.52 - bh / 2 + 18;
+          ctx.strokeStyle = state.fsm === 'HOVER_DROP_CONFIRM' ? '#f59e0b' : '#5ec132';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(bx, by, bw, bh);
+          ctx.fillStyle = state.fsm === 'HOVER_DROP_CONFIRM' ? '#fcd34d' : '#9be870';
+          ctx.font = 'bold 12px ui-monospace, monospace';
+          ctx.textAlign = 'left';
+          const lbl = state.fsm === 'HOVER_DROP_CONFIRM' ? 'DROP ZONE CLEAR (97%)' : 'AI LOCK · TRACKING';
+          ctx.fillText(lbl, bx, by - 6);
+        }
+
+        // ToF alt ladder on right
+        const ladderX = w - 82;
+        ctx.fillStyle = 'rgba(8,16,28,0.7)';
+        ctx.fillRect(ladderX, h * 0.2, 68, h * 0.6);
+        ctx.strokeStyle = '#35507c';
+        ctx.strokeRect(ladderX, h * 0.2, 68, h * 0.6);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 12px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`ToF`, ladderX + 34, h * 0.2 + 18);
+        ctx.fillStyle = state.pos.z <= 2.2 ? '#9be870' : '#22d3ee';
+        ctx.fillText(`${state.pos.z.toFixed(1)} m`, ladderX + 34, h * 0.52);
+
+        if (state.abrLevel === 3) {
+          ctx.fillStyle = 'rgba(190,18,60,0.85)';
+          ctx.fillRect(w * 0.5 - 150, h * 0.22, 300, 34);
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 12px ui-monospace, monospace';
+          ctx.fillText(`GSM OFFLINE · SD BUFFER: ${state.sdBuffered} FRAMES`, w * 0.5, h * 0.22 + 22);
+        }
+      }
+
+      // =====================================================================
+      // 7. TELEMETRY DOM UPDATE
+      // =====================================================================
+      function updateTelemetry() {
+        const tow = currentTowG();
+        const twr = calcTwr(tow);
+        const battPct = (state.batteryWh / SPEC.usableEnergyWh) * 100;
+        const speedXY = Math.hypot(state.vel.x, state.vel.y);
+        const hoverPct = state.pos.z > 0.1 || state.route.length > 0 ? Math.min(92, Math.round((tow / SPEC.maxThrustG) * 100 * 1.15)) : 0;
+
+        document.getElementById('tel-tow').textContent = `${tow} g`;
+        document.getElementById('tel-twr').textContent = `TWR ${twr.toFixed(2)} · 4000 g max`;
+        document.getElementById('tel-batt').textContent = `${battPct.toFixed(1)}%`;
+        document.getElementById('tel-wh').textContent = `${state.batteryWh.toFixed(1)} / ${SPEC.usableEnergyWh} Wh`;
+        document.getElementById('tel-power').textContent = `${state.powerW.toFixed(1)} W`;
+        document.getElementById('tel-hover').textContent = hoverPct ? `THR: ${hoverPct}%` : 'THR: 0% (Disarm)';
+        document.getElementById('tel-alt').textContent = `${state.pos.z.toFixed(1)} m`;
+        document.getElementById('tel-spd').textContent = `SPD: ${speedXY.toFixed(1)} m/s · ToF ${Math.max(0.05, state.pos.z).toFixed(2)}m`;
+        document.getElementById('tel-rsrp').textContent = state.abrLevel === 3 ? 'NO GSM' : `${state.rsrp} dBm`;
+        document.getElementById('tel-elrs').textContent = state.abrLevel === 3 ? 'ELRS 868: ACTIVE' : `ELRS 868: OK · ${state.rttMs}ms`;
+
+        const linkPill = document.getElementById('link-pill');
+        document.getElementById('link-pill-text').textContent = state.abrLevel === 3 ? 'GSM OFFLINE · ELRS OK' : `GSM 4G · ${state.rsrp} dBm`;
+        linkPill.className = 'pill ' + (state.abrLevel === 3 ? 'warn' : 'ok');
+
+        const activeName = state.activeMissionId ? MISSIONS[state.activeMissionId].code : 'STANDBY';
+        document.getElementById('hud-mission').innerHTML = `MODE: <strong>${activeName}</strong> · TOW: ${tow} g`;
+        document.getElementById('hud-abr').innerHTML = `ABR: <strong>${state.abrLabel}</strong> · SD: ${state.sdBuffered}`;
+        document.getElementById('hud-coords').textContent = `AGL: ${state.pos.z.toFixed(1)} m · ToF: ${Math.max(0.05, state.pos.z).toFixed(2)} m · RÜZGAR: ${windMps.toFixed(1)} m/s`;
+
+        const pctShgm = Math.min(100, (tow / SPEC.mtowLimitG) * 100);
+        document.getElementById('shgm-bar-txt').textContent = `${tow} / 4000 g (${pctShgm.toFixed(0)}%)`;
+        const shgmFill = document.getElementById('shgm-bar-fill');
+        shgmFill.style.width = `${pctShgm}%`;
+        shgmFill.style.background = tow > 3600 ? '#f59e0b' : '#5ec132';
+
+        document.getElementById('mission-bar-txt').textContent = `${state.missionProgress}%`;
+        document.getElementById('mission-bar-fill').style.width = `${state.missionProgress}%`;
+      }
+
+      function updateFoldBtn() {
+        const b = document.getElementById('btn-fold');
+        const unfolded = state.armFold > 0.5;
+        b.setAttribute('aria-pressed', String(unfolded));
+        b.textContent = unfolded ? I18N[lang].btnFoldOpen : I18N[lang].btnFold;
+      }
+
+      // =====================================================================
+      // 8. INTERACTION & EVENT WIRING
+      // =====================================================================
+      // Orbit drag & click-to-move Operator A / target
+      canvas.addEventListener('pointerdown', (e) => {
+        isDragging = true; dragMoved = false;
+        lastPtr = { x: e.clientX, y: e.clientY };
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastPtr.x;
+        const dy = e.clientY - lastPtr.y;
+        if (Math.hypot(dx, dy) > 3) dragMoved = true;
+        cam.targetYaw += dx * 0.008;
+        cam.targetPitch = Math.max(0.18, Math.min(1.38, cam.targetPitch + dy * 0.006));
+        lastPtr = { x: e.clientX, y: e.clientY };
+      });
+      canvas.addEventListener('pointerup', (e) => {
+        isDragging = false;
+        if (!dragMoved && viewMode === 'field') {
+          const rect = canvas.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 90;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 70;
+          WORLD.operatorA.x = Math.max(-48, Math.min(48, nx));
+          WORLD.operatorA.y = Math.max(-48, Math.min(48, ny));
+          logEvent(`Operatör A konumu güncellendi: (${WORLD.operatorA.x.toFixed(0)}, ${WORLD.operatorA.y.toFixed(0)})`);
+        }
+      });
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        cam.zoom = Math.max(0.65, Math.min(2.1, cam.zoom - e.deltaY * 0.0008));
+      }, { passive: false });
+
+      // View switcher
+      document.querySelectorAll('.view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          viewMode = btn.dataset.view;
+          document.querySelectorAll('.view-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          if (viewMode === 'cad') { cam.zoom = 1.25; cam.targetPitch = 0.42; }
+          if (viewMode === 'field') { cam.zoom = 1.0; cam.targetYaw = -0.68; cam.targetPitch = 0.56; }
+        });
+      });
+
+      // Mini stage tools
+      document.getElementById('btn-fold').addEventListener('click', () => {
+        state.armFold = state.armFold > 0.5 ? 0 : 1;
+        updateFoldBtn();
+        logEvent(state.armFold > 0.5 ? 'Katlanır 4 rotorlu kollar açıldı.' : 'Kollar taşıma modunda katlandı.');
+      });
+      document.getElementById('btn-latch').addEventListener('click', () => {
+        state.latchPulse = 1.0;
+        if (state.attachedPayload) {
+          releasePayloadNow();
+        } else {
+          logEvent('Mandal testi OK — alt yuva boş (CG-nötr sensör açık).');
+        }
+      });
+      document.getElementById('btn-reset-cam').addEventListener('click', () => {
+        cam.targetYaw = -0.68; cam.targetPitch = 0.56; cam.zoom = 1.0;
+      });
+      document.getElementById('btn-reset-sim').addEventListener('click', resetSim);
+      document.getElementById('btn-abort').addEventListener('click', () => triggerFailsafe('Operatör Kırmızı Düğme'));
+
+      // Mission cards
+      document.querySelectorAll('[data-run-mission]').forEach((btn) => {
+        btn.addEventListener('click', () => validateAndRunMission(btn.dataset.runMission));
+      });
+      document.querySelectorAll('[data-preview-pod]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mass = Number(btn.dataset.previewPod);
+          state.payloadG = mass;
+          state.attachedPayload = mass > 0;
+          state.armFold = 1;
+          state.podColor = mass === 1500 ? '#f59e0b' : mass === 800 ? '#f43f5e' : '#38bdf8';
+          viewMode = 'cad';
+          document.querySelectorAll('.view-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === 'cad')));
+          cam.zoom = 1.25; cam.targetPitch = 0.4;
+          updateFoldBtn();
+          logEvent(`CAD Pod önizleme: ${mass} g → TOW ${currentTowG()} g`);
+        });
+      });
+
+      // Command form + quick chips + PTT Web Speech API
+      document.getElementById('cmd-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('cmd-input');
+        parseVoiceOrTextCommand(inp.value);
+        inp.value = '';
+      });
+      document.querySelectorAll('.chip').forEach((ch) => {
+        ch.addEventListener('click', () => parseVoiceOrTextCommand(ch.dataset.cmd));
+      });
+      document.getElementById('btn-ptt').addEventListener('click', () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const btn = document.getElementById('btn-ptt');
+        if (!SR) {
+          setValidatorBanner('Tarayıcı ses tanıma desteklemiyor — örnek komut çiplerini veya metin girişini kullanın.', 'warn');
+          logEvent('Web Speech API kullanılamıyor; metin geri dönüşü aktif.', 'warn');
+          return;
+        }
+        if (listening && recognition) {
+          recognition.stop();
+          return;
+        }
+        recognition = new SR();
+        recognition.lang = lang === 'tr' ? 'tr-TR' : 'en-US';
+        recognition.interimResults = false;
+        recognition.onstart = () => {
+          listening = true;
+          btn.setAttribute('aria-pressed', 'true');
+          btn.textContent = I18N[lang].btnPttListening;
+        };
+        recognition.onresult = (ev) => {
+          const transcript = ev.results[0][0].transcript;
+          document.getElementById('cmd-input').value = transcript;
+          parseVoiceOrTextCommand(transcript);
+        };
+        recognition.onerror = () => {
+          setValidatorBanner('Mikrofon izni verilmedi veya ses alınamadı; metin komutunu kullanabilirsiniz.', 'warn');
+        };
+        recognition.onend = () => {
+          listening = false;
+          btn.setAttribute('aria-pressed', 'false');
+          btn.textContent = I18N[lang].btnPtt;
+        };
+        recognition.start();
+      });
+
+      // Fault injection & sliders
+      document.getElementById('chk-gsm-out').addEventListener('change', (e) => {
+        gsmForcedOut = e.target.checked;
+        logEvent(gsmForcedOut ? 'Yapay GSM kesintisi ENJEKTE edildi! ELRS 868 MHz + Store-and-Forward aktif.' : 'Yapay GSM kesintisi kaldırıldı.', gsmForcedOut ? 'warn' : 'ok');
+      });
+      document.getElementById('chk-preauth').addEventListener('change', (e) => {
+        preauthEnvelope = e.target.checked;
+        logEvent(preauthEnvelope ? 'Ön-imzalı acil görev zarfı AÇIK (otomatik Hover-Drop).' : 'Ön-imzalı zarf KAPALI (canlı OPERATOR_CONFIRM zorunlu).');
+      });
+      document.getElementById('rng-wind').addEventListener('input', (e) => {
+        windMps = Number(e.target.value);
+        document.getElementById('val-wind').textContent = `${windMps.toFixed(1)} m/s`;
+      });
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          simSpeed = Number(btn.dataset.speed);
+          document.querySelectorAll('.speed-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        });
+      });
+
+      // Native modal dialog close listener (reads and resets returnValue per Modern Web Guidance)
+      const dropDialog = document.getElementById('drop-confirm-dialog');
+      dropDialog.addEventListener('close', () => {
+        const choice = dropDialog.returnValue;
+        dropDialog.returnValue = '';
+        if (choice === 'release') {
+          releasePayloadNow();
+        } else if (choice === 'abort') {
+          triggerFailsafe('OPERATOR_CONFIRM sırasında iptal edildi');
+        } else {
+          // Hold / dismissed without choosing: remain safely hovering with confirm retry timer
+          state.pendingConfirm = true;
+          logEvent('OPERATOR_CONFIRM ertelendi — araç 1.5 m askıda bekliyor (tekrar onay bekleniyor).', 'warn');
+          setTimeout(() => {
+            if (state.pendingConfirm && !dropDialog.open && state.fsm === 'HOVER_DROP_CONFIRM') {
+              openDropConfirmModal();
+            }
+          }, 4000);
+        }
+      });
+
+      // Accessible Tabs + beforematch + keyboard arrow navigation
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+      function selectTab(targetTab, moveFocus = false) {
+        tabs.forEach((t, i) => {
+          const sel = t === targetTab;
+          t.setAttribute('aria-selected', String(sel));
+          t.tabIndex = sel ? 0 : -1;
+          const p = panels[i];
+          if (sel) {
+            p.removeAttribute('hidden');
+            p.tabIndex = 0;
+          } else {
+            p.setAttribute('hidden', 'until-found');
+            p.removeAttribute('tabindex');
+          }
+        });
+        targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+        if (moveFocus) targetTab.focus();
+      }
+      tabs.forEach((t, idx) => {
+        t.tabIndex = idx === 0 ? 0 : -1;
+        t.addEventListener('click', () => selectTab(t));
+        t.addEventListener('keydown', (e) => {
+          let nextIdx = -1;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          if (e.key === 'Home') nextIdx = 0;
+          if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx >= 0) {
+            e.preventDefault();
+            selectTab(tabs[nextIdx], true);
+          }
+        });
+      });
+      panels.forEach((p, idx) => {
+        p.addEventListener('beforematch', () => selectTab(tabs[idx]));
+      });
+
+      // Language switch (TR default | EN)
+      function applyLang() {
+        document.documentElement.lang = lang;
+        const dict = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.dataset.i18n;
+          if (dict[k]) el.textContent = dict[k];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const k = el.dataset.i18nPlaceholder;
+          if (dict[k]) el.placeholder = dict[k];
+        });
+        updateFoldBtn();
+        updateRelayText();
+      }
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        lang = lang === 'tr' ? 'en' : 'tr';
+        applyLang();
+      });
+
+      // =====================================================================
+      // 9. BOOT & MAIN LOOP
+      // =====================================================================
+      logEvent('BOOT_CHECK OK: STM32H7, M10 GNSS, Optical Flow, ToF LiDAR hazır.', 'ok');
+      logEvent('UBEC doğrulandı: 5.2V / 5.0A izole + 2000 µF (pik marj %42.9).', 'ok');
+      logEvent('4 tanımlı görev yüklendi. Komut bekleniyor (IDLE_DISARMED).');
+      applyLang();
+
+      let lastTime = performance.now();
+      function frame(now) {
+        const dt = (now - lastTime) / 1000;
+        lastTime = now;
+        stepSim(dt);
+        const w = canvas.clientWidth || 640;
+        const h = canvas.clientHeight || 420;
+        if (viewMode === 'field') renderField(w, h);
+        else if (viewMode === 'cad') renderCad(w, h);
+        else renderFpv(w, h);
+        updateTelemetry();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
