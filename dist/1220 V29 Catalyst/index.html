@@ -1534,8 +1534,9 @@
               </svg>
             </div>
 
-            <div class="track-visual" style="background: radial-gradient(circle at 86% 14%, #1A2740 0%, #080F1E 54%, #040710 100%);" aria-label="Orbital Maintenance, Avionics and Nanites Unified Edge Simulation">
-              <svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unified edge automation scene from Earth horizon through avionics and nanite clusters to orbital satellite maintenance">
+            <div class="track-visual" style="position: relative; overflow: hidden; background: radial-gradient(circle at 86% 14%, #1A2740 0%, #080F1E 54%, #040710 100%);" aria-label="Orbital Maintenance, Avionics and Autonomous Systems Fluid-Physics Simulation">
+              <canvas id="edge-cfd-canvas" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;"></canvas>
+              <svg viewBox="0 0 340 290" style="position:relative;z-index:2;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unified edge engineering scene from Earth horizon through avionics airfoil and autonomous B-2 flying wing to orbital satellite maintenance">
                 <defs>
                   <linearGradient id="hexGold" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#F0DFB3"/>
@@ -1738,77 +1739,73 @@
                   </g>
 
                   <!-- ====================================================
-                       MID-RIGHT: SUBSONIC B-2 SPIRIT FLYING WING (THERMAL HOVER)
-                       Wide high-aspect wing · Emergency medical / recon · Hot-air chamber
+                       MID-RIGHT: AUTONOMOUS B-2 FLYING WING (3/4 AERODYNAMIC CAD)
+                       Realistic banking attitude · Elevons · Thermal plenum · Vector arrows
                        ==================================================== -->
                   <g class="anim-aero">
-                    <!-- Subtle High-Altitude Subsonic Glide Vector -->
-                    <path d="M 182 178 Q 250 162 332 168" fill="none" stroke="rgba(122,167,255,0.22)" stroke-width="0.8" stroke-dasharray="3 5" class="anim-flow-b"/>
+                    <!-- Aerodynamic Reference Chord / Angle-of-Attack (AoA) Line -->
+                    <line x1="186" y1="196" x2="324" y2="164" stroke="rgba(125,211,252,0.22)" stroke-width="0.7" stroke-dasharray="3 4"/>
 
-                    <!-- Downward Warm-Air Buoyancy / Thermal Hover Cushion Beneath Wing -->
-                    <g>
-                      <polygon points="236,198 282,198 294,228 224,228" fill="url(#thermalLiftGrad)" opacity="0.55"/>
-                      <ellipse cx="259" cy="208" rx="26" ry="5.5" fill="none" stroke="#FB923C" stroke-width="1.2" class="anim-thermal-lift"/>
-                      <ellipse cx="259" cy="208" rx="22" ry="4.5" fill="none" stroke="#FDE68A" stroke-width="1" class="anim-thermal-lift d2"/>
+                    <!-- Subtle Lift & Thermal Buoyancy Vector Arrows -->
+                    <g fill="none" stroke-linecap="round">
+                      <!-- Lift Vector (L) perpendicular to chord -->
+                      <line x1="252" y1="176" x2="246" y2="148" stroke="#7DD3FC" stroke-width="0.95" opacity="0.75"/>
+                      <polyline points="243.5,152 246,148 249.5,151" stroke="#7DD3FC" stroke-width="0.95" opacity="0.75"/>
+                      <!-- Thermal Buoyancy Vector (Fb) -->
+                      <line x1="259" y1="182" x2="259" y2="158" stroke="#FB923C" stroke-width="0.95" stroke-dasharray="2 2" opacity="0.78"/>
                     </g>
 
-                    <!-- Forward Reconnaissance / Medical Drop Optical Cone -->
-                    <polygon points="259,192 238,224 272,226" fill="rgba(94,193,50,0.08)" stroke="rgba(94,193,50,0.28)" stroke-width="0.6" stroke-dasharray="2 3" class="anim-beam"/>
+                    <!-- 3/4 Swept Banking Flying Wing (Realistic Aerodynamic Foreshortening) -->
+                    <g transform="translate(256, 182) rotate(-9)">
+                      <!-- Far (Port) Swept Wing — foreshortened in 3/4 perspective -->
+                      <path d="M -12,-7 L -56,-22 L -46,-11 L -34,-12 L -20,-4 L -10,-6 Z"
+                            fill="rgba(14,24,44,0.92)" stroke="#7AA7FF" stroke-width="1.05" stroke-linejoin="round"/>
+                      <line x1="-12" y1="-7" x2="-56" y2="-22" stroke="url(#hexGold)" stroke-width="0.85" opacity="0.75"/>
 
-                    <!-- Wide-Span Subsonic B-2 Spirit Style Flying Wing (3/4 View) -->
-                    <g transform="translate(259, 184)">
-                      <!-- Outer silhouette: Wide high-aspect-ratio flying wing + W-sawtooth trailing edge -->
-                      <path d="M -72,4
-                               L -18,-13
-                               C -6,-17 6,-17 18,-13
-                               L 72,4
-                               L 62,10
-                               L 44,4
-                               L 28,12
-                               L 12,6
-                               L 0,14
-                               L -12,6
-                               L -28,12
-                               L -44,4
-                               L -62,10 Z"
-                            fill="url(#b2BodyGrad)" stroke="#7AA7FF" stroke-width="1.25" stroke-linejoin="round"/>
+                      <!-- Central Fuselage & Near (Starboard) High-Aspect Wing + W-Sawtooth Trailing Edge -->
+                      <path d="M -22,-3
+                               C -10,-9 4,-11 18,-6
+                               L 68,14
+                               L 56,19
+                               L 40,12
+                               L 26,18
+                               L 11,10
+                               L -2,16
+                               L -14,9
+                               L -26,12
+                               L -32,6 Z"
+                            fill="url(#b2BodyGrad)" stroke="#7AA7FF" stroke-width="1.2" stroke-linejoin="round"/>
 
-                      <!-- Subtle Upper Gold Leading-Edge Chine Highlight -->
-                      <path d="M -70,3.5 L -18,-12 C -6,-16 6,-16 18,-12 L 70,3.5"
-                            fill="none" stroke="url(#hexGold)" stroke-width="1" opacity="0.82"/>
+                      <!-- Crisp Gold Leading-Edge Chines -->
+                      <path d="M -22,-3 C -10,-9 4,-11 18,-6 L 67,13.6"
+                            fill="none" stroke="url(#hexGold)" stroke-width="0.95" opacity="0.85"/>
 
-                      <!-- Wing-root Structural Seam Lines -->
-                      <line x1="-18" y1="-11" x2="-28" y2="11" stroke="rgba(122,167,255,0.26)" stroke-width="0.7"/>
-                      <line x1="18" y1="-11" x2="28" y2="11" stroke="rgba(122,167,255,0.26)" stroke-width="0.7"/>
+                      <!-- Elevon & Control-Surface Hinge Lines -->
+                      <line x1="22" y1="7" x2="54" y2="17" stroke="rgba(125,211,252,0.34)" stroke-width="0.65"/>
+                      <line x1="-10" y1="5" x2="11" y2="10" stroke="rgba(125,211,252,0.34)" stroke-width="0.65"/>
 
-                      <!-- Flush Dorsal Recessed Subsonic Air Intakes (Left & Right) -->
-                      <path d="M -26,-2 L -14,-5 L -12,-1 L -22,1 Z" fill="#040812" stroke="rgba(200,170,110,0.68)" stroke-width="0.8"/>
-                      <path d="M 26,-2 L 14,-5 L 12,-1 L 22,1 Z" fill="#040812" stroke="rgba(200,170,110,0.68)" stroke-width="0.8"/>
+                      <!-- Recessed Dorsal Boundary-Layer Air Intakes -->
+                      <path d="M -11,-4.5 L -2,-6.5 L 1,-3 L -8,-1.5 Z" fill="#040812" stroke="rgba(200,170,110,0.65)" stroke-width="0.75"/>
+                      <path d="M 10,-2 L 20,1 L 17,4.5 L 8,1.5 Z" fill="#040812" stroke="rgba(200,170,110,0.65)" stroke-width="0.75"/>
 
-                      <!-- Stealth Cockpit / Autonomous Sensor Windshield Windows -->
-                      <path d="M -11,-8 L -2,-11 L 2,-11 L 11,-8 L 6,-5 L -6,-5 Z"
-                            fill="rgba(56,189,248,0.26)" stroke="#7DD3FC" stroke-width="0.8"/>
+                      <!-- Flush Sensor / Avionics Nose Probe & Windshield -->
+                      <line x1="-22" y1="-3" x2="-31" y2="-4.5" stroke="#93C5FD" stroke-width="0.9" stroke-linecap="round"/>
+                      <path d="M -14,-5.5 L -4,-8 L 4,-7 L -2,-4 Z" fill="rgba(56,189,248,0.24)" stroke="#7DD3FC" stroke-width="0.75"/>
 
-                      <!-- Central Hot-Air Buoyancy Generation Chamber (Warm Amber Glow) -->
-                      <ellipse cx="0" cy="2" rx="14" ry="7.5" fill="url(#thermalChamber)" class="anim-pulse"/>
-                      <ellipse cx="0" cy="2" rx="8.5" ry="4" fill="rgba(11,17,32,0.55)" stroke="#FDBA74" stroke-width="0.85" stroke-dasharray="2 1.5"/>
+                      <!-- Internal Thermal Buoyancy Chamber CAD Cutaway (Subtle Amber Plenum) -->
+                      <ellipse cx="4" cy="3.5" rx="9.5" ry="4.2" fill="rgba(251,146,60,0.16)" stroke="#FB923C" stroke-width="0.8" stroke-dasharray="2 1.5"/>
+                      <ellipse cx="4" cy="3.5" rx="4.5" ry="2" fill="rgba(253,230,138,0.35)"/>
 
-                      <!-- Subtle Medical / Emergency Cargo Cross Beacon -->
-                      <g transform="translate(0, 2)">
-                        <rect x="-1.2" y="-3.2" width="2.4" height="6.4" rx="0.5" fill="#DCFCE7"/>
-                        <rect x="-3.2" y="-1.2" width="6.4" height="2.4" rx="0.5" fill="#DCFCE7"/>
-                      </g>
-
-                      <!-- Wingtip Subsonic Navigation Strobes -->
-                      <circle cx="-69" cy="4" r="1.5" fill="#5EC132" class="anim-pulse"/>
-                      <circle cx="69" cy="4" r="1.5" fill="#FB923C" class="anim-pulse"/>
+                      <!-- Wingtip Nav Beacons -->
+                      <circle cx="-55" cy="-21.5" r="1.3" fill="#5EC132" class="anim-pulse"/>
+                      <circle cx="67" cy="14" r="1.3" fill="#FB923C" class="anim-pulse"/>
                     </g>
                   </g>
 
                   <!-- Minimal Domain Labels (No Internal Details Exposed) -->
                   <text x="170" y="21" text-anchor="middle" fill="#F0DFB3" font-size="8.4" font-weight="700" letter-spacing="1.8">ORBITAL &middot; SATELLITE MAINTENANCE</text>
                   <text x="86" y="236" text-anchor="middle" fill="#93C5FD" font-size="8.2" font-weight="700" letter-spacing="1.6">AVIONICS</text>
-                  <text x="259" y="246" text-anchor="middle" fill="#FDBA74" font-size="6.8" font-weight="700" letter-spacing="0.9">SUBSONIC WING &middot; HOVER</text>
+                  <text x="258" y="246" text-anchor="middle" fill="#FDBA74" font-size="7.2" font-weight="700" letter-spacing="1.15">AUTONOMOUS SYSTEMS</text>
                 </g>
               </svg>
             </div>
@@ -1819,7 +1816,7 @@
                 <span class="track-kicker">Functional Reality &middot; Beyond Screen Visuals</span>
               </div>
               <h2>Harsh-Environment Modeling, Simulation &amp; Edge Systems</h2>
-              <p class="track-desc">Beyond screen-only visualizations &mdash; deterministic modeling and simulation for <strong>Orbital Maintenance, Avionics, and Subsonic Thermal-Hover Wing Systems</strong> (emergency medical transport &amp; recon).</p>
+              <p class="track-desc">Beyond screen-only visualizations &mdash; deterministic modeling and simulation for <strong>Orbital Maintenance, Avionics, and Autonomous Systems</strong> powered by coupled fluid-mechanics &amp; thermal physics.</p>
 
               <div class="nda-panel">
                 <div class="nda-head">
@@ -1965,6 +1962,145 @@
       }
       tick();
       setInterval(tick, 1000);
+    })();
+  </script>
+  <script>
+    // Coupled 2D Fluid Mechanics & Thermal Buoyancy Physics Engine (#track-edge)
+    (function () {
+      const canvas = document.getElementById('edge-cfd-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 340, H = 290;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+
+      // Potential-flow bodies: Avionics airfoil + Autonomous B-2 wing
+      const bodies = [
+        { x: 112, y: 182, r2: 460, gamma: 220 },  // Avionics airfoil
+        { x: 256, y: 182, r2: 680, gamma: 340 }   // Autonomous wing
+      ];
+
+      function velocityAt(px, py) {
+        let vx = 0.85;  // Freestream U_inf
+        let vy = -0.04;
+        for (let i = 0; i < bodies.length; i++) {
+          const b = bodies[i];
+          const dx = px - b.x;
+          const dy = (py - b.y) * 1.45; // elliptical aspect
+          const d2 = dx * dx + dy * dy + 140;
+          // Doublet deflection around lifting body
+          const fac = b.r2 / (d2 * d2) * 16;
+          vx += fac * (dy * dy - dx * dx) * 0.08;
+          vy += fac * (-2 * dx * dy) * 0.08;
+          // Bound vortex circulation (faster upper camber, downwash behind trailing edge)
+          const vfac = b.gamma / d2;
+          vx += -dy * vfac * 0.16;
+          vy += dx * vfac * 0.11;
+        }
+        return [vx, vy];
+      }
+
+      // Freestream aerodynamic fluid parcels
+      const flow = Array.from({ length: 68 }, (_, i) => ({
+        x: (i * 19) % W,
+        y: 132 + ((i * 29) % 102),
+        px: 0, py: 0
+      }));
+      flow.forEach(p => { p.px = p.x; p.py = p.y; });
+
+      // Thermal buoyancy parcels from autonomous wing's thermal plenum
+      const thermals = Array.from({ length: 24 }, (_, i) => ({
+        x: 246 + (Math.random() - 0.5) * 24,
+        y: 184 + (i % 12) * 3.5,
+        vx: (Math.random() - 0.5) * 0.18,
+        vy: 0.25 + Math.random() * 0.22,
+        life: Math.random()
+      }));
+
+      let active = true;
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          active = entries[0].isIntersecting;
+        }, { threshold: 0.05 });
+        io.observe(canvas);
+      }
+
+      function step(drawOnly) {
+        ctx.clearRect(0, 0, W, H);
+
+        // 1. Aerodynamic streamline parcels
+        for (let i = 0; i < flow.length; i++) {
+          const p = flow[i];
+          const [vx, vy] = velocityAt(p.x, p.y);
+          if (!drawOnly) {
+            p.px = p.x;
+            p.py = p.y;
+            p.x += vx;
+            p.y += vy;
+            if (p.x > W + 8 || p.y < 118 || p.y > 248) {
+              p.x = -6;
+              p.y = 136 + Math.random() * 94;
+              p.px = p.x;
+              p.py = p.y;
+            }
+          }
+          const spd = Math.hypot(vx, vy);
+          const hot = Math.min(1, Math.max(0, (spd - 0.85) * 2.1));
+          ctx.strokeStyle = hot > 0.35
+            ? `rgba(94, 193, 50, ${0.22 + hot * 0.38})`
+            : `rgba(122, 167, 255, ${0.18 + hot * 0.25})`;
+          ctx.lineWidth = 0.85 + hot * 0.45;
+          ctx.beginPath();
+          ctx.moveTo(p.px, p.py);
+          ctx.lineTo(p.x + vx * 5, p.y + vy * 5);
+          ctx.stroke();
+        }
+
+        // 2. Thermal buoyancy convection field beneath autonomous wing
+        for (let i = 0; i < thermals.length; i++) {
+          const t = thermals[i];
+          if (!drawOnly) {
+            // Downwash + upward thermal buoyancy curl at edges
+            const dx = t.x - 258;
+            t.vx += dx * 0.0008 + (Math.random() - 0.5) * 0.03;
+            t.vy += (t.life > 0.55 ? -0.018 : 0.008); // Buoyancy deceleration/recirculation
+            t.x += t.vx;
+            t.y += t.vy;
+            t.life += 0.011;
+            if (t.life >= 1 || t.y > 234 || t.y < 176) {
+              t.x = 250 + (Math.random() - 0.5) * 18;
+              t.y = 185 + Math.random() * 4;
+              t.vx = (Math.random() - 0.5) * 0.16;
+              t.vy = 0.24 + Math.random() * 0.2;
+              t.life = 0;
+            }
+          }
+          const alpha = Math.sin(t.life * Math.PI) * 0.55;
+          ctx.fillStyle = `rgba(251, 146, 60, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(t.x, t.y, 1.35, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if (reduced) {
+        for (let k = 0; k < 20; k++) step(false);
+        step(true);
+        return;
+      }
+
+      function loop() {
+        if (active) step(false);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
     })();
   </script>
 </body>
