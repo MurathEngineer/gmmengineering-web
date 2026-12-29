@@ -6,7 +6,7 @@
      a continuously synced local backup ready for instant offline fallback
    - Supports PURGE_AND_REFRESH for instant version-mismatch self-healing
    ========================================================================== */
-const CACHE_NAME = 'gmm-catalyst-v29-1229';
+const CACHE_NAME = 'gmm-catalyst-v29-1229b';
 const CORE_ASSETS = [
   '/',
   '/services/',
