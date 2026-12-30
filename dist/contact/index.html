@@ -94,6 +94,9 @@
 
     @media (max-width: 900px) { .iban-grid, .nace-list { grid-template-columns: 1fr; } .bank-shell { padding: 1.3rem; } }
   </style>
+  <!-- MyChatBot Widget Assets -->
+  <link rel="stylesheet" href="https://storage.googleapis.com/mychatbot-widget-assets/v1/style.css" />
+  <script src="https://storage.googleapis.com/mychatbot-widget-assets/v1/widget.js"></script>
 </head>
 <body id="top">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K2KN9MNH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -466,5 +469,52 @@
   </div>
 
   <script src="/assets/gmm-shell.js"></script>
+  <!-- MyChatBot Widget -->
+  <div id="my-chat-widget-container"></div>
+  <script>
+    (function () {
+      const metadata={"account_id":"8f1f4b78-6df4-4baf-9664-9f06e45b819b","widget_id":"ai@gmmengineering.com","sm_pages":[{"name":"Viber","url":""},{"name":"WhatsApp","url":""},{"name":"Instagram","url":""},{"name":"Telegram","url":""},{"name":"Olx","url":""},{"name":"Facebook","url":""},{"name":"TikTok","url":""}],"widget_name":"ai@gmmengineering.com","lang":"en","scale":0.8,"button_scale":1,"button_scale_mobile":1,"button_visibility":false,"hide_default_button":false,"logo":"https://gmmengineering.com/assets/logo-bare.png","assistant_avatar":"male-1","disable_contact_form":true,"ad_oriented_widget":false,"ad_popup_interval":1000,"ad_widget_title":"Veronika is here","ad_widget_description":"DM me for an extra discount","ad_show_popups_when_collapsed":false,"ad_auto_expand_disabled":false,"ad_initial_display_mode":"every_visit","show_client_status":false,"is_status_dropdown_required":false,"contact_form_fields":[{"id":"name","type":"name","label":"","enabled":true,"required":true,"order":0},{"id":"email","type":"email","label":"","enabled":true,"required":false,"order":1},{"id":"phone","type":"phone","label":"","enabled":true,"required":false,"order":2}],"hide_branding":false,"wait_code":false,"send_links_as_file":false,"send_to_all_emails":false};
+      const config = {
+        account_id: metadata.account_id,
+        widget_id: 'ai@gmmengineering.com',
+        sm_pages: metadata.sm_pages || [],
+        pop_up_text: metadata.pop_up_text,
+        button_position: metadata.button_position,
+        welcome_text: metadata.welcome_text || 'Hello! How can I help you today?',
+        button_margin_mobile: metadata.button_margin_mobile || 20,
+        button_margin: metadata.button_margin || 20,
+        lang: metadata.lang || 'en',
+        scale: metadata.scale || 1,
+        button_scale: metadata.button_scale || 1,
+        button_scale_mobile: metadata.button_scale_mobile || 1,
+        color: metadata.color || '#22194D',
+        button_has_text: metadata.button_has_text,
+        widget_name: metadata.widget_name || '',
+        button_text: metadata.button_text || '',
+        api_url: 'https://api.mychatbot.app',
+        assistant_name: 'Gmmengineering Assistant',
+        audio_url: 'https://storage.googleapis.com/mychatbot-widget-assets/v1/sound-message.mp3',
+        logo: metadata.logo || '',
+        assistant_avatar: metadata.assistant_avatar || 'female-1',
+        whitelist: metadata.whitelist || [],
+        hide_default_button: metadata.hide_default_button || false,
+        disable_contact_form: metadata.disable_contact_form || false,
+        ad_oriented_widget: metadata.ad_oriented_widget || false,
+        ad_popup_messages: metadata.ad_popup_messages || [],
+        ad_popup_interval: metadata.ad_popup_interval || 1000,
+        ad_widget_title: metadata.ad_widget_title || '',
+        ad_widget_description: metadata.ad_widget_description || '',
+        ad_show_popups_when_collapsed: metadata.ad_show_popups_when_collapsed || false,
+        ad_auto_expand_disabled: metadata.ad_auto_expand_disabled || false,
+        ad_initial_display_mode: metadata.ad_initial_display_mode || '',
+        show_client_status: metadata.show_client_status || false,
+        is_status_dropdown_required: metadata.is_status_dropdown_required || false,
+        widget_client_statuses: metadata.widget_client_statuses || [],
+      };
+      if (window.MyChatBot && typeof window.MyChatBot.mount === 'function') {
+        window.MyChatBot.mount('#my-chat-widget-container', config);
+      }
+    })();
+  </script>
 </body>
 </html>
