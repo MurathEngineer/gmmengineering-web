@@ -903,9 +903,9 @@
       };
 
       const THEATERS = {
-        derince: { name: 'KOCAELİ · DERİNCE', lat: 40.7560, lng: 29.8310 },
-        sakarya: { name: 'SAKARYA · ESENTEPE', lat: 40.7420, lng: 30.3320 },
-        bosphorus: { name: 'BOSPHORUS · STRAIT', lat: 41.0430, lng: 29.0080 }
+        derince: { name: 'KOCAELİ · DERİNCE', lat: 40.7560, lng: 29.8310, elevM: 32 },
+        sakarya: { name: 'SAKARYA · ESENTEPE', lat: 40.7420, lng: 30.3320, elevM: 185 },
+        bosphorus: { name: 'BOSPHORUS · STRAIT', lat: 41.0430, lng: 29.0080, elevM: 14 }
       };
 
       const MISSIONS = {
@@ -930,7 +930,7 @@
           dlgTitle: 'OPERATOR_CONFIRM // YÜK BIRAKMA KİLİDİ',
           dlgDesc: 'Hotdog hedef üzerinde ToF kontrollü 1.5 m askıda bekliyor. Zemin engeli temiz. Kapsül bırakılsın mı?',
           dlgHold: 'ASKIDA BEKLE', dlgAbort: 'İPTAL & RTL', dlgRel: 'KAPSÜLÜ BIRAK ✓',
-          gmpDesc: 'Varsayılan mod anahtarsız gerçek 3B uydu + arazi DEM motorudur. Resmî Google Earth fotogerçekçi 3B binalar ve şehir modelleri için ücretsiz prototip Maps Demo Key veya Google Cloud API anahtarınızı girebilirsiniz. Anahtar yalnızca bu tarayıcı oturumunda (sessionStorage) tutulur.'
+          gmpDesc: 'Sunucu Google Earth Photorealistic 3D (<gmp-map-3d>) motoru yapılandırıldığında otomatik açılır. İsterseniz özel Google Cloud Maps JS API anahtarı girebilir veya anahtarsız 3B Uydu + DEM moduna dönebilirsiniz.'
         },
         en: {
           appTitle: 'HOTDOG // H.A.W.X. E.R.S.',
@@ -946,7 +946,7 @@
           dlgTitle: 'OPERATOR_CONFIRM // PAYLOAD RELEASE LOCK',
           dlgDesc: 'Hotdog hovering at 1.5 m ToF over target. Ground zone clear. Release capsule?',
           dlgHold: 'HOLD HOVER', dlgAbort: 'ABORT & RTL', dlgRel: 'RELEASE POD ✓',
-          gmpDesc: 'Default mode runs keyless real-world 3D Satellite + DEM terrain. Enter a free Maps Demo Key or Google Cloud Maps JS API key to switch to official Google Earth Photorealistic 3D (<gmp-map-3d>). Key stays strictly in browser sessionStorage.'
+          gmpDesc: 'Official Google Earth Photorealistic 3D (<gmp-map-3d>) boots automatically when configured on the server. You can also provide a custom Maps JS API key in sessionStorage or switch to keyless 3D Satellite + DEM terrain.'
         }
       };
 
@@ -1184,8 +1184,10 @@
                 }
               }
             });
-            document.getElementById('engine-badge').textContent = 'ENGINE: 3B SATELLITE + DEM';
-            logEvent(`Saha yüklendi: ${WORLD.origin.name} (Esri 3B Uydu + AWS DEM).`, 'ok');
+            if (activeEngine === 'maplibre') {
+              document.getElementById('engine-badge').textContent = 'ENGINE: 3B SATELLITE + DEM';
+              logEvent(`Saha yüklendi: ${WORLD.origin.name} (Esri 3B Uydu + AWS DEM).`, 'ok');
+            }
           });
 
           mlMap.on('dragstart', () => { if (camMode === 'tactical') userOrbiting = true; });
@@ -1197,10 +1199,10 @@
             }
           });
           mlMap.on('error', () => {
-            if (!mlReady) activateFallbackEngine('Uydu karo ağı engelli — prosedürel 3B küre devrede.');
+            if (!mlReady && activeEngine !== 'gmp') activateFallbackEngine('Uydu karo ağı engelli — prosedürel 3B küre devrede.');
           });
         } catch (err) {
-          activateFallbackEngine('WebGL başlatılamadı — prosedürel 3B arazi devrede.');
+          if (activeEngine !== 'gmp') activateFallbackEngine('WebGL başlatılamadı — prosedürel 3B arazi devrede.');
         }
       }
 
@@ -1244,7 +1246,7 @@
 
       // =====================================================================
       // 4. ENGINE 2: OFFICIAL GOOGLE EARTH PHOTOREALISTIC 3D (<gmp-map-3d>)
-      //    Strictly isolated from MapLibre (ToS compliance).
+      //    Strictly isolated from MapLibre (ToS compliance) & zero hardcoded keys.
       // =====================================================================
       let gmpMap3D = null;
       let gmpLibs = null;
@@ -1252,18 +1254,36 @@
       let gmpRoutePoly = null;
       let gmpZonePoly = null;
       let gmpStaticMarkers = [];
+      let gmpErsGates = [];
       let gmpScriptLoaded = false;
+      let serverGmpKey = '';
 
-      function loadGoogleMaps3D(apiKey) {
-        if (!apiKey) return;
+      function updateEarthBtnBadge() {
+        const btn = document.getElementById('btn-gmp-modal');
+        if (!btn) return;
+        const on = activeEngine === 'gmp';
+        btn.classList.toggle('active', on);
+        btn.textContent = on ? 'GOOGLE EARTH 3D: ON' : 'GOOGLE EARTH 3D';
+      }
+
+      window.gm_authFailure = () => {
+        const msg = 'Google Maps API yetki hatası (Maps JavaScript API etkinleştirilmeli veya HTTP Referrer izni kontrol edilmeli) — 3B Uydu DEM moduna geçildi.';
         const statusEl = document.getElementById('gmp-key-status');
-        try { sessionStorage.setItem('hotdog_gmp_api_key', apiKey); } catch (_) {}
-        document.getElementById('maplibre-container').style.display = 'none';
-        fbCanvas.style.display = 'none';
+        if (statusEl) statusEl.textContent = msg;
+        setBanner(msg, 'warn');
+        logEvent(msg, 'warn');
+        disableGoogleMaps3D(false);
+      };
+
+      function loadGoogleMaps3D(apiKey, opts = {}) {
+        if (!apiKey) return;
+        const persistSession = opts.persistSession !== false;
+        const statusEl = document.getElementById('gmp-key-status');
+        try {
+          sessionStorage.removeItem('hotdog_engine_pref');
+          if (persistSession) sessionStorage.setItem('hotdog_gmp_api_key', apiKey);
+        } catch (_) {}
         const gmpWrap = document.getElementById('gmp-container');
-        gmpWrap.style.display = 'block';
-        activeEngine = 'gmp';
-        document.getElementById('engine-badge').textContent = 'ENGINE: GOOGLE EARTH 3D';
 
         const boot = async () => {
           try {
@@ -1271,21 +1291,30 @@
             await google.maps.importLibrary('marker');
             const { Map3DElement } = gmpLibs;
             gmpWrap.innerHTML = '';
+            gmpDynamicMarker = null;
             gmpMap3D = new Map3DElement({
-              center: { lat: state.pos.lat, lng: state.pos.lng, altitude: Math.max(40, state.pos.alt) },
-              range: camMode === 'tactical' ? 1400 : 280,
-              tilt: 68,
+              center: { lat: state.pos.lat, lng: state.pos.lng, altitude: (WORLD.origin.elevM || 32) + Math.max(24, state.pos.alt) },
+              range: camMode === 'tactical' ? 1250 : 250,
+              tilt: 70,
               heading: state.headingDeg,
-              fov: 55,
+              roll: 0,
+              fov: 58,
               mode: 'HYBRID'
             });
             gmpMap3D.setAttribute('internal-usage-attribution-ids', 'gmp_git_agentskills_v1');
             gmpWrap.append(gmpMap3D);
+
+            document.getElementById('maplibre-container').style.display = 'none';
+            fbCanvas.style.display = 'none';
+            gmpWrap.style.display = 'block';
+            activeEngine = 'gmp';
+            document.getElementById('engine-badge').textContent = 'ENGINE: GOOGLE EARTH 3D';
+            updateEarthBtnBadge();
             syncGmpScene();
             logEvent('Google Earth Photorealistic 3D (<gmp-map-3d>) aktif edildi!', 'ok');
           } catch (err) {
-            statusEl.textContent = 'Google Maps 3D yüklenemedi. API anahtarınızı ve Maps JavaScript API iznini kontrol edin.';
-            disableGoogleMaps3D();
+            if (statusEl) statusEl.textContent = 'Google Maps 3D başlatılamadı (WebGL2 veya API iznini kontrol edin).';
+            disableGoogleMaps3D(false);
           }
         };
 
@@ -1294,31 +1323,45 @@
           return;
         }
         window.__hotdogGmpReady = boot;
-        const sc = document.createElement('script');
-        sc.async = true;
-        sc.src = `https://maps.googleapis.com/maps/api/js?loading=async&key=${encodeURIComponent(apiKey)}&libraries=maps3d,marker&callback=__hotdogGmpReady`;
-        sc.onerror = () => {
-          statusEl.textContent = 'Script yüklenemedi — anahtarı kontrol edin.';
-          disableGoogleMaps3D();
-        };
-        document.head.appendChild(sc);
-        gmpScriptLoaded = true;
+        if (!gmpScriptLoaded) {
+          const sc = document.createElement('script');
+          sc.async = true;
+          sc.src = `https://maps.googleapis.com/maps/api/js?loading=async&key=${encodeURIComponent(apiKey)}&libraries=maps3d,marker&callback=__hotdogGmpReady`;
+          sc.onerror = () => {
+            if (statusEl) statusEl.textContent = 'Google Maps 3D script yüklenemedi — 3B Uydu DEM devrede.';
+            disableGoogleMaps3D(false);
+          };
+          document.head.appendChild(sc);
+          gmpScriptLoaded = true;
+        }
       }
 
-      function disableGoogleMaps3D() {
-        try { sessionStorage.removeItem('hotdog_gmp_api_key'); } catch (_) {}
+      function disableGoogleMaps3D(rememberPref = true) {
+        try {
+          sessionStorage.removeItem('hotdog_gmp_api_key');
+          if (rememberPref) sessionStorage.setItem('hotdog_engine_pref', 'maplibre');
+        } catch (_) {}
         document.getElementById('gmp-container').style.display = 'none';
         document.getElementById('gmp-container').innerHTML = '';
         gmpMap3D = null; gmpDynamicMarker = null; gmpRoutePoly = null; gmpZonePoly = null;
-        gmpStaticMarkers = [];
+        gmpStaticMarkers = []; gmpErsGates = [];
         if (mlReady) {
           activeEngine = 'maplibre';
           document.getElementById('maplibre-container').style.display = 'block';
           document.getElementById('engine-badge').textContent = 'ENGINE: 3B SATELLITE + DEM';
+        } else if (!mlMap && typeof window.maplibregl !== 'undefined') {
+          activeEngine = 'maplibre';
+          document.getElementById('maplibre-container').style.display = 'block';
+          initMapLibre();
         } else {
           activateFallbackEngine('3B Prosedürel Araziye dönüldü.');
         }
+        updateEarthBtnBadge();
       }
+
+      document.getElementById('gmp-container').addEventListener('pointerdown', () => {
+        if (camMode === 'tactical') userOrbiting = true;
+      });
 
       function makeGmpCirclePolygon(center, radiusM, pts = 24) {
         const arr = [];
@@ -1334,6 +1377,8 @@
         const { Marker3DElement, Polyline3DElement, Polygon3DElement, AltitudeMode } = gmpLibs;
         gmpStaticMarkers.forEach((m) => m.remove());
         gmpStaticMarkers = [];
+        gmpErsGates.forEach((g) => g.remove());
+        gmpErsGates = [];
         if (gmpRoutePoly) { gmpRoutePoly.remove(); gmpRoutePoly = null; }
         if (gmpZonePoly) { gmpZonePoly.remove(); gmpZonePoly = null; }
 
@@ -1360,17 +1405,61 @@
         gmpZonePoly.path = makeGmpCirclePolygon(WORLD.deadZone, WORLD.deadZone.r);
         gmpMap3D.append(gmpZonePoly);
 
-        if (state.route.length > 0) {
+        if (state.route.length > 0 && state.routeIdx < state.route.length) {
+          const gateCol = state.fsm === 'FAILSAFE_GUARD' ? '#ff2a55' : (state.route[state.routeIdx]?.phase === 'HOVER_DROP' ? '#ffb020' : '#00f0ff');
+          const remPath = [
+            { lat: state.pos.lat, lng: state.pos.lng, altitude: state.pos.alt },
+            ...state.route.slice(state.routeIdx).map((wp) => ({ lat: wp.lat, lng: wp.lng, altitude: wp.alt }))
+          ];
           gmpRoutePoly = new Polyline3DElement({
-            path: [{ lat: state.pos.lat, lng: state.pos.lng, altitude: state.pos.alt }, ...state.route.map((wp) => ({ lat: wp.lat, lng: wp.lng, altitude: wp.alt }))],
-            strokeColor: '#00f0ff',
+            path: remPath,
+            strokeColor: gateCol,
             outerColor: '#04121e',
-            strokeWidth: 8,
+            strokeWidth: 7,
             extruded: true,
             altitudeMode: 'RELATIVE_TO_GROUND',
             drawsOccludedSegments: true
           });
           gmpMap3D.append(gmpRoutePoly);
+
+          // Native 3D H.A.W.X. E.R.S. holographic tunnel gates suspended in Google Earth 3D space
+          if (ersEnabled) {
+            for (let i = state.routeIdx; i < state.route.length; i++) {
+              const a = i === state.routeIdx ? { ...state.pos } : state.route[i - 1];
+              const b = state.route[i];
+              const segDist = haversineM(a, b);
+              if (segDist < 25) continue;
+              const steps = Math.max(1, Math.min(4, Math.floor(segDist / 180)));
+              const brg = bearingDeg(a, b) * Math.PI / 180;
+              const rightE = Math.cos(brg), rightN = -Math.sin(brg);
+              const halfW = 16, halfH = 11;
+              for (let s = 1; s <= steps; s++) {
+                const t = s / steps;
+                const gl = { lat: a.lat + (b.lat - a.lat) * t, lng: a.lng + (b.lng - a.lng) * t, alt: a.alt + (b.alt - a.alt) * t };
+                const cL = offsetToLngLat(gl, -rightE * halfW, -rightN * halfW);
+                const cR = offsetToLngLat(gl, rightE * halfW, rightN * halfW);
+                const botAlt = Math.max(1.5, gl.alt - halfH);
+                const topAlt = gl.alt + halfH;
+                const isNext = (i === state.routeIdx && s === 1);
+                const gatePoly = new Polyline3DElement({
+                  path: [
+                    { lat: cL.lat, lng: cL.lng, altitude: botAlt },
+                    { lat: cL.lat, lng: cL.lng, altitude: topAlt },
+                    { lat: cR.lat, lng: cR.lng, altitude: topAlt },
+                    { lat: cR.lat, lng: cR.lng, altitude: botAlt },
+                    { lat: cL.lat, lng: cL.lng, altitude: botAlt }
+                  ],
+                  strokeColor: isNext ? '#39ff88' : gateCol,
+                  outerColor: '#04121e',
+                  strokeWidth: isNext ? 6 : 3,
+                  altitudeMode: 'RELATIVE_TO_GROUND',
+                  drawsOccludedSegments: false
+                });
+                gmpMap3D.append(gatePoly);
+                gmpErsGates.push(gatePoly);
+              }
+            }
+          }
         }
 
         if (!gmpDynamicMarker) {
@@ -1381,7 +1470,7 @@
             collisionBehavior: 'REQUIRED'
           });
           const tpl = document.createElement('template');
-          tpl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38"><polygon points="19,2 36,19 19,36 2,19" fill="rgba(5,16,32,0.85)" stroke="#00f0ff" stroke-width="2.5"/><rect x="13" y="14" width="12" height="10" rx="5" fill="#39ff88"/></svg>`;
+          tpl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 42 42"><polygon points="21,2 40,21 21,40 2,21" fill="rgba(5,16,32,0.88)" stroke="#00f0ff" stroke-width="2.4"/><circle cx="13" cy="14" r="3.5" stroke="#39ff88" stroke-width="1.6" fill="none"/><circle cx="29" cy="14" r="3.5" stroke="#39ff88" stroke-width="1.6" fill="none"/><circle cx="13" cy="28" r="3.5" stroke="#39ff88" stroke-width="1.6" fill="none"/><circle cx="29" cy="28" r="3.5" stroke="#39ff88" stroke-width="1.6" fill="none"/><rect x="15" y="16" width="12" height="10" rx="5" fill="#38bdf8" stroke="#e6f7ff" stroke-width="1"/></svg>`;
           gmpDynamicMarker.append(tpl);
           gmpMap3D.append(gmpDynamicMarker);
         }
@@ -1631,6 +1720,7 @@
                 logEvent('Görev tamamlandı — güvenli iniş & Disarm.', 'ok');
                 setFsm('IDLE_DISARMED');
               }
+              if (activeEngine === 'gmp') syncGmpScene();
             }
           }
           const lastT = state.trail[state.trail.length - 1];
@@ -1654,6 +1744,8 @@
         // Real ground elevation + GSM / ABR logic
         if (activeEngine === 'maplibre' && mlReady) {
           try { state.groundElev = Math.round(mlMap.queryTerrainElevation([state.pos.lng, state.pos.lat]) || 0); } catch (_) {}
+        } else {
+          state.groundElev = WORLD.origin.elevM || 32;
         }
         const dTower = haversineM(state.pos, WORLD.tower);
         const dDead = haversineM(state.pos, WORLD.deadZone);
@@ -1704,11 +1796,28 @@
 
         // Camera Tracking: Official Google Earth Photorealistic 3D (<gmp-map-3d>)
         if (activeEngine === 'gmp' && gmpMap3D && camMode !== 'cad') {
-          gmpMap3D.center = { lat: state.pos.lat, lng: state.pos.lng, altitude: Math.max(12, state.pos.alt) };
-          gmpMap3D.heading = state.headingDeg;
-          gmpMap3D.tilt = camMode === 'flir' ? 25 : camMode === 'tactical' ? 54 : 70;
-          gmpMap3D.range = camMode === 'flir' ? 220 : camMode === 'tactical' ? 1200 : 280;
-          gmpMap3D.fov = Math.min(80, Math.max(5, camMode === 'flir' ? 40 : 58));
+          const baseMsl = WORLD.origin.elevM || 32;
+          if (camMode === 'chase') {
+            gmpMap3D.center = { lat: state.pos.lat, lng: state.pos.lng, altitude: baseMsl + Math.max(16, state.pos.alt) };
+            gmpMap3D.heading = state.headingDeg;
+            gmpMap3D.tilt = 71;
+            gmpMap3D.range = 250;
+            gmpMap3D.fov = 58;
+            gmpMap3D.roll = Math.max(-25, Math.min(25, -state.rollDeg * 0.45));
+          } else if (camMode === 'flir') {
+            gmpMap3D.center = { lat: state.pos.lat, lng: state.pos.lng, altitude: baseMsl + Math.max(10, state.pos.alt * 0.5) };
+            gmpMap3D.heading = state.headingDeg;
+            gmpMap3D.tilt = 25;
+            gmpMap3D.range = 210;
+            gmpMap3D.fov = 38;
+            gmpMap3D.roll = 0;
+          } else if (camMode === 'tactical' && !userOrbiting) {
+            gmpMap3D.center = { lat: state.pos.lat, lng: state.pos.lng, altitude: baseMsl + Math.max(24, state.pos.alt) };
+            gmpMap3D.tilt = 54;
+            gmpMap3D.range = 1250;
+            gmpMap3D.fov = 58;
+            gmpMap3D.roll = 0;
+          }
           if (gmpDynamicMarker) {
             gmpDynamicMarker.position = { lat: state.pos.lat, lng: state.pos.lng, altitude: Math.max(2, state.pos.alt) };
           }
@@ -2129,6 +2238,7 @@
         e.currentTarget.setAttribute('aria-pressed', String(ersEnabled));
         e.currentTarget.classList.toggle('active', ersEnabled);
         e.currentTarget.textContent = ersEnabled ? 'ERS: ON' : 'ERS: OFF';
+        syncGmpScene();
       });
       document.getElementById('btn-sfx').addEventListener('click', (e) => {
         sfxEnabled = !sfxEnabled;
@@ -2195,18 +2305,24 @@
       // Native Dialog 2: Google Earth Photorealistic 3D API Key
       const gmpDlg = document.getElementById('gmp-key-dialog');
       document.getElementById('btn-gmp-modal').addEventListener('click', () => {
-        const saved = sessionStorage.getItem('hotdog_gmp_api_key') || '';
+        let saved = '';
+        try { saved = sessionStorage.getItem('hotdog_gmp_api_key') || ''; } catch (_) {}
         document.getElementById('gmp-key-input').value = saved;
-        document.getElementById('gmp-key-status').textContent = '';
+        document.getElementById('gmp-key-status').textContent = (!saved && serverGmpKey)
+          ? (lang === 'tr'
+            ? 'Sunucu Google Earth 3D anahtarı aktif (.env).'
+            : 'Server Google Earth 3D key active (.env).')
+          : '';
         if (!gmpDlg.open) gmpDlg.showModal();
       });
       gmpDlg.addEventListener('close', () => {
         const v = gmpDlg.returnValue; gmpDlg.returnValue = '';
         if (v === 'activate') {
           const k = document.getElementById('gmp-key-input').value.trim();
-          if (k) loadGoogleMaps3D(k);
+          if (k) loadGoogleMaps3D(k, { persistSession: true });
+          else if (serverGmpKey) loadGoogleMaps3D(serverGmpKey, { persistSession: false });
         } else if (v === 'clear') {
-          disableGoogleMaps3D();
+          disableGoogleMaps3D(true);
         }
       });
 
@@ -2248,14 +2364,35 @@
       }
       document.getElementById('lang-toggle').addEventListener('click', () => { lang = lang === 'tr' ? 'en' : 'tr'; applyLang(); });
 
-      // Boot sequence
+      // Boot sequence (auto-boots Google Earth Photorealistic 3D from ./gmp-config.php when configured)
       applyLang();
-      logEvent('BOOT_CHECK OK · H.A.W.X. E.R.S. + 3B Arazi Motoru başlatılıyor...', 'ok');
-      initMapLibre();
+      logEvent('BOOT_CHECK OK · H.A.W.X. E.R.S. + 3B Dünya Motoru başlatılıyor...', 'ok');
 
-      // Auto-restore Google Earth 3D session if key was saved in this browser tab
-      const existingGmpKey = (() => { try { return sessionStorage.getItem('hotdog_gmp_api_key'); } catch (_) { return null; } })();
-      if (existingGmpKey) loadGoogleMaps3D(existingGmpKey);
+      (async function bootTerrainEngine() {
+        let existingGmpKey = '';
+        let enginePref = '';
+        try {
+          existingGmpKey = sessionStorage.getItem('hotdog_gmp_api_key') || '';
+          enginePref = sessionStorage.getItem('hotdog_engine_pref') || '';
+        } catch (_) {}
+
+        try {
+          const resp = await fetch('./gmp-config.php', { cache: 'no-store', credentials: 'same-origin' });
+          if (resp.ok) {
+            const cfg = await resp.json();
+            if (cfg && cfg.enabled && typeof cfg.apiKey === 'string' && cfg.apiKey.trim()) {
+              serverGmpKey = cfg.apiKey.trim();
+            }
+          }
+        } catch (_) {}
+
+        const activeKey = existingGmpKey || serverGmpKey;
+        if (activeKey && enginePref !== 'maplibre') {
+          loadGoogleMaps3D(activeKey, { persistSession: Boolean(existingGmpKey) });
+        } else {
+          initMapLibre();
+        }
+      })();
 
       let prev = performance.now();
       function frame(now) {

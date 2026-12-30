@@ -6,7 +6,7 @@
      a continuously synced local backup ready for instant offline fallback
    - Supports PURGE_AND_REFRESH for instant version-mismatch self-healing
    ========================================================================== */
-const CACHE_NAME = 'gmm-catalyst-v29-1229b';
+const CACHE_NAME = 'gmm-catalyst-v29-1229c';
 const CORE_ASSETS = [
   '/',
   '/services/',
@@ -90,8 +90,13 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Always let version checks, live heartbeat pings, and SSE streams hit live hosting directly
-  if (url.searchParams.has('ping') || url.searchParams.has('vchk') || url.pathname.startsWith('/api/')) {
+  // Always let version checks, live heartbeat pings, runtime config bridges, and SSE streams hit live hosting directly
+  if (
+    url.searchParams.has('ping') ||
+    url.searchParams.has('vchk') ||
+    url.pathname.startsWith('/api/') ||
+    url.pathname.endsWith('/gmp-config.php')
+  ) {
     return;
   }
 
