@@ -1677,62 +1677,7 @@
         </div>
       </div>
 
-      <!-- TOP-LEFT LIVE SCHEDULE POLL (PERSISTENT, INCREMENTS LIVE VIA CLOUDFLARE D1) -->
-      <section id="yazem-poll-dock" class="yazem-poll-dock notranslate" aria-label="YAZEM Ders Saati Anketi">
-        <div class="yazem-poll-head">
-          <span class="yazem-poll-title"><span class="yazem-poll-dot"></span>Saat Anketi (90 dk)</span>
-          <div class="yazem-poll-head-right">
-            <span id="yp-total-badge" class="yazem-poll-total">0 oy</span>
-            <button type="button" id="yp-min-btn" class="yp-min-btn" aria-label="Anketi küçült / büyüt" title="Küçült / Büyüt">&minus;</button>
-          </div>
-        </div>
-        <div class="yp-body">
-          <p class="yazem-poll-sub">
-            Ders &ccedil;ak&#305;&#351;mas&#305; sebebiyle &ccedil;al&#305;&#351;mam&#305;z&#305;n <strong>16:00&ndash;17:30</strong> aral&#305;&#287;&#305;na al&#305;nmas&#305; i&ccedil;in oy verin:
-          </p>
-          <div class="yazem-poll-bars">
-            <div class="yp-row">
-              <div class="yp-row-top"><span>Pazartesi 16:00&ndash;17:30</span><span id="yp-cnt-pzt" class="yp-cnt">0</span></div>
-              <div class="yp-track"><div id="yp-bar-pzt" class="yp-fill pzt"></div></div>
-              <div id="yp-tags-pzt" class="yp-tags" aria-label="Pazartesi oy verenler"></div>
-            </div>
-            <div class="yp-row">
-              <div class="yp-row-top"><span>Sal&#305; 16:00&ndash;17:30</span><span id="yp-cnt-sal" class="yp-cnt">0</span></div>
-              <div class="yp-track"><div id="yp-bar-sal" class="yp-fill sal"></div></div>
-              <div id="yp-tags-sal" class="yp-tags" aria-label="Salı oy verenler"></div>
-            </div>
-            <div class="yp-row">
-              <div class="yp-row-top"><span>De&#287;i&#351;mesin (Sal&#305; 10&ndash;12)</span><span id="yp-cnt-keep" class="yp-cnt">0</span></div>
-              <div class="yp-track"><div id="yp-bar-keep" class="yp-fill keep"></div></div>
-              <div id="yp-tags-keep" class="yp-tags" aria-label="Değişmesin oy verenler"></div>
-            </div>
-          </div>
-          <button type="button" id="yp-toggle-btn" class="yp-toggle-btn" aria-expanded="false" aria-controls="yp-form">Oy Ver &#9662;</button>
-          <form id="yp-form" class="yp-form" novalidate>
-            <div>
-              <label class="yp-label" for="yp-name">Ad Soyad</label>
-              <input type="text" id="yp-name" class="yp-input" placeholder="&Ouml;rn: Mehmet Bahad&#305;r Ba&#351;ar" maxlength="80" required>
-            </div>
-            <div>
-              <label class="yp-label" for="yp-day">16:00&ndash;17:30 G&uuml;n Tercihi</label>
-              <select id="yp-day" class="yp-select">
-                <option value="pzt_1600">Pazartesi (16:00 &ndash; 17:30)</option>
-                <option value="sal_1600">Sal&#305; (16:00 &ndash; 17:30)</option>
-              </select>
-            </div>
-            <label class="yp-check-wrap">
-              <input type="checkbox" id="yp-keep">
-              <span>De&#287;i&#351;mesin (Mevcut: Sal&#305; 10:00&ndash;12:00)</span>
-            </label>
-            <div>
-              <label class="yp-label" for="yp-comment">Serbest Yorum (iste&#287;e ba&#287;l&#305;)</label>
-              <textarea id="yp-comment" class="yp-textarea" maxlength="400" placeholder="Varsa &ccedil;ak&#305;&#351;an dersiniz veya notunuz..."></textarea>
-            </div>
-            <button type="submit" id="yp-submit" class="yp-submit">Oyumu G&ouml;nder</button>
-            <div id="yp-msg" class="yp-msg" role="status" aria-live="polite"></div>
-          </form>
-        </div>
-      </section>
+      <!-- Schedule poll markup removed on 2026-12-31 while the course day is undecided. Its styles, script and stored votes are kept; restore the section from git history to reopen it. -->
 
       <div class="space-hud-bl">
         <button type="button" id="btn-open-star" class="ctrl-btn">&#9733; 0 Core</button>

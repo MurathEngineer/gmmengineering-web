@@ -71,7 +71,9 @@ es.addEventListener('state', (ev) => console.log(JSON.parse(ev.data)));
 
 ## Schedule poll
 
-`GET /api/yazem-poll` returns the current results. `POST` stores a vote:
+Not shown on the page since 31 December 2026, while the course day is undecided. The endpoint and stored votes remain.
+
+`GET /api/yazem-poll` returns the current totals; `voters` lists are empty, so names are not published. `POST` stores a vote:
 
 ```json
 { "name": "Example Name", "choice": "sal_1600", "comment": "" }
