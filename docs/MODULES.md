@@ -35,7 +35,7 @@ This describes the portal version in this repository; the [live page differs](..
 - **Stack:** plain JavaScript, Canvas 2D, inline SVG.
 - **Inputs:** `ai4ll-curriculum.js`, `ai4ll-lessons.js`, visitor clicks.
 - **Outputs:** lesson panels, illustrations, and a live state that `assist.html` follows.
-- **Dependencies:** `/api/yazem-live` and `/api/yazem-poll`. Their Worker source is not in this repository.
+- **Dependencies:** `/api/yazem-live`. Its Worker source is not in this repository. The schedule poll (`/api/yazem-poll`) has been off the page since 31 December 2026.
 - **Deployment:** static files in `dist/poweredby/yazem/`.
 - **Verification:** load the dataset in Node and count it:
 
@@ -128,7 +128,36 @@ console.log(d.planets.length, d.planets.flatMap(p => p.moons).length, d.meteors.
 - **Inputs and outputs:** static pages; the NDA button builds a PDF in the browser and logs the download to `/api/nda-log`.
 - **Dependencies:** Google Fonts, Google Drive images, Google Tag Manager, Google Translate, a chat widget.
 - **Verification:** see [CONTRIBUTING](../CONTRIBUTING.md#checks).
-- **Known limitations:** the source of the `/api/nda-log`, `/api/yazem-live` and `/api/yazem-poll` Workers and of `/cosmos/` is not here. Some older entries in `versions.json` point to pages that return 404.
+- **Known limitations:** the source of the `/api/nda-log`, `/api/yazem-live` and `/api/yazem-poll` Workers is not here. Some older entries in `versions.json` point to pages that return 404.
+
+## CosmOS
+
+**Status:** demo. The public page shows example messages; no AI is connected to it.
+
+- **Purpose:** show the design of an operating system for a company staffed by AI agents, where a person sets the limits and approves what goes beyond them.
+- **Architecture:** one page, `dist/cosmos/index.html`, with its CSS and JavaScript inline. A canvas draws the sky; HTML buttons on top make each planet reachable by keyboard. The demos hub embeds the page at `/demo/#cosmos`.
+- **Stack:** plain JavaScript and Canvas 2D, no library.
+- **How to read it:**
+
+| Element | Meaning |
+|---|---|
+| Sun | The centre, where a person decides |
+| Gold planet, silver planet | An AI, a tool. A planet grows with its number of messages |
+| Green, red, blue thread | TetherNet, the connection layer: both ways, from the centre, to the centre |
+| Inner and outer moons | The last 3 messages received, the last 3 sent |
+| Stars | Past messages |
+
+- **Inputs:** the planet list `N` in the page script. `k` is the direction (`two`, `out`, `in`), `ai: 1` marks an AI, and `say` is how often it speaks relative to the others:
+
+```js
+{ n: 'Claude', k: 'two', ai: 1, say: 132 }
+{ n: 'Context7', k: 'in', say: 56 }
+```
+
+- **Time slider:** eleven steps from 16x backwards to 16x forwards. The sky is computed from the clock and the message list, so rewinding is exact.
+- **Accessibility:** with `prefers-reduced-motion` the sky starts still.
+- **Known limitations:** the sun's "Open the orchestra" link points to a program on its owner's own computer, so it does not open for visitors. That program is not in this repository.
+- **Verification:** serve `dist/` and open `/cosmos/`; select a planet, then move the Time slider.
 
 ## Hotdog H.A.W.X.
 

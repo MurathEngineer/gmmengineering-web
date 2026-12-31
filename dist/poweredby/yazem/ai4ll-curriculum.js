@@ -15,7 +15,7 @@ window.AI4LL_DATA = {
       "GMM Engineering",
       "SUBÜ YAZEM (AI & Data Science Research Center)"
     ],
-    "schedule": "Every Tuesday, 10:00–12:00 · Room 110-A · Zero Prerequisites",
+    "schedule": "Day and time to be announced · Room 110-A · Zero Prerequisites",
     "instructor": {
       "name": "M. Murat Güneş",
       "title": "GMM Engineering — FDE (Forward Deployed Engineer)",
@@ -36,7 +36,7 @@ window.AI4LL_DATA = {
       "email": "ai@gmmengineering.com",
       "phone": "+90 536 928 15 87",
       "venue": "Sakarya YAZEM — Room 110-A",
-      "time": "Every Tuesday · 10:00 – 12:00",
+      "time": "Day and time to be announced",
       "format": "Zero Setup · Browser Google Colab · Dual-Track (A/B)",
       "portal": "https://gmmengineering.com/poweredby/yazem/",
       "registry": "https://gmmengineering.com/contact/"

@@ -2100,7 +2100,23 @@
                   <span class="sb-item-sub">Ecosystem Overview</span>
                 </span>
               </span>
-              <span class="sb-badge">9</span>
+              <span class="sb-badge">10</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <span class="sb-group-label">Agent Systems (1)</span>
+          <div class="sb-list">
+            <button type="button" class="sb-item" data-module="cosmos">
+              <span class="sb-item-left">
+                <span class="sb-dot" style="background:#FBBF24;"></span>
+                <span class="sb-item-text">
+                  <span class="sb-item-name notranslate">CosmOS</span>
+                  <span class="sb-item-sub">People, AI &amp; Tools in One Sky</span>
+                </span>
+              </span>
+              <span class="sb-badge" style="color:#92400E;background:rgba(251,191,36,0.2);">DEMO</span>
             </button>
           </div>
         </div>
@@ -2305,6 +2321,23 @@
         </div>
 
         <div class="hub-cards">
+          <article class="hub-card">
+            <div>
+              <div class="hc-top">
+                <span class="hc-tag" style="background:rgba(251,191,36,0.18);color:#92400E;">Agent Systems &middot; Demo</span>
+                <span style="font-size:0.68rem;color:var(--ink-400);">/cosmos/</span>
+              </div>
+              <h2 class="hc-title notranslate">CosmOS</h2>
+              <p class="hc-desc">
+                The design of an operating system for a company staffed by AI agents. People, AIs and tools are planets, and every message is light on a <strong class="notranslate">TetherNet</strong> thread. This public page uses example messages; no AI is connected to it.
+              </p>
+            </div>
+            <div class="hc-actions">
+              <button type="button" class="btn-solid" data-go-module="cosmos">Open in Hub &rarr;</button>
+              <a href="/cosmos/" target="_blank" rel="noopener noreferrer" class="btn-soft">Full-Screen Sky &#8599;</a>
+            </div>
+          </article>
+
           <article class="hub-card">
             <div>
               <div class="hc-top">
@@ -3097,7 +3130,7 @@
                 <img src="/assets/logo-bare.png" alt="GMM Engineering">
               </a>
               <span class="party-date">AI4LL // ACADEMY</span>
-              <span class="party-sub">Tuesdays 10:00&ndash;12:00 &middot; Room 110-A</span>
+              <span class="party-sub">Day to be announced &middot; Room 110-A</span>
             </div>
 
             <div class="bridge-center">
@@ -3401,6 +3434,32 @@
           <iframe id="hotdog-iframe" class="live-iframe" style="height:820px;" title="Hotdog Interactive 3D Companion Drone Simulator" allow="microphone"></iframe>
         </div>
       </section>
+
+      <!-- =============================================================
+           MODULE: COSMOS — AGENT SYSTEMS (DEMONSTRATION, EXAMPLE MESSAGES)
+           ============================================================= -->
+      <section id="pane-cosmos" class="view-pane" aria-label="CosmOS demonstration">
+        <div class="mod-partner-strip" style="background:linear-gradient(135deg,#070B1A 0%,#141B38 100%);color:#FFFFFF;border-color:rgba(251,191,36,0.42);">
+          <div>
+            <span class="hub-kicker" style="color:#FCD34D;margin-bottom:0.2rem;">Agent Systems &middot; Demonstration</span>
+            <h1 class="notranslate" style="font-size:1.3rem;font-weight:800;margin:0;color:#FFFFFF;">CosmOS</h1>
+            <p style="font-size:0.77rem;color:#CBD5E1;margin:0.3rem 0 0;">
+              People, AIs and tools in one sky, joined by <strong class="notranslate">TetherNet</strong> threads. The messages here are examples; no AI is connected to this public page.
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <a href="/cosmos/" target="_blank" rel="noopener noreferrer" class="btn-solid">Full-Screen Sky &#8599;</a>
+          </div>
+        </div>
+        <div class="live-frame-card">
+          <div class="browser-chrome">
+            <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="chrome-url">https://gmmengineering.com/cosmos/</div>
+            <a href="/cosmos/" target="_blank" rel="noopener noreferrer" class="btn-soft" style="padding:0.32rem 0.75rem;font-size:0.68rem;">Pop Out &#8599;</a>
+          </div>
+          <iframe id="cosmos-iframe" class="live-iframe" style="height:820px;" title="CosmOS demonstration"></iframe>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -3450,7 +3509,8 @@
         <button type="button" id="dp-close" class="z-close" aria-label="Close">&times;</button>
       </div>
       <div class="dp-tabs" id="dp-tabs">
-        <button type="button" class="dp-tab active" data-dp-filter="all">All (9)</button>
+        <button type="button" class="dp-tab active" data-dp-filter="all">All (10)</button>
+        <button type="button" class="dp-tab" data-dp-filter="agents">Agent Systems (1)</button>
         <button type="button" class="dp-tab" data-dp-filter="systems">Biomedical &amp; Systems (4)</button>
         <button type="button" class="dp-tab" data-dp-filter="ivcademy">IVcademy &amp; Catalogue (4)</button>
         <button type="button" class="dp-tab" data-dp-filter="simulation">Modeling &amp; Simulation (1)</button>
@@ -3518,6 +3578,16 @@
           url: '/poweredby/yazem/',
           label: 'Full-Screen Space',
           title: 'Open full-screen SUBÜ GMM × YAZEM (AI4LL) Orbital Space Explorer at /poweredby/yazem/'
+        }
+      },
+      cosmos: {
+        label: 'CosmOS',
+        group: 'Agent Systems',
+        hint: 'Select a planet to read its example messages, or bend Time to rewind the sky',
+        alive: {
+          url: '/cosmos/',
+          label: 'Full-Screen Sky',
+          title: 'Open the CosmOS demonstration at /cosmos/'
         }
       },
       vns: {
@@ -3607,6 +3677,10 @@
       if (modId === 'medscidiscovery' && !msdLoaded) {
         msdLoaded = true;
         document.getElementById('msd-iframe').src = '/poweredby/medscidiscovery/';
+      }
+      if (modId === 'cosmos') {
+        const cs = document.getElementById('cosmos-iframe');
+        if (cs && !cs.src) cs.src = '/cosmos/';
       }
       if (modId === 'catalogue') {
         const cf = document.getElementById('catalogue-iframe');
@@ -5677,6 +5751,7 @@
     // V29: OVERLAY DEMO PICKER, VNS FIGURE SWITCHER & ELIKSIVA 3-TIER ENGINE
     // =====================================================================
     const DEMO_CATALOG = [
+      { id: 'cosmos', cat: 'agents', name: 'CosmOS', badge: 'DEMO', logo: null, desc: 'People, AIs and tools in one sky, joined by TetherNet threads. Demonstration with example messages.' },
       { id: 'ape', cat: 'systems', name: 'APE Pipeline', badge: '88%', logo: 'https://lh3.googleusercontent.com/d/1-bpFdtmTcypwB9oQn8DIA9o8JxT3AqI8', desc: 'Academic Paper Extractor parallel-track program flow & governance.' },
       { id: 'rsna', cat: 'systems', name: 'RSNA Knee MRI · MR4I', badge: 'MR4I', logo: 'https://lh3.googleusercontent.com/d/1R338qkpal2ZJxHL68F4mBdxwRCxznzlK', desc: 'SUBÜ BMM 517 biomedical AI jubilee & in-browser DICOM lab.' },
       { id: 'vns', cat: 'systems', name: 'VNS Neuromodulation', badge: 'NEW', logo: 'https://lh3.googleusercontent.com/d/1631JUeVoAuJw3grdv_XS91P37Xz4tUq2', desc: 'Closed-loop VNS paper figures (v1.8), beamforming & SAR/thermal results.' },

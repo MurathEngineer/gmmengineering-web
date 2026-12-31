@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "GMM Engineering Web",
-  "description": "Source and technical documentation of gmmengineering.com: static corporate site, interactive demos (MR4I knee MRI portal, AI4LL orbital explorer, voice demo), Cloudflare Worker, Python Instagram-to-LinkedIn engine and n8n workflows.",
+  "description": "Source and technical documentation of gmmengineering.com: static corporate site, interactive demos (CosmOS agent-system map, MR4I knee MRI portal, AI4LL orbital explorer, voice demo), Cloudflare Worker, Python Instagram-to-LinkedIn engine and n8n workflows.",
   "excludeFolders": ["dist", "brochure"],
   "excludeFiles": ["README.tr.md"],
   "rules": [

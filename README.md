@@ -9,7 +9,8 @@ Current site build: **`1220 V29 Catalyst`** (from `dist/versions/versions.json`)
 | Path | What it is | Status |
 |---|---|---|
 | `dist/` | The static site, committed as built HTML, CSS and JS. There is no build step. | Production |
-| `dist/demo/` | Demos hub: ten modules on one page | Mixed, see the next table |
+| `dist/cosmos/` | CosmOS, an animated map of people, AIs and tools | Demo, example messages |
+| `dist/demo/` | Demos hub: eleven modules on one page | Mixed, see the next table |
 | `dist/poweredby/subu/` | MR4I Expert, RSNA knee MRI results portal | Research prototype |
 | `dist/poweredby/yazem/` | AI4LL Orbital Space Explorer and classroom companion | Production |
 | `engines/instagram_to_linkedin/` | Python 3.12 sync engine, standard library only | Code complete, credentials not configured |
@@ -24,6 +25,7 @@ Current site build: **`1220 V29 Catalyst`** (from `dist/versions/versions.json`)
 |---|---|---|
 | Corporate website | Production | This repository, `dist/` |
 | AI4LL Orbital Space Explorer | Production teaching tool | This repository, `dist/poweredby/yazem/` |
+| CosmOS | Demo of a design for running a company staffed by AI agents. Example messages, no AI connected | This repository, `dist/cosmos/` |
 | MR4I Expert / RSNA Knee MRI | Research prototype. **Not a medical device** | Portal here; models and training in [MurathEngineer/rsna](https://github.com/MurathEngineer/rsna) |
 | Academic Paper Extractor (APE) | External system; this repository has only its timeline page | Not in this repository |
 | MedSciDiscovery | External journal portal, embedded by iframe | Not in this repository |

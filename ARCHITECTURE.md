@@ -42,6 +42,7 @@ The site is plain HTML, CSS and JavaScript with no framework, bundler or package
 | `/services/` | `dist/services/index.html` | Services and references |
 | `/demo/` | `dist/demo/index.html` | Demos hub |
 | `/demo/hotdog/` | `dist/demo/hotdog/index.html` | UAV simulator |
+| `/cosmos/` | `dist/cosmos/index.html` | CosmOS demonstration |
 | `/contact/` | `dist/contact/index.html` | Company registry and contact |
 | `/poweredby/subu/` | `dist/poweredby/subu/index.html` | MR4I Expert portal |
 | `/poweredby/yazem/` | `dist/poweredby/yazem/index.html` | AI4LL explorer |
@@ -51,7 +52,6 @@ The live site can differ from this repository, because uploads are made by hand.
 
 - `/poweredby/subu/` served a different, Turkish version of the MR4I portal that is not in this repository.
 - `/demo/` served an earlier version of the demos hub, without the Hotdog module.
-- `/cosmos/` was live but is not in this repository.
 
 Compare with the live file before uploading a page, so a newer one is not overwritten.
 

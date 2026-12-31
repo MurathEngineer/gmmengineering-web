@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K2KN9MNH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CosmOS | GMM Engineering</title>
+  <meta name="description" content="CosmOS by GMM Engineering: a universe of people, AI and tools joined by TetherNet threads. The design of an operating system for a company staffed by AI agents, where a person sets the limits and approves what goes beyond them.">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="icon" type="image/png" href="/assets/logo-bare.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/gmm-shell.css">
+  <style>
+    body { background: #060911; color: #CBD5E1; font-family: 'Inter', system-ui, sans-serif; }
+    .site-header { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .nav-brand img { background: #fff; border-radius: 10px; padding: 4px 8px; }
+    .uni { position: relative; height: calc(100vh - 73px); height: calc(100svh - 73px); min-height: 600px; overflow: hidden; background: #060911; }
+    #sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .uni-text { position: absolute; left: max(24px, 4vw); top: clamp(28px, 7vh, 72px); width: 330px; pointer-events: none; }
+    .uni h1 { font-family: inherit; font-weight: 300; font-size: clamp(3rem, 6vw, 5rem); line-height: 1; letter-spacing: -.045em; color: #fff; margin: 0 0 1.1rem; }
+    .uni-text p { line-height: 1.7; font-size: 1rem; color: #B6C2D4; } .uni-text strong { color: #fff; font-weight: 500; }
+    .uni-foot { position: absolute; left: max(24px, 4vw); right: max(24px, 4vw); bottom: 18px; display: flex; align-items: center; gap: 1.6rem; pointer-events: none; }
+    .uni-foot button { pointer-events: auto; background: none; border: 0; min-height: 44px; color: #E2E8F0; font-size: .87rem; }
+    .keys { display: flex; gap: 1.6rem; flex: none; }
+    .keys button { display: flex; align-items: center; gap: .7rem; }
+    .keys i { width: 46px; height: 1px; position: relative; box-shadow: 0 0 6px var(--c); }
+    .keys i::before, .keys i::after { content: ''; position: absolute; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px var(--c); }
+    .keys i::before { left: 0; } .keys i::after { right: 0; }
+    [data-k=two] { --c: #7BE352; } [data-k=out] { --c: #FF7070; } [data-k=in] { --c: #70AEFF; }
+    [data-k=two] i { background: linear-gradient(90deg, var(--c), rgba(123,227,82,.35), var(--c)); }
+    [data-k=out] i { background: linear-gradient(90deg, transparent, var(--c)); } [data-k=out] i::before { display: none; }
+    [data-k=in] i { background: linear-gradient(270deg, transparent, var(--c)); } [data-k=in] i::after { display: none; }
+    .keys [aria-pressed=false] i { opacity: .25; } .keys [aria-pressed=false] span { text-decoration: line-through; color: #8E9BB0; }
+    #say { flex: 1; text-align: right; font-size: .87rem; color: #A9B6CA; }
+    .time { display: flex; align-items: center; gap: .8rem; font-size: .87rem; color: #E2E8F0; flex: none; }
+    .time p { width: 118px; line-height: 1.25; color: #A9B6CA; font-size: .8rem; font-variant-numeric: tabular-nums; } .time b { display: block; color: #fff; font-weight: 500; font-size: .87rem; }
+    #time { pointer-events: auto; appearance: none; -webkit-appearance: none; width: 170px; height: 44px; background: linear-gradient(#A9B6CA, #A9B6CA) 50% 50% / 1px 13px no-repeat, linear-gradient(90deg, #70AEFF, rgba(169,182,202,.35) 50%, #F5D79A) 50% 50% / 100% 1px no-repeat; cursor: pointer; }
+    #time::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 3px rgba(245,215,154,.65); }
+    #time::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 3px rgba(245,215,154,.65); }
+    #nodes button { position: absolute; left: 0; top: 0; background: none; border: 0; border-radius: 50%; width: 52px; height: 52px; color: #EEF2F8; cursor: pointer; }
+    #core { position: absolute; left: 0; top: 0; width: 56px; height: 56px; background: none; border: 0; border-radius: 50%; cursor: pointer; }
+    #core:hover { box-shadow: 0 0 0 1px rgba(245,215,154,.55); } #core:focus-visible { outline: 2px solid #F5D79A; outline-offset: 2px; }
+    #orchestra { margin: auto; width: min(420px, calc(100vw - 48px)); padding: 1.6rem 1.7rem; color: #C6D0DF; background: #0B101C; border: 1px solid rgba(245,215,154,.3); border-radius: 14px; line-height: 1.6; }
+    #orchestra::backdrop { background: rgba(4,6,12,.72); } #orchestra h2 { font-family: 'Inter', system-ui, sans-serif; margin: 0 0 .7rem; color: #fff; font-weight: 300; font-size: 1.7rem; } #orchestra p { margin: 0 0 .8rem; }
+    #orchestra div { display: flex; align-items: center; gap: 1rem; margin-top: 1.2rem; } #orchestra form { margin: 0; }
+    #orchestra a, #orchestra button { display: inline-flex; align-items: center; min-height: 44px; font: 500 .92rem 'Inter', system-ui, sans-serif; cursor: pointer; }
+    #orchestra a { padding: 0 1.1rem; border-radius: 999px; background: #F5D79A; color: #0B101C; text-decoration: none; } #orchestra button { background: none; border: 0; color: #E2E8F0; padding: 0 .6rem; }
+    #talk { position: absolute; z-index: 3; right: 24px; top: 24px; bottom: 84px; width: 376px; display: flex; flex-direction: column; background: rgba(11,16,28,.98); border: 1px solid rgba(148,163,184,.24); border-radius: 14px; color: #D5DDEA; }
+    #talk[hidden], #talk [hidden] { display: none; }
+    #talk header { display: flex; align-items: center; justify-content: space-between; padding: .5rem .6rem .3rem 1.2rem; } #talk h2 { margin: 0; font-family: inherit; font-weight: 400; font-size: 1.3rem; color: #fff; }
+    #talk button { min-height: 44px; min-width: 44px; background: none; border: 0; color: #E2E8F0; font: inherit; font-size: .9rem; cursor: pointer; } #talk-close { font-size: 1.5rem !important; }
+    #talk-log { flex: 1; min-height: 0; overflow-y: auto; padding: .4rem 1.2rem 1rem; overscroll-behavior: contain; }
+    #talk-log > div { margin-bottom: 1rem; } #talk-log small { font-size: .78rem; color: #A9B6CA; } #talk-log .mine small { color: #FF9C98; } #talk-log .theirs small { color: #8ABAFF; }
+    #talk-log p { margin: .1rem 0 0; font-size: .93rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; } #talk-log .none { color: #A9B6CA; }
+    .talk-line { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 .6rem 0 1.2rem; border-top: 1px solid rgba(148,163,184,.16); } #talk-now { margin: 0; font-size: .84rem; color: #A9B6CA; font-variant-numeric: tabular-nums; } #talk-now.work { color: #A6EE86; } #talk-now.bad { color: #FFA6A2; }
+    #talk-form { display: grid; grid-template-columns: 1fr auto; gap: .5rem; align-items: end; padding: 0 .8rem .8rem 1.2rem; } #talk-form label { grid-column: 1 / -1; font-size: .8rem; color: #A9B6CA; }
+    #talk-text { width: 100%; resize: none; padding: .6rem .7rem; font: inherit; font-size: 1rem; line-height: 1.45; color: #fff; background: #060911; border: 1px solid rgba(148,163,184,.34); border-radius: 10px; }
+    #talk #talk-send { padding: 0 1rem; border-radius: 999px; background: #F5D79A; color: #0B101C; font-weight: 500; } #talk #talk-send:disabled { background: rgba(148,163,184,.2); color: #A9B6CA; cursor: default; }
+    #nodes span { position: absolute; left: 50%; top: 50%; font: 500 .8rem/1.2 'Inter', system-ui, sans-serif; white-space: nowrap; text-shadow: 0 0 8px #060911, 0 0 8px #060911, 0 0 4px #060911; transition: opacity .4s; }
+    #nodes .off span { opacity: .35; }
+    main :focus-visible { outline: 2px solid #F5E6BF; outline-offset: 2px; }
+    .after { padding: 3.6rem 0 5rem; background: linear-gradient(#060911, #0B1120); }
+    .uni-text .small { font-size: .84rem; color: #A9B6CA; margin-top: .7rem; }
+    .read-h { font-family: inherit; font-weight: 300; font-size: 2rem; letter-spacing: -.03em; color: #fff; }
+    .read { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 2rem; margin-top: 1.8rem; }
+    .read svg { display: block; width: 72px; height: 72px; margin-bottom: .8rem; }
+    .read dt { color: #fff; font-weight: 500; font-size: 1.1rem; margin-bottom: .3rem; } .read dd { line-height: 1.6; font-size: .95rem; }
+    .spaces { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2.6rem; margin: 3.8rem 0 4rem; border-top: 1px solid rgba(148,163,184,.16); padding-top: 2.6rem; }
+    .spaces h2 { font-family: inherit; font-weight: 300; font-size: 2rem; letter-spacing: -.03em; color: #fff; margin-bottom: .6rem; }
+    .spaces small { font-size: .9rem; letter-spacing: 0; color: #A9B6CA; }
+    .spaces p, .aims dd { line-height: 1.65; font-size: .98rem; }
+    .aims { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.8rem 2.6rem; border-top: 1px solid rgba(148,163,184,.16); padding-top: 2.4rem; }
+    .aims dt { color: #fff; font-weight: 500; margin-bottom: .2rem; }
+    @media (max-width: 1240px) { .uni-foot { flex-wrap: wrap; gap: 0 1.6rem; } #say { order: -1; flex: 0 0 100%; text-align: left; } .time { margin-left: auto; } .read { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 1000px) {
+      .uni { min-height: 640px; }
+      .uni::before, .uni::after { content: ''; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+      .uni::before { top: 0; height: 230px; background: linear-gradient(#060911 78%, transparent); } .uni::after { bottom: 0; height: 190px; background: linear-gradient(0deg, #060911 72%, transparent); }
+      .uni-text, .uni-foot { z-index: 2; }
+      .uni-text { width: auto; right: 24px; top: 24px; } .uni-text p { font-size: .92rem; line-height: 1.6; } .uni h1 { margin-bottom: .7rem; }
+      .talking .uni-text p, .talking .uni-foot { display: none; } .uni.talking::before { height: 90px; }
+      #talk { left: 12px; right: 12px; width: auto; top: 44%; bottom: 12px; }
+      .uni-foot { bottom: 8px; gap: .6rem; } .keys { gap: 0 1.1rem; flex: 0 0 100%; justify-content: space-between; } .time { flex: 0 0 100%; } #time { flex: 1; width: auto; } .time p { width: 96px; }
+      .keys button { flex-direction: column; justify-content: center; gap: .55rem; font-size: .78rem; padding: 0; } .keys i { width: 40px; }
+      #nodes span { font-size: .75rem; } #say { font-size: .8rem; min-height: 2.6em; line-height: 1.3; display: flex; align-items: flex-end; }
+      .read { gap: 1.8rem 1.4rem; }
+      .spaces, .aims { grid-template-columns: minmax(0,1fr); gap: 1.8rem; }
+    }
+  </style>
+</head>
+<body id="top" class="theme-cosmic">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K2KN9MNH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <!-- SHARED HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-bar">
+        <a href="/" class="nav-brand" aria-label="GMM Engineering Home">
+          <img src="/assets/logo-bare.png" alt="GMM Engineering">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="uni" id="uni" aria-labelledby="uni-h">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div id="nodes"></div>
+      <button type="button" id="core" aria-label="The sun: open the orchestra" aria-haspopup="dialog"></button>
+      <div class="uni-text">
+        <h1 id="uni-h" class="notranslate">CosmOS</h1>
+        <p>There is an internet, but there is no communication. That is the first thing we will weave, with threads we call <strong class="notranslate">TetherNet</strong>.</p>
+        <p class="small">A demonstration with example messages. The real talks run on our own computer.</p>
+      </div>
+      <div class="uni-foot">
+        <div class="keys" role="group" aria-label="Show or hide TetherNet threads">
+          <button type="button" data-k="two" aria-pressed="true"><i></i><span>Both ways</span></button>
+          <button type="button" data-k="out" aria-pressed="true"><i></i><span>From the centre</span></button>
+          <button type="button" data-k="in" aria-pressed="true"><i></i><span>To the centre</span></button>
+        </div>
+        <p id="say" aria-live="polite">Select a planet to read its messages.</p>
+        <div class="time"><label for="time">Time</label><input type="range" id="time" min="0" max="10" step="1" value="7"><p><b id="time-out"></b> <span id="time-n"></span></p></div>
+      </div>
+    </section>
+
+    <dialog id="orchestra" aria-labelledby="orch-h">
+      <h2 id="orch-h">The orchestra</h2>
+      <p>Agents split the work, discuss it and weigh each other's ideas. A person makes the choice.</p>
+      <p>It plays on its owner's own computer, so this link opens only there.</p>
+      <div><a href="http://127.0.0.1:8614/orkestra">Open the orchestra</a><form method="dialog"><button>Close</button></form></div>
+    </dialog>
+
+    <section class="after">
+      <div class="container">
+        <h2 class="read-h">How to read the sky</h2>
+        <dl class="read">
+          <div><dt><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#F5D79A" opacity=".16"/><circle cx="32" cy="32" r="11" fill="#FBE7BC"/></svg>The sun</dt><dd>The centre, where a person decides. It sends out one ripple for each message that leaves or arrives. Select it to meet the orchestra.</dd></div>
+          <div><dt><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="21" cy="34" r="11" fill="#FADE9F"/><circle cx="48" cy="34" r="7" fill="#DCE1EE"/></svg>Planets</dt><dd>Gold ones are AIs, silver ones are tools. The more a planet has spoken and heard, the bigger it is.</dd></div>
+          <div><dt><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-width="1.3"><circle cx="32" cy="32" r="16" stroke="#FF8A84" opacity=".6"/><circle cx="32" cy="32" r="27" stroke="#8ABAFF" opacity=".6"/></g><circle cx="32" cy="32" r="6" fill="#DCE1EE"/><g fill="#FF8A84"><circle cx="48" cy="32" r="4"/><circle cx="24" cy="46" r="3"/><circle cx="24" cy="18" r="2.2"/></g><g fill="#8ABAFF"><circle cx="32" cy="5" r="4"/><circle cx="55" cy="46" r="3"/><circle cx="9" cy="46" r="2.2"/></g></svg>Moons</dt><dd>Inner orbit: the last 3 messages received. Outer orbit: the last 3 sent. The newest is the brightest.</dd></div>
+          <div><dt><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#FFD6D0"><circle cx="12" cy="40" r="2.6"/><circle cx="33" cy="18" r="2"/><circle cx="52" cy="46" r="1.5"/></g><g fill="#D0E0FF"><circle cx="24" cy="50" r="1.6"/><circle cx="46" cy="26" r="2.6"/><circle cx="17" cy="17" r="1.4"/></g></svg>Stars</dt><dd>Past messages. When a fourth message comes, the oldest moon flies out and becomes a star. This sky is the memory.</dd></div>
+          <div><dt><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 32h56" stroke="#5B6880" stroke-width="1.5"/><path d="M32 24v16" stroke="#A9B6CA" stroke-width="1.5"/><circle cx="46" cy="32" r="6" fill="#fff"/></svg>Time</dt><dd>Bend it. Slow it, stop it, or run it back until stars return to their planets and the sky is empty. Speak in the past, and the future is written again.</dd></div>
+        </dl>
+        <div class="spaces">
+          <article><h2 class="notranslate">CosmOS <small>Ultr4I</small></h2><p>The planets and their moons. Ordered work under a person's control.</p></article>
+          <article><h2><span>Hybrid</span> <small class="notranslate">ProEnergIV</small></h2><p>The near stars. Recent memory that still keeps its orbit, a little looser each time.</p></article>
+          <article><h2 class="notranslate">ChaOS <small>PoliEnergIA</small></h2><p>The far stars. Old messages that have let go of their orbits, free to meet and become new ideas.</p></article>
+        </div>
+        <dl class="aims">
+          <div><dt>Memory of its own</dt><dd>Each agent keeps its memory in its own folder. Teams share a team memory.</dd></div>
+          <div><dt>Free within limits</dt><dd>Agents decide alone up to a set limit. Beyond it, they ask a person.</dd></div>
+          <div><dt>One machine or many</dt><dd>It should run fully on one computer, spread over several, and sync with the cloud.</dd></div>
+          <div><dt>No single AI vendor</dt><dd>The company keeps working when one AI model is replaced by another.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-wrap"><img src="/assets/logo-bare.png" alt="GMM Engineering"></div>
+          <p style="max-width: 36ch; font-size: 0.78rem; line-height: 1.68;">
+            GMM Engineering &mdash; led by Mehmet Murat G&uuml;ne&#351;, Engineering Systems Architect (ESA).
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/demo/">Demos Hub</a></li>
+            <li><a href="/contact/">Contact &amp; Billing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Live Portals</h4>
+          <ul class="footer-links">
+            <li><a href="/poweredby/yazem/">GMM &times; YAZEM (AI4LL) Space &#8599;</a></li>
+            <li><a href="https://apes.medscidiscovery.com/" target="_blank" rel="noopener noreferrer">APE Production &#8599;</a></li>
+            <li><a href="/poweredby/medscidiscovery/" target="_blank" rel="noopener noreferrer">MedSciDiscovery &#8599;</a></li>
+            <li><a href="/poweredby/subu/" target="_blank" rel="noopener noreferrer">SUB&Uuml; RSNA AI &#8599;</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <ul class="footer-links">
+            <li>Derince, Kocaeli, Turkey</li>
+            <li>Tax ID: 4340895768</li>
+            <li><a href="mailto:ai@gmmengineering.com">ai@gmmengineering.com</a></li>
+            <li><a href="https://wa.me/905369281587" target="_blank" rel="noopener noreferrer">+90 536 928 15 87</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <button type="button" id="active-build-btn" class="build-trigger" aria-haspopup="dialog" aria-controls="build-z-layer">
+            <span class="dot"></span>
+            <span>1220 V29 Catalyst</span>
+          </button>
+        </div>
+
+        <div class="footer-bottom-center">
+          <div id="offline-dock" class="offline-dock" title="Auto-pings main server every 3 minutes. Toggle right to run 100% from local cache.">
+            <span id="ping-dot" class="ping-dot checking"></span>
+            <span style="font-weight:700;">Offline Mode</span>
+            <button type="button" id="offline-switch" class="offline-switch" role="switch" aria-checked="false" aria-label="Toggle Local Offline Cache Mode">
+              <span class="knob"></span>
+            </button>
+            <span id="ping-status" class="offline-meta">Checking...</span>
+          </div>
+        </div>
+
+        <div class="footer-bottom-right">
+          <span>&copy; 2026 GMM Engineering. All rights not reserved.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ROLLING-10 BUILD INDEX MODAL -->
+  <div id="build-z-layer" class="z-layer-backdrop" role="dialog" aria-modal="true" aria-labelledby="z-layer-title">
+    <div class="z-layer-modal">
+      <div class="z-layer-head">
+        <h3 id="z-layer-title">Build Index &mdash; Rolling 10</h3>
+        <button type="button" id="z-layer-close" class="z-layer-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="z-version-list" class="z-version-list">
+        <p style="font-size:0.78rem;color:var(--ink-400);">Loading builds...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/gmm-shell.js"></script>
+  <script>
+(function () {
+  var boot = function () {
+  var $ = function (i) { return document.getElementById(i); }, TAU = Math.PI * 2;
+  var LIVE = window.COSMOS_CANLI || null; // set by the local program: real agents and real messages, nothing invented
+  // kind: two = both ways, out = from the centre, in = to the centre. ai: AI or tool. say = how often it speaks, relative to the others
+  var N = [
+    { n: 'Claude', k: 'two', ai: 1, say: 132 }, { n: 'Cloudflare', k: 'out', say: 48 }, { n: 'GitHub', k: 'two', say: 104 },
+    { n: 'Chrome DevTools', k: 'in', say: 40 }, { n: 'Google Workspace', k: 'two', say: 88 }, { n: 'Firebase', k: 'out', say: 36 },
+    { n: 'Context7', k: 'in', say: 56 }, { n: 'Gemini', k: 'two', ai: 1, say: 96 }];
+  if (LIVE) N = LIVE.gezegenler.map(function (p) { return { n: p.ad, k: 'two', ai: p.ai, say: 1, p: p }; });
+  var COL = { two: [123, 227, 82], out: [255, 112, 112], in: [112, 174, 255] };
+  var TINT = [[226, 230, 242], [250, 222, 160]]; // tool: silver, AI: gold
+  var MSG = { 1: [255, 138, 132], '-1': [138, 186, 255] }; // a message from the centre, a message to the centre
+  var rgba = function (c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a < 0 ? 0 : a).toFixed(3) + ')'; };
+  var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  var cv = $('sky'), g = cv.getContext('2d');
+  var W = 1, H = 1, ox = 0, oy = 0, sc = 1, ky = 1, small = false, last = 0, seen = true;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, show = { two: 1, out: 1, in: 1 };
+  var hot = -1, focus = -1, talking = -1, cam = { x: 0, y: 0, z: 1 }, par = { x: 0, y: 0, tx: 0, ty: 0 };
+
+  N.forEach(function (n, i) {
+    n.a = LIVE ? 170 + i * 62 : 128 + i * 40 + Math.pow(i, 1.3) * 2.5; n.e = .06 + (i * 5 % 4) * .035; n.b = n.a * Math.sqrt(1 - n.e * n.e) * .8;
+    n.tilt = -.32 + (i * 3 % 5) * .1; n.nu = n.nu0 = i * 2.39996 + 2.2 - 95 / Math.pow(n.a, 1.5) * 1021; n.w = 95 / Math.pow(n.a, 1.5); n.old = 0; n.r = 6; n.turn = 0; n.ai = n.ai || 0; n.tint = TINT[n.ai]; n.glow = 1; n.vis = 1; n.lx = 0; n.ly = 24; n.flash = 0;
+    n.log = { 1: [], '-1': [] }; n.box = { 1: [], '-1': [] }; // box: the last 3 received (inner shell) and the last 3 sent (outer shell), newest first
+    var b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.className = 'notranslate'; s.textContent = n.n; b.appendChild(s);
+    b.onclick = function () { focus = focus === i ? -1 : i; if (LIVE) talk(focus); else if (focus === i && show[n.k]) { send(i); say(n); } wake(); };
+    b.onmouseenter = b.onfocus = function () { hot = i; wake(); }; b.onmouseleave = b.onblur = function () { hot = -1; wake(); };
+    $('nodes').appendChild(b); n.el = b; n.sp = s;
+  });
+  var say = function (n) {
+    var got = 'Inner moons: last 3 received. ', gave = 'Outer moons: last 3 sent. ';
+    $('say').textContent = n.n + '. ' + (n.k !== 'in' ? got : '') + (n.k !== 'out' ? gave : '') + 'Bright stars: ' + n.old + ' past messages.';
+  };
+  // ---- Time. Everything in the sky follows from the clock T and the list of messages, so time can run both ways.
+  // A message leaves at t, travels for GO seconds, stays among the moons until three newer ones came, then becomes a star.
+  var GAP = 1.7, GO = 3.2, AGE = 1020, all = [], total = 0, T = LIVE ? 0 : 600 * GAP + 1;
+  N.forEach(function (n) { total += n.say; });
+  var add = function (i, t, way) {
+    var n = N[i], d = way || (n.k === 'out' ? 1 : n.k === 'in' ? -1 : (n.turn++ % 2 ? -1 : 1)), L = n.log[d];
+    var m = { i: i, d: d, t: t, at: d > 0 ? t + GO : t, p: L.length ? L[L.length - 1].p - TAU / 3 : i, q: L.length, h: rnd() * TAU, a: rnd() - .5, b: rnd() - .5, c: rnd() - .5, s: rnd(), r: .6 + rnd() * rnd() * 1.1, o: .4 + rnd() * .5 };
+    L.push(m); all.push(m); return m;
+  };
+  var fill = function () { // the messages to come: every planet gets its turn by how often it speaks
+    if (LIVE) return;
+    while (!all.length || all[all.length - 1].t < T + 2) {
+      var best = 0; N.forEach(function (n, i) { n.due = (n.due || 0) + n.say; if (n.due > N[best].due) best = i; }); N[best].due -= total;
+      add(best, all.length ? all[all.length - 1].t + GAP : 0);
+    }
+  };
+  var send = function (i) { // speaking in the past rewrites the future
+    var keep = function (m) { return m.t <= T; }; all = all.filter(keep);
+    N.forEach(function (n) { [1, -1].forEach(function (d) { n.log[d] = n.log[d].filter(keep); }); }); add(i, T + .01); fill();
+  };
+  var upTo = function (L, t, f) { var lo = 0, hi = L.length, m; while (lo < hi) { m = (lo + hi) >> 1; if (L[m][f] <= t) lo = m + 1; else hi = m; } return lo; };
+  var read = function () { // where every message is at time T
+    N.forEach(function (n) {
+      n.old = 0; n.flash = 0;
+      [1, -1].forEach(function (d) {
+        var L = n.log[d], c = upTo(L, T, 'at'); n.box[d] = []; for (var j = 0; j < 3 && j < c; j++) n.box[d].push(L[c - 1 - j]); n.old += Math.max(0, c - 3);
+        if (d > 0 && c) n.flash = Math.exp((L[c - 1].at - T) * 1.6);
+      });
+    });
+  };
+  var angle = function (n, t) { var M = n.nu0 + n.w * t, E = M, k; for (k = 0; k < 4; k++) E = M + n.e * Math.sin(E); return E; };
+
+  var sprite = function (c) {
+    var s = document.createElement('canvas'), x = s.getContext('2d'); s.width = s.height = 64;
+    var h = x.createRadialGradient(32, 32, 0, 32, 32, 32); h.addColorStop(0, rgba(c, .95)); h.addColorStop(.14, rgba(c, .5)); h.addColorStop(.42, rgba(c, .13)); h.addColorStop(1, rgba(c, 0));
+    x.fillStyle = h; x.fillRect(0, 0, 64, 64); return s;
+  };
+  var SP = { two: sprite(COL.two), out: sprite(COL.out), in: sprite(COL.in), gold: sprite([255, 226, 160]), white: sprite([255, 255, 255]), 1: sprite(MSG[1]), '-1': sprite(MSG['-1']) };
+  TINT.forEach(function (c, i) { SP['p' + i] = sprite(c); });
+  var glow = function (s, x, y, r, a) { if (a <= 0) return; g.globalAlpha = Math.min(1, a); g.drawImage(SP[s], x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; };
+  var dot = function (x, y, r) { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+
+  var size = function () {
+    var r = $('uni').getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; small = W <= 1000;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0);
+    var top = small ? 225 : 20, bot = small ? 172 : 76, left = small ? 0 : 330, right = LIVE && talking >= 0 && !small ? 400 : 0, aw = W - left - right - 28, ah = H - top - bot, M = N[N.length - 1].a * 1.04;
+    if (small && talking >= 0) { top = 90; ah = H * .44 - top; }
+    ox = left + (W - left - right) / 2; oy = top + ah / 2; ky = small ? Math.max(.85, Math.min(1.25, ah / aw * 1.05)) : 1;
+    sc = Math.min(aw / 2 / M, ah / 2 / (M * .86 * ky));
+  };
+  var orb = function (a, b, off, tilt, nu) { var x = Math.cos(nu) * a - off, y = Math.sin(nu) * b, c = Math.cos(tilt), s = Math.sin(tilt); return [x * c - y * s, (x * s + y * c) * ky]; };
+  var S = function (p, depth) { var z = sc * cam.z, q = depth || 1; return [ox + (p[0] - cam.x) * z + par.x * q, oy + (p[1] - cam.y) * z + par.y * q]; };
+  // the sky is far away, so the camera hardly moves it
+  var far = function (p, q) { var z = sc * (1 + (cam.z - 1) * .1); return [ox + (p[0] - cam.x * .12) * z + par.x * q, oy + (p[1] - cam.y * .12) * z + par.y * q]; };
+  var pos = function (n, nu) { return S(orb(n.a, n.b, n.a * n.e * .6, n.tilt, nu)); };
+
+  // one hair of a thread. t = 0 at the star, 1 at the planet
+  var hair = function (n, i, t, k) {
+    var dx = n.x - C[0], dy = n.y - C[1], L = Math.hypot(dx, dy) || 1, env = Math.sin(Math.PI * t), f = Math.min(1, L / 260);
+    var bow = env * L * .16 * (i % 2 ? 1 : -1) + env * f * 9 * Math.sin(T * .22 + i * 1.7);
+    var wv = env * f * (Math.sin(t * (4 + k % 3 * 1.7) + T * (.16 + k * .025) + k * 2.1 + i) * (3 + k * 1.5));
+    var o = bow + wv; return [C[0] + dx * t - dy / L * o, C[1] + dy * t + dx / L * o];
+  };
+  var C = [0, 0], HAIRS = 7;
+
+  var thread = function (n, i) {
+    var c = COL[n.k], v = n.vis * n.glow; if (v < .02) return;
+    var hl = g.createLinearGradient(C[0], C[1], n.x, n.y), lo = .14, hi = .8, k, t, p;
+    hl.addColorStop(0, rgba(c, v * (n.k === 'out' ? lo : hi))); hl.addColorStop(.5, rgba(c, v * (n.k === 'two' ? .24 : .3))); hl.addColorStop(1, rgba(c, v * (n.k === 'in' ? lo : hi)));
+    g.strokeStyle = hl;
+    for (k = 0; k < HAIRS; k++) {
+      g.lineWidth = k ? .55 : 1.05; g.globalAlpha = k ? .85 - k * .075 : 1; g.beginPath();
+      for (t = 0; t <= 1.001; t += .025) { p = hair(n, i, Math.min(1, t), k); t ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
+      g.stroke();
+    }
+    g.globalAlpha = 1;
+    // grains of light always drift the way the thread speaks
+    for (k = 0; k < 12; k++) {
+      var fwd = n.k === 'out' || (n.k === 'two' && k % 2), u = (T * (.045 + k % 3 * .009) + k / 12 * 1.0 + i * .13) % 1; t = fwd ? u : 1 - u;
+      p = hair(n, i, t, k % HAIRS); var f = Math.sin(Math.PI * u) * v; glow(n.k, p[0], p[1], 5, f * .75); g.fillStyle = 'rgba(255,255,255,' + (f * .85).toFixed(3) + ')'; dot(p[0], p[1], .75);
+    }
+    // a fine tip where the message arrives
+    var tip = function (from, to) {
+      var a = hair(n, i, from, 0), b = hair(n, i, to, 0), h = Math.atan2(b[1] - a[1], b[0] - a[0]), s = 6.5;
+      g.strokeStyle = rgba(c, v); g.lineWidth = 1.2; g.beginPath(); g.moveTo(b[0] - Math.cos(h - .5) * s, b[1] - Math.sin(h - .5) * s); g.lineTo(b[0], b[1]); g.lineTo(b[0] - Math.cos(h + .5) * s, b[1] - Math.sin(h + .5) * s); g.stroke();
+    };
+    var D = Math.hypot(n.x - C[0], n.y - C[1]) || 1, e1 = Math.min(.36, ((n.r + 17) * n.z + 3) / D), e0 = Math.min(.4, (R * 1.7) / D);
+    if (n.k !== 'in') tip(1 - e1 - .03, 1 - e1); if (n.k !== 'out') tip(e0 + .03, e0);
+  };
+  var R = 20;
+
+  var soft = 1; // fast time dims the short events, so nothing flickers
+  var star = function () {
+    var s, k, a, x = C[0], y = C[1];
+    for (k = upTo(all, T, 't') - 1; k >= 0 && all[k].t > T - GO - 4; k--) { // one ripple for each message that leaves or reaches the centre
+      var w = all[k], ph = (T - w.t - (w.d > 0 ? 0 : GO)) / 4; if (ph < 0 || ph >= 1) continue; var rr = R * (1.3 + ph * 3.4); g.strokeStyle = rgba(COL[N[w.i].k], Math.sin(ph * Math.PI) * .34 * soft * N[w.i].vis); g.lineWidth = .8; g.beginPath();
+      for (s = 0; s <= 60; s++) { a = s / 60 * TAU; var q = rr * (1 + .04 * Math.sin(a * 2 + T * .4 + k * 2) + .02 * Math.cos(a * 3 - T * .3)); s ? g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q * .94) : g.moveTo(x + Math.cos(a) * q, y + Math.sin(a) * q * .94); } g.stroke();
+    }
+    glow('gold', x, y, R * 5.2, .5 + .06 * Math.sin(T * .8)); glow('white', x, y, R * 2.3, .5);
+    var h = g.createRadialGradient(x - R * .2, y - R * .2, 0, x, y, R); h.addColorStop(0, '#FFFDF4'); h.addColorStop(.35, 'rgba(255,236,190,.92)'); h.addColorStop(.8, 'rgba(196,150,84,.5)'); h.addColorStop(1, 'rgba(255,240,205,.85)');
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = h; dot(x, y, R); g.globalCompositeOperation = 'lighter';
+    for (k = 0; k < 3; k++) { g.save(); g.translate(x, y); g.rotate(T * (k % 2 ? -.12 : .15) + k * 1.05); g.strokeStyle = 'rgba(255,255,255,.34)'; g.lineWidth = .7; g.beginPath(); g.ellipse(0, 0, R * .86, R * (.3 + k * .14), 0, 0, TAU); g.stroke(); g.restore(); }
+    for (s = 0; s < 40; s++) { a = s / 40 * TAU; var fl = .5 + .5 * Math.sin(a * 2 - T * .5) * Math.cos(a * 3 + T * .3); g.strokeStyle = 'rgba(255,246,220,' + (.2 + fl * .65).toFixed(2) + ')'; g.lineWidth = .8 + fl * 1.2; g.beginPath(); g.arc(x, y, R * (1.03 + fl * .03), a, a + TAU / 40 * 1.1); g.stroke(); }
+  };
+
+  var planet = function (n, i) {
+    var z = n.z, r = n.r * z, c = n.tint, v = .35 + .65 * n.vis * (.45 + .55 * n.glow), s, p, q;
+    // path ahead, then the wake behind
+    g.strokeStyle = rgba(c, .11 * v); g.lineWidth = .7; g.setLineDash([2, 7]); g.beginPath();
+    for (s = 0; s <= 60; s++) { p = pos(n, n.nu + s / 60 * TAU * .84); s ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke(); g.setLineDash([]); g.lineCap = 'butt';
+    for (s = 0; s < 26; s++) { p = pos(n, n.nu - s / 26 * .8); q = pos(n, n.nu - (s + 1) / 26 * .8); var f = Math.pow(1 - s / 26, 2); g.strokeStyle = rgba(c, f * .42 * v); g.lineWidth = Math.max(.4, r * .5 * f); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); }
+    glow('p' + n.ai, n.x, n.y, r * 4.2, (.42 + n.flash * .5 * soft) * v); if (n.flash > .02) glow(n.k, n.x, n.y, r * 6, n.flash * .8 * soft);
+    [1, -1].forEach(function (d) {
+      var A = (n.r + (d > 0 ? 8 : 15.5)) * z, q = .8, tl = d > 0 ? -.5 : .35, mc = MSG[d], B = n.box[d]; if (!B.length) return;
+      g.strokeStyle = rgba(mc, (.13 + (cam.z - 1) * .16) * v); g.lineWidth = .6; g.beginPath(); g.ellipse(n.x, n.y, A, A * q, tl, 0, TAU); g.stroke();
+      var w = function (u) { var cx = Math.cos(u) * A, sy = Math.sin(u) * A * q; return [n.x + cx * Math.cos(tl) - sy * Math.sin(tl), n.y + cx * Math.sin(tl) + sy * Math.cos(tl)]; };
+      B.forEach(function (m, j) { // the newest is the brightest
+        var u = m.p + T * (d > 0 ? .34 : .24), f = (1 - j * .27) * v * Math.min(1, (T - m.at) * 1.4 + .05), o = w(u), s;
+        for (s = 0; s < 6; s++) { var a = w(u - s * .1), b = w(u - (s + 1) * .1); g.strokeStyle = rgba(mc, .55 * f * Math.pow(1 - s / 6, 2)); g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+        glow(d, o[0], o[1], (7 - j * 1.4) * Math.sqrt(z), f * .8); g.fillStyle = rgba([255, 246, 244], f); dot(o[0], o[1], (1.7 - j * .35) * Math.sqrt(z));
+      });
+    });
+    g.strokeStyle = rgba(c, .26 * v); g.lineWidth = .8; g.beginPath(); g.arc(n.x, n.y, r * 1.5, 0, TAU); g.stroke();
+    // lit from the star
+    var an = Math.atan2(C[1] - n.y, C[0] - n.x), h = g.createRadialGradient(n.x + Math.cos(an) * r * .55, n.y + Math.sin(an) * r * .55, 0, n.x, n.y, r * 1.15);
+    h.addColorStop(0, rgba([Math.min(255, c[0] + 12), Math.min(255, c[1] + 14), Math.min(255, c[2] + 16)], v)); h.addColorStop(.45, rgba([c[0] * .5, c[1] * .5, c[2] * .56], v)); h.addColorStop(1, '#0B101E');
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = h; dot(n.x, n.y, r); g.strokeStyle = rgba(c, .75 * v); g.lineWidth = .9; g.beginPath(); g.arc(n.x, n.y, r, 0, TAU); g.stroke(); g.globalCompositeOperation = 'lighter';
+  };
+
+  var moonAt = function (n, m) {
+    var d = m.d, A = (n.r + (d > 0 ? 8 : 15.5)) * n.z, tl = d > 0 ? -.5 : .35, u = m.p + T * (d > 0 ? .34 : .24), x = Math.cos(u) * A, y = Math.sin(u) * A * .8;
+    return [n.x + x * Math.cos(tl) - y * Math.sin(tl), n.y + x * Math.sin(tl) + y * Math.cos(tl)];
+  };
+  var comet = function (m) {
+    var n = N[m.i], v = n.vis * soft, x = (T - m.t) / GO; if (v < .05 || x < 0 || x > 1) return; var e = x * x * (3 - 2 * x), k, p;
+    for (k = 16; k >= 0; k--) { var u = Math.max(0, e - k * .011), t = m.d > 0 ? u : 1 - u, f = 1 - k / 17; p = hair(n, m.i, t, 0); glow(n.k, p[0], p[1], 3 + 9 * f, f * .5 * v); }
+    glow('white', p[0], p[1], 8, .95 * v); g.fillStyle = '#fff'; dot(p[0], p[1], 1.7);
+  };
+
+  // each name takes the calmest free side of its planet
+  var names = function (ease) {
+    $('core').style.transform = 'translate(' + (C[0] - 28).toFixed(1) + 'px,' + (C[1] - 28).toFixed(1) + 'px)';
+    var used = [[C[0] - R * 1.6, C[1] - R * 1.6, C[0] + R * 1.6, C[1] + R * 1.6]];
+    N.forEach(function (n) { var r = (n.r + 12) * n.z; used.push([n.x - r, n.y - r, n.x + r, n.y + r]); });
+    if (!small) used.push([0, 0, Math.min(W * .27, 390), 300]); else used.push([0, 0, W, 190]);
+    N.forEach(function (n) {
+      var w = n.lw || (n.lw = n.sp.offsetWidth), r = (n.r + 15.5) * n.z + 11, best = null, bs = 1e9;
+      [[0, r], [0, -r], [w / 2 + r - 3, 0], [-w / 2 - r + 3, 0], [w / 2 + r * .6, r * .8], [-w / 2 - r * .6, r * .8]].forEach(function (o, j) {
+        var x = n.x + o[0], y = n.y + o[1], A = [x - w / 2 - 3, y - 9, x + w / 2 + 3, y + 9], s = j * 6 + (n.side === j ? -40 : 0);
+        used.forEach(function (B) { var ix = Math.min(A[2], B[2]) - Math.max(A[0], B[0]), iy = Math.min(A[3], B[3]) - Math.max(A[1], B[1]); if (ix > 0 && iy > 0) s += 60 + ix * iy; });
+        if (A[0] < 6 || A[2] > W - 6) s += 900; if (s < bs) { bs = s; best = [o, A, j]; }
+      });
+      n.side = best[2]; used.push(best[1]); n.lx += (best[0][0] - n.lx) * ease; n.ly += (best[0][1] - n.ly) * ease;
+      n.el.style.transform = 'translate(' + (n.x - 26).toFixed(1) + 'px,' + (n.y - 26).toFixed(1) + 'px)';
+      n.sp.style.transform = 'translate(-50%,-50%) translate(' + n.lx.toFixed(1) + 'px,' + n.ly.toFixed(1) + 'px)';
+      n.el.classList.toggle('off', n.vis * n.glow < .5);
+    });
+  };
+
+  var draw = function (dt) {
+    fill(); read();
+    var e = dt && !calm ? 1 - Math.exp(-dt * 3) : 1, F = focus >= 0 ? N[focus] : null, tz = F ? (LIVE ? 1.35 : small ? 2 : 2.3) : 1, near = LIVE ? .5 : .8, tx = 0, ty = 0;
+    N.forEach(function (n) { n.nu = angle(n, T); });
+    if (F) { var fp = orb(F.a, F.b, F.a * F.e * .6, F.tilt, F.nu); tx = fp[0] * near; ty = fp[1] * near; }
+    cam.x += (tx - cam.x) * e; cam.y += (ty - cam.y) * e; cam.z += (tz - cam.z) * e; par.x += (par.tx - par.x) * e; par.y += (par.ty - par.y) * e;
+    C = S([0, 0]); R = (small ? 15 : 19) * Math.sqrt(cam.z);
+    var act = hot >= 0 ? hot : focus;
+    N.forEach(function (n, i) { var p = pos(n, n.nu); n.x = p[0]; n.y = p[1]; n.z = (small ? .82 : Math.max(.95, Math.min(1.35, sc * .95))) * Math.pow(cam.z, .8); n.vis += (show[n.k] * (n.p && !n.p.hazir ? .35 : 1) - n.vis) * e; n.glow += ((act < 0 || act === i ? 1 : .3) - n.glow) * e; n.r = 6 + Math.sqrt(n.old) * .42; });
+
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = '#060911'; g.fillRect(0, 0, W, H);
+    var neb = function (x, y, r, c) { var h = g.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, c); h.addColorStop(1, 'rgba(6,9,17,0)'); g.fillStyle = h; g.fillRect(0, 0, W, H); };
+    neb(C[0], C[1], H * .55, 'rgba(120,92,48,.13)');
+    g.globalCompositeOperation = 'lighter';
+    for (var q = upTo(all, T, 't') - 1; q >= 0 && all[q].t > T - AGE - 240; q--) {
+      var s = all[q], n = N[s.i], L = n.log[s.d], third = L[s.q + 3]; if (!third || third.at > T) continue;
+      var u = Math.min(1.2, (T - s.t) / AGE), w = Math.pow(Math.min(1, u), 1.3), a = 455 + Math.pow(u, 1.4) * 640 + s.a * 60 * w;
+      var p = far(orb(a, a * (.8 + s.b * .5 * w), 0, -.12 + s.c * 2 * w, s.h * 7 + T * (s.s < w * .4 ? -1 : 1) * (.004 + s.s * .006)), .4 + u * .8), z = 1, fly = Math.min(1, (T - third.at) / 6);
+      if (fly < 1) { var f = fly * fly * (3 - 2 * fly), o = moonAt(n, s); p = [o[0] + (p[0] - o[0]) * f, o[1] + (p[1] - o[1]) * f]; z = 2 - f; }
+      if (p[0] < 0 || p[0] > W || p[1] < 0 || p[1] > H) continue;
+      var own = act === s.i, v = n.vis * (act < 0 ? 1 : own ? 1.7 : .3) * s.o * (.8 + .2 * Math.sin(T * .8 + s.h)) * Math.min(1, (1.2 - u) * 8); if (v < .02) continue;
+      if (own || fly < 1) glow(s.d, p[0], p[1], 7 * z, .55 * n.vis * (own ? 1 : soft));
+      g.fillStyle = rgba(s.d > 0 ? [255, 214, 208] : [208, 224, 255], Math.min(1, v)); dot(p[0], p[1], s.r * z * (own ? 1.25 : 1));
+    }
+    N.forEach(thread); star(); N.forEach(planet); for (q = upTo(all, T, 't') - 1; q >= 0 && all[q].t > T - GO; q--) comet(all[q]); names(dt ? 1 - Math.exp(-dt * 4) : 1);
+  };
+
+  var SPEED = [-16, -6, -3, -1, -.3, 0, .3, 1, 3, 6, 16], rate = calm ? 0 : 1, want = rate, idle = 0, run = false, shown = '';
+  var tell = function () {
+    var c = Math.abs(want), t = want === 0 ? 'still' : (want < 0 ? 'back ' : '') + c + '\u00d7', all1 = upTo(all, T, 't') + ' messages'; $('time').setAttribute('aria-valuetext', want === 0 ? 'time stands still' : c + ' times ' + (want < 0 ? 'backwards' : 'forwards'));
+    if (shown !== t + all1) { shown = t + all1; $('time-out').textContent = t; $('time-n').textContent = all1; }
+  };
+  var bend = function (v) { want = v; $('time').value = SPEED.indexOf(v); wake(); tell(); };
+  var loop = function (now) {
+    if (!seen) { run = false; return; }
+    var dt = last ? Math.min(.05, (now - last) / 1000) : .016; last = now;
+    rate += (want - rate) * (calm ? 1 : 1 - Math.exp(-dt * 4)); if (Math.abs(want - rate) < .004) rate = want;
+    T += dt * rate * (!LIVE && (hot >= 0 || focus >= 0) ? .45 : 1); // near a planet, time slows down
+    if (T <= 0) { T = 0; rate = 0; bend(0); }
+    soft = Math.min(1, 3 / Math.max(1, Math.abs(rate))); draw(dt); tell();
+    idle = rate === 0 && want === 0 ? idle + dt : 0; if (idle > 2.5) { run = false; return; }
+    requestAnimationFrame(loop);
+  };
+  var wake = function () { idle = 0; if (!run) { run = true; last = 0; requestAnimationFrame(loop); } };
+  $('time').addEventListener('input', function () { bend(SPEED[+this.value]); });
+  var core = $('core'), orch = $('orchestra'); // the sun opens the orchestra
+  core.addEventListener('click', function () { orch.showModal(); });
+  orch.addEventListener('click', function (e) { if (e.target === orch) orch.close(); });
+  document.querySelector('.keys').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; var k = b.dataset.k; show[k] = show[k] ? 0 : 1; b.setAttribute('aria-pressed', !!show[k]); wake(); });
+  cv.addEventListener('click', function () { focus = -1; if (LIVE) talk(-1); wake(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && focus >= 0) { var was = focus; focus = -1; if (LIVE) { talk(-1); N[was].el.focus(); hot = -1; } wake(); } });
+  $('uni').addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || calm || (rate === 0 && want === 0)) return; par.tx = (.5 - e.clientX / W) * 16; par.ty = (.5 - e.clientY / H) * 12; });
+  if (document.fonts) document.fonts.ready.then(function () { N.forEach(function (n) { n.lw = 0; }); wake(); });
+  // ---- Live talk. The local program answers; this page only shows what really happened.
+  var chat = $('talk'), seenId = 0, busy = 0, timer = 0, down = false, sending = false;
+  var el = function (tag, cls, text) { var x = document.createElement(tag); x.className = cls; x.textContent = text; return x; };
+  var row = function (m) { var n = N[m.i], b = el('div', m.yon > 0 ? 'mine' : 'theirs', ''); b.appendChild(el('small', '', (m.yon > 0 ? 'Sen' : n.n) + ' ' + m.saat)); b.appendChild(el('p', '', m.metin)); return b; };
+  var status = function () {
+    if (talking < 0) return; var n = N[talking], p = n.p, t = $('talk-now'), text, bad = false;
+    if (down) { text = 'Program cevap vermiyor. Orkestra penceresi açık mı? Yeniden deniyorum.'; bad = true; }
+    else if (sending) text = 'Gönderiliyor...';
+    else if (!p.hazir) { text = 'Bağlı değil: ' + (p.neden || 'neden bilinmiyor'); bad = true; }
+    else if (n.err) { text = n.err; bad = true; }
+    else if (p.durum) text = p.durum + ', ' + Math.round(p.sn) + ' sn';
+    else if (p.hata) { text = 'Cevap gelmedi: ' + p.hata; bad = true; }
+    else text = 'Hazır. Yazabilirsin.';
+    if (t.textContent !== text) t.textContent = text; t.className = bad ? 'bad' : p.durum || sending ? 'work' : '';
+    $('talk-send').disabled = down || sending || !p.hazir || !!p.durum; $('talk-stop').hidden = !p.durum || down;
+  };
+  var talk = function (i) {
+    talking = i; chat.hidden = i < 0; $('uni').classList.toggle('talking', i >= 0); if (i >= 0) {
+      var n = N[i], L = $('talk-log'); $('talk-h').textContent = n.n; L.textContent = '';
+      n.msgs.forEach(function (m) { L.appendChild(row(m)); }); if (!n.msgs.length) L.appendChild(el('p', 'none', 'Henüz konuşmadınız. İlk mesajı sen yaz.'));
+      L.scrollTop = L.scrollHeight; status(); $('talk-text').value = n.draft || ''; $('talk-text').focus(); clearTimeout(timer); poll();
+    }
+    size();
+  };
+  var take = function (d, first) {
+    d.gezegenler.forEach(function (p) { N.forEach(function (n) { if (n.n === p.ad) n.p = p; }); });
+    var fresh = d.mesajlar.filter(function (m) { return m.id > seenId; }); if (!fresh.length) return;
+    if (!first && (want !== 1 || T < now())) { if (T < now()) T = now(); if (want !== 1) { rate = calm ? 0 : 1; bend(calm ? 0 : 1); } } // a real message brings you back to the present
+    fresh.forEach(function (m) {
+      seenId = m.id; var i = N.findIndex(function (n) { return n.n === m.kim; }); if (i < 0) return; m.i = i; N[i].msgs.push(m);
+      var before = all.length ? all[all.length - 1].t : 0; add(i, first ? before + GAP : Math.max(T + .01, before + .4), m.yon);
+      if (!first && talking === i) { var L = $('talk-log'), end = L.scrollHeight - L.scrollTop - L.clientHeight < 80, none = L.querySelector('.none'); if (none) none.remove(); L.appendChild(row(m)); if (end || m.yon > 0) L.scrollTop = L.scrollHeight; }
+    });
+    if (calm && !first) { T = now() + GO + 1; } wake(); if (calm) draw(0);
+  };
+  var now = function () { return all.length ? all[all.length - 1].t : 0; };
+  var ask = function (path, body) {
+    var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, 8000);
+    return fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Orkestra': LIVE.jeton }, body: JSON.stringify(body), signal: stop.signal } : { cache: 'no-store', signal: stop.signal })
+      .then(function (r) { return r.json(); }).finally(function () { clearTimeout(t); });
+  };
+  var poll = function () {
+    if (busy) return; busy = 1;
+    ask('/evren?sonra=' + seenId).then(function (d) { down = false; take(d); }, function () { down = true; }).then(function () {
+      busy = 0; status(); clearTimeout(timer); timer = setTimeout(poll, talking >= 0 || N.some(function (n) { return n.p.durum; }) ? 1000 : 5000);
+    });
+  };
+  if (LIVE) {
+    N.forEach(function (n) { n.msgs = []; }); take({ gezegenler: LIVE.gezegenler, mesajlar: LIVE.mesajlar }, true); T = now() + (all.length ? GO + 1 : 0); all.length || (T = 1);
+    var post = function () {
+      var i = talking, n = N[i], text = $('talk-text').value.trim(); if (!text || $('talk-send').disabled) return;
+      sending = true; n.err = ''; status();
+      ask('/konus', { kim: n.n, metin: text }).then(function (d) { if (d.hata) n.err = 'Gönderilemedi: ' + d.hata; else { n.draft = ''; if (talking === i) $('talk-text').value = ''; } }, function () { n.err = 'Gönderilemedi: program cevap vermedi. Yazdığın duruyor.'; })
+        .then(function () { sending = false; status(); clearTimeout(timer); poll(); });
+    };
+    $('talk-form').addEventListener('submit', function (e) { e.preventDefault(); post(); });
+    $('talk-text').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); post(); } });
+    $('talk-text').addEventListener('input', function () { if (talking >= 0) N[talking].draft = this.value; });
+    $('talk-stop').addEventListener('click', function () { this.hidden = true; ask('/konus-dur', { kim: N[talking].n }).catch(function () {}).then(function () { poll(); }); });
+    $('talk-close').addEventListener('click', function () { var i = focus; focus = -1; talk(-1); if (i >= 0) { N[i].el.focus(); hot = -1; } wake(); });
+    timer = setTimeout(poll, 1000);
+  }
+  size(); draw(0); bend(want);
+  new ResizeObserver(function () { size(); N.forEach(function (n) { n.lw = 0; }); draw(0); }).observe($('uni'));
+  new IntersectionObserver(function (e) { var was = seen; seen = e[0].isIntersecting; if (seen && !was) wake(); }).observe($('uni'));
+  };
+  if (!window.COSMOS_CANLI) { boot(); return; }
+  // Local program: first read who is really there and what was really said.
+  var note = document.getElementById('say'), join = function () {
+    note.textContent = 'Programa bağlanıyor...';
+    fetch('/evren', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      window.COSMOS_CANLI.gezegenler = d.gezegenler; window.COSMOS_CANLI.mesajlar = d.mesajlar; note.textContent = 'Konuşmak için bir gezegene tıkla.'; return true;
+    }).catch(function () { note.textContent = 'Program cevap vermiyor. 3 saniye sonra yeniden deniyorum.'; setTimeout(join, 3000); }).then(function (ok) { if (ok) boot(); });
+  };
+  join();
+})();
+  </script>
+</body>
+</html>
