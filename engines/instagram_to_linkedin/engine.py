@@ -116,7 +116,7 @@ def create_queue_sample(config: EngineConfig) -> Path:
         "caption": (
             "🛰️ AI4LL — Herkes İçin Yapay Zekâ başlıyor!\n\n"
             "GMM Engineering × SUBÜ YAZEM iş birliğiyle hazırladığımız ücretsiz uygulamalı "
-            "yapay zekâ seminer serisi her Salı 10:00–12:00 arasında Sakarya YAZEM Oda 110-A'da.\n\n"
+            "yapay zekâ seminer serisi Sakarya YAZEM Oda 110-A'da. Gün, 15 Şubat 2027'den sonra duyurulacak.\n\n"
             "#AI4LL #GMMEngineering #SUBUYAZEM #YapayZeka"
         ),
         "media_type": "TEXT",

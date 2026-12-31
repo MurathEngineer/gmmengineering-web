@@ -34,7 +34,7 @@ Current site build: **`1220 V29 Catalyst`** (from `dist/versions/versions.json`)
 | B2B Voice AI (Echo) | Browser demo, optional n8n bridge | This repository, `dist/demo/index.html` and `n8n/` |
 | Hotdog H.A.W.X. UAV | Browser simulator | Simulator here; companion code is in a private repository |
 
-Details for each system: [docs/MODULES.md](docs/MODULES.md). What evidence supports each published number: [docs/EVIDENCE.md](docs/EVIDENCE.md).
+How-to recipes with code: [docs/GUIDES.md](docs/GUIDES.md). Details for each system: [docs/MODULES.md](docs/MODULES.md). What evidence supports each published number: [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
 ## Quick start
 

@@ -36,7 +36,7 @@ This describes the portal version in this repository; the [live page differs](..
 - **Inputs:** `ai4ll-curriculum.js`, `ai4ll-lessons.js`, visitor clicks.
 - **Outputs:** lesson panels, illustrations, and a live state that `assist.html` follows.
 - **Dependencies:** `/api/yazem-live`. Its Worker source is not in this repository. The schedule poll (`/api/yazem-poll`) has been off the page since 31 December 2026.
-- **Deployment:** static files in `dist/poweredby/yazem/`.
+- **Deployment:** a Cloudflare Worker serves `dist/poweredby/yazem/` from the `main` branch, so a push publishes it.
 - **Verification:** load the dataset in Node and count it:
 
 ```bash

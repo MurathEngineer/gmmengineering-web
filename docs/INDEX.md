@@ -5,6 +5,7 @@
 | What does GMM Engineering build, and what is operational? | [README](../README.md) |
 | How do the parts fit together? | [ARCHITECTURE](../ARCHITECTURE.md) |
 | What does one system do, and where is its code? | [MODULES](MODULES.md) |
+| How do I add a demo module, a lesson, a post or a page? | [GUIDES](GUIDES.md) |
 | Which endpoints, data files and browser globals exist? | [API](API.md) |
 | Is a published metric supported, and can I reproduce it? | [EVIDENCE](EVIDENCE.md) |
 | How do I change or check the site? | [CONTRIBUTING](../CONTRIBUTING.md) |

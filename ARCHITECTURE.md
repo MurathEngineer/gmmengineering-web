@@ -57,7 +57,7 @@ Compare with the live file before uploading a page, so a newer one is not overwr
 
 ### Demos hub routing
 
-`dist/demo/index.html` holds every module as a `<section id="pane-NAME">`. The `MODULES` object defines the label and external link of each. The hash selects one, for example `/demo/#rsna`. Module names: `overview`, `ape`, `medscidiscovery`, `rsna`, `voice`, `yazem`, `vns`, `eliksiva`, `catalogue`, `hotdog`.
+`dist/demo/index.html` holds every module as a `<section id="pane-NAME">`. The `MODULES` object defines the label and external link of each. The hash selects one, for example `/demo/#rsna`. Module names: `overview`, `ape`, `medscidiscovery`, `rsna`, `voice`, `yazem`, `vns`, `eliksiva`, `catalogue`, `hotdog`, `cosmos`. To add one, see [GUIDES](docs/GUIDES.md#add-a-module-to-the-demos-hub).
 
 ### Versions and caching
 
@@ -99,4 +99,4 @@ Three implementations of one job exist: the Python engine (full media support), 
 
 ## Deployment
 
-There is no deployment workflow in this repository. `dist/` is uploaded to the host's `public_html/` by hand over FTP. The Worker is deployed with Wrangler. The only GitHub Actions workflow runs the social sync and its unit tests.
+There is no deployment workflow in this repository. `dist/` is uploaded to the host's `public_html/` by hand over FTP, except `/poweredby/yazem/`: a Cloudflare Worker serves that path from the `main` branch on GitHub, so a push publishes it. Steps: [GUIDES](docs/GUIDES.md#publish-a-page). The Worker is deployed with Wrangler. The only GitHub Actions workflow runs the social sync and its unit tests.
