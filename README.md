@@ -1,33 +1,76 @@
-# GMM Engineering — Official Web Architecture & AI4LL Orbital Space Explorer
+# GMM Engineering: website, live demos and automation
 
-**Live Production:** https://gmmengineering.com/  
-**SUBÜ BMM 517 × GMM Engineering — MR4I Knee MRI Jubilee:** https://gmmengineering.com/poweredby/subu/  
-**SUBÜ YAZEM × GMM Engineering — AI4LL Explorer:** https://gmmengineering.com/poweredby/yazem/  
-**Current Build:** `1213 V24 Aurora`  
-**Stewardship:** *AI-Operated · Human-in-the-Loop (FDE — M. Murat Güneş)*
+Source of **https://gmmengineering.com/**, the site of GMM Engineering (M. Murat Güneş, Sakarya, Türkiye). It holds a static site with interactive demos, a small Cloudflare Worker, a Python Instagram-to-LinkedIn sync engine, and two n8n workflows.
 
-## Architecture Highlights
-- **Alphabet-Style 3-Tier Corporate Site** (`dist/`):
-  - `/` — Overview & Parent Engineering Group
-  - `/services/` — Core Engineering Capabilities & Enterprise References
-  - `/demo/` — Interactive Modular Demos Hub (APE, MedSciDiscovery, RSNA Knee MRI AI V61.5 → V62.0, AI4LL, Voice AI)
-  - `/contact/` — Corporate Registry, Tax Certificate (Drive-hosted), Commercial TRY/EUR IBANs & HQ
-- **MR4I Expert × SUBÜ BMM 517 RSNA Knee MRI Jubilee** (`dist/poweredby/subu/`):
-  - 4 flagship interactive workspaces: Clinical Imaging Center (in-browser DICOM parser, W/L sliders, 2× anatomical focus lens, live ConvNeXt Grad-CAM, fixed 12-gon radial diagram, K1–K4 HITL triage, single-page white A4 PDF report), V62.0 33-CV × 5-Hub Closed-Loop interactive ring (0.7337 Gold-AUC, Feraset rescue for Swin-T +0.0311 & ROI +0.0198, MCL +0.1157), 6-language Negation-Guarded Report Agent, and BMM 517 Academic Proof Vault.
-- **AI4LL Keplerian Orbital Space Explorer** (`dist/poweredby/yazem/`):
-  - True Keplerian orbital mechanics ($\omega = \sqrt{\mu / a^3}$ + areal velocity $d\nu/dt \propto (a/r)^2$)
-  - Multi-layered planetary atmospheres, 3–4 distinct elliptical moon orbital shells per planet (81 structured lessons `1.1–9.9`)
-  - Tapered luminous rocket-exhaust wake trails behind traveling bodies + translucent future trajectory arcs
-  - Interactive moon hover tooltips & sequential persistent moon labels on planet selection
-  - WCAG AAA Live Classroom Companion (`assist.html`) synced over Cloudflare SSE (`/api/yazem-live`)
-- **Zero-Stale-Cache & Online-First Offline Backup (`sw.js`, `assets/gmm-shell.js`)**:
-  - Automatic first-load hosting version comparison (`/versions/versions.json`) with seamless cache refresh
-  - Online-first operation with continuous background Offline Backup mode + 3-minute heartbeat ping
-  - Pure-English canonical source with Cloudflare IP auto-translation & crisp inline SVG flag selector
-- **2-Page Print-Ready A4 Orbital Brochure** (`brochure/`):
-  - Page 1: High-impact deep-space architectural orbital cover poster
-  - Page 2: Clean light detailed curriculum & dual-track (Kulvar A / Kulvar B) sheet
+Current site build: **`1220 V29 Catalyst`** (from `dist/versions/versions.json`).
 
-## Security & Quota Hygiene
-- Strictly **zero credentials, secrets, or personal PII** committed.
-- Lightweight text-first web bundle (~525 KB total) well within hosting quota; heavy media hosted on Google Drive.
+## What is in this repository
+
+| Path | What it is | Status |
+|---|---|---|
+| `dist/` | The static site, committed as built HTML, CSS and JS. There is no build step. | Production |
+| `dist/demo/` | Demos hub: ten modules on one page | Mixed, see the next table |
+| `dist/poweredby/subu/` | MR4I Expert, RSNA knee MRI results portal | Research prototype |
+| `dist/poweredby/yazem/` | AI4LL Orbital Space Explorer and classroom companion | Production |
+| `engines/instagram_to_linkedin/` | Python 3.12 sync engine, standard library only | Code complete, credentials not configured |
+| `cloudflare/social-sync-worker/` | The same sync as a Cloudflare Worker with cron | Deployed, credentials not configured |
+| `n8n/` | Importable n8n workflows (voice demo to WhatsApp, Instagram to LinkedIn) | Templates, inactive |
+| `brochure/` | AI4LL brochure (HTML and PDF) | Static asset |
+| `docs/` | Technical documentation. Start at [docs/INDEX.md](docs/INDEX.md) | |
+
+## What GMM Engineering systems are, and where their code lives
+
+| System | Kind | Code |
+|---|---|---|
+| Corporate website | Production | This repository, `dist/` |
+| AI4LL Orbital Space Explorer | Production teaching tool | This repository, `dist/poweredby/yazem/` |
+| MR4I Expert / RSNA Knee MRI | Research prototype. **Not a medical device** | Portal here; models and training in [MurathEngineer/rsna](https://github.com/MurathEngineer/rsna) |
+| Academic Paper Extractor (APE) | External system; this repository has only its timeline page | Not in this repository |
+| MedSciDiscovery | External journal portal, embedded by iframe | Not in this repository |
+| VNS Neuromodulation | Concept with published simulation figures | Figures only; no simulation code here |
+| Eliksiva Field Operations | Browser demo with sample data | This repository, `dist/demo/index.html` |
+| B2B Voice AI (Echo) | Browser demo, optional n8n bridge | This repository, `dist/demo/index.html` and `n8n/` |
+| Hotdog H.A.W.X. UAV | Browser simulator | Simulator here; companion code is in a private repository |
+
+Details for each system: [docs/MODULES.md](docs/MODULES.md). What evidence supports each published number: [docs/EVIDENCE.md](docs/EVIDENCE.md).
+
+## Quick start
+
+Serve the site locally (Python 3 is enough):
+
+```bash
+git clone https://github.com/MurathEngineer/gmmengineering-web.git
+cd gmmengineering-web
+python3 -m http.server 8080 --directory dist
+# open http://localhost:8080/
+```
+
+Pages use root-relative URLs such as `/assets/gmm-shell.js`, so serve `dist/` as the web root. Opening the files directly does not work. The `/api/*` endpoints and `/poweredby/medscidiscovery/` exist only on the live domain.
+
+Run the sync engine tests (no dependencies to install):
+
+```bash
+python3 -m unittest discover -s engines/instagram_to_linkedin/tests -v
+```
+
+Preview the sync engine without posting:
+
+```bash
+cp engines/instagram_to_linkedin/.env.example engines/instagram_to_linkedin/.env
+python3 engines/instagram_to_linkedin/run.py --status
+python3 engines/instagram_to_linkedin/run.py --once --dry-run
+```
+
+## Documentation
+
+- [docs/INDEX.md](docs/INDEX.md): map of all documentation
+- [ARCHITECTURE.md](ARCHITECTURE.md): how the parts fit together
+- [docs/MODULES.md](docs/MODULES.md): purpose, inputs, outputs and limits of each system
+- [docs/API.md](docs/API.md): HTTP endpoints, data files and browser globals
+- [docs/EVIDENCE.md](docs/EVIDENCE.md): which reported metrics are supported
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to change and check the site
+- [SECURITY.md](SECURITY.md): reporting, secrets and safe configuration
+
+## License
+
+No license file is present, so default copyright applies: the code is public to read, but reuse needs permission from ai@gmmengineering.com.

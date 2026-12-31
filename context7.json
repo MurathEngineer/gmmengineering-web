@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "GMM Engineering Web",
+  "description": "Source and technical documentation of gmmengineering.com: static corporate site, interactive demos (MR4I knee MRI portal, AI4LL orbital explorer, voice demo), Cloudflare Worker, Python Instagram-to-LinkedIn engine and n8n workflows.",
+  "excludeFolders": ["dist", "brochure"],
+  "excludeFiles": ["README.tr.md"],
+  "rules": [
+    "MR4I Expert is a research prototype, not a medical device. Never present its output as a diagnosis.",
+    "33-CV means 33 model units with 5 outer folds, not 33 folds. The 0.7337 Gold-AUC comes from 258 studies with 58 gold labels.",
+    "MR4I models, training and the FastAPI service are in the MurathEngineer/rsna repository, not here.",
+    "dist/ is hand-edited source and has no build step. Serve it as the web root."
+  ]
+}
