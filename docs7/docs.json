@@ -1,0 +1,51 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "GMM Engineering",
+  "colors": {
+    "primary": "#2F6FEB",
+    "light": "#3B82F6",
+    "dark": "#1E40AF"
+  },
+  "logo": "/images/logo.png",
+  "favicon": "/images/favicon.png",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get started",
+        "pages": [
+          "index",
+          "docs-index",
+          "architecture",
+          "contributing",
+          "security"
+        ]
+      },
+      {
+        "group": "Guides",
+        "pages": [
+          "guides"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "modules",
+          "api",
+          "evidence"
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/MurathEngineer/gmmengineering-web"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/MurathEngineer/gmmengineering-web"
+    }
+  }
+}
