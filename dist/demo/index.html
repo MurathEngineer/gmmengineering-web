@@ -4932,6 +4932,17 @@
       return u;
     }
 
+    // A link may only preset our own n8n host; otherwise ?n8n= could redirect visitor messages and the saved token
+    function waTrustedLinkUrl(raw) {
+      try {
+        const u = new URL(raw);
+        const own = u.hostname === 'gmmengineering.com' || u.hostname.endsWith('.gmmengineering.com');
+        return u.protocol === 'https:' && own ? waNormalizeBaseUrl(raw) : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
     function waLog(msg) {
       const el = document.getElementById('wa-bridge-log');
       if (el) el.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
@@ -5358,7 +5369,8 @@
       const pingBtn = document.getElementById('wa-ping-btn');
 
       const qp = new URLSearchParams(window.location.search);
-      const savedUrl = qp.get('n8n') || localStorage.getItem('gmm_echo_n8n_url') || '';
+      const linkUrl = waTrustedLinkUrl(qp.get('n8n'));
+      const savedUrl = linkUrl || localStorage.getItem('gmm_echo_n8n_url') || '';
       const savedTok = localStorage.getItem('gmm_echo_n8n_token') || '';
       if (urlInp) urlInp.value = savedUrl;
       if (tokInp) tokInp.value = savedTok;
@@ -5427,7 +5439,7 @@
         });
       }
 
-      if (qp.get('n8n') && voiceState.waBridge.baseUrl) {
+      if (linkUrl && voiceState.waBridge.baseUrl) {
         voiceState.waBridge.enabled = true;
         voiceState.waBridge.lastTs = Date.now() - 5000;
         waStartPolling();
